@@ -596,14 +596,14 @@ html, body {
 
 .grid-2-asym {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   gap: 20px;
   align-items: center;
 }
 
 .grid-2-wide-right {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
   gap: 20px;
   align-items: center;
 }
@@ -987,6 +987,9 @@ html, body {
   position: relative;
   display: flex;
   flex-direction: column;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--glass-border-strong);
@@ -1006,10 +1009,15 @@ html, body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 390px;
-  object-fit: cover;
-  object-position: top center;
+  max-height: min(56vh, 520px);
+  object-fit: contain;
+  object-position: center;
+  background: #141833;
   transition: opacity 150ms ease;
+}
+
+[data-theme="light"] .shot-frame img {
+  background: #e7ecf4;
 }
 
 .shot-caption {
@@ -1100,7 +1108,71 @@ code.inline {
   word-break: break-word;
 }
 
-/* Realistic Phone Mockup (Slide 9) */
+/* Native Compact Windows Snap-Window Frame (Slide 9) */
+.win-compact-frame {
+  width: 100%;
+  max-width: 396px;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 225, 238, 0.24);
+  background: #191d38;
+  box-shadow:
+    0 24px 56px rgba(10, 13, 30, 0.52),
+    inset 0 1px 0 rgba(248, 251, 255, 0.22);
+  cursor: zoom-in;
+  transition: transform 320ms var(--ease-apple), box-shadow 320ms var(--ease-apple);
+}
+
+.win-compact-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 64px rgba(10, 13, 30, 0.62), 0 0 0 1px var(--accent-glow);
+}
+
+.win-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #141833;
+  border-bottom: 1px solid rgba(217, 225, 238, 0.14);
+  color: #eef2f8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.win-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.win-title-left img {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: block;
+}
+
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: #8a9ab8;
+  user-select: none;
+}
+
+.win-compact-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(46vh, 430px);
+  object-fit: contain;
+  background: #191d38;
+}
+
+/* Realistic Phone Mockup (Legacy fallback) */
 .iphone-frame {
   position: relative;
   width: 248px;
