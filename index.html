@@ -43,6 +43,7 @@
       <button class="hud-btn" id="btn-motion" title="Пауза или старт фоновой анимации (M)" aria-pressed="true">✦ Анимация</button>
       <button class="hud-btn" id="btn-theme" title="Переключить тему (T)">☀ Светлая</button>
       <button class="hud-btn" id="btn-overview" title="Сетка слайдов (G)">⊞ Слайды</button>
+      <a class="hud-btn hud-cta" href="https://t.me/sillkiin" target="_blank" rel="noopener noreferrer" title="Приобрести Second Brain в Telegram @sillkiin">Приобрести</a>
       <span class="hud-counter" id="hud-counter">1 / 10</span>
     </div>
   </header>
@@ -95,7 +96,7 @@
         </div>
 
         <div class="cta-row reveal d4">
-          <button class="btn-primary" id="btn-start">Смотреть презентацию →</button>
+          <button class="btn-primary btn-shimmer" id="btn-start">Смотреть презентацию →</button>
           <button class="btn-glass" id="btn-hero-theme">Переключить тему (T)</button>
           <span class="badge badge-muted">← / → слайды · G сетка · Клик по скриншотам — увеличение</span>
         </div>
@@ -137,16 +138,19 @@
 
         <div class="grid-3 reveal d2">
           <div class="glass-card accent-card" style="padding: 14px 18px;">
-            <div class="card-title" style="margin-bottom: 4px;">Экономия часов каждую неделю</div>
-            <p class="card-text">Вместо перебора десятков документов — нужная строка и проверенный шаг за ~15 мс.</p>
+            <span class="badge badge-green" style="margin-bottom: 6px;">Поддержка и сервис</span>
+            <div class="card-title" style="margin-bottom: 4px;">Ответ клиенту за секунды</div>
+            <p class="card-text">Вместо перебора инструкций — готовый проверенный шаг и ссылка на регламент за ~15 мс.</p>
           </div>
           <div class="glass-card accent-card" style="padding: 14px 18px;">
-            <div class="card-title" style="margin-bottom: 4px;">100% приватность бизнеса и дома</div>
-            <p class="card-text">Никаких чужих серверов, обязательных подписок и ограничений на объём ваших папок.</p>
+            <span class="badge badge-blue" style="margin-bottom: 6px;">Продажи, юристы, бухгалтерия</span>
+            <div class="card-title" style="margin-bottom: 4px;">Прайсы и договоры без утечек</div>
+            <p class="card-text">Поиск по Word, Excel и PDF на своём диске — без загрузки коммерческих файлов в облако.</p>
           </div>
           <div class="glass-card accent-card" style="padding: 14px 18px;">
+            <span class="badge badge-amber" style="margin-bottom: 6px;">Инженеры и личная база</span>
             <div class="card-title" style="margin-bottom: 4px;">Свобода выбора нейросети</div>
-            <p class="card-text">Не привязывает к одному ИИ-сервису — работает автономно или с любой моделью на ваш выбор.</p>
+            <p class="card-text">Работает без интернета или с любой моделью на равных — все прошлые решения всегда под рукой.</p>
           </div>
         </div>
       </div>
@@ -273,18 +277,18 @@
                 <div class="format-pill"><strong>Презентации</strong><span>.pptx</span></div>
                 <div class="format-pill"><strong>PDF</strong><span>.pdf</span></div>
                 <div class="format-pill"><strong>Таблицы</strong><span>.csv</span></div>
-                <div class="format-pill"><strong>Заметки</strong><span>.md / .txt</span></div>
                 <div class="format-pill"><strong>Веб-файлы</strong><span>.html</span></div>
+                <div class="format-pill"><strong>Markdown</strong><span>.md</span></div>
+                <div class="format-pill"><strong>Текст</strong><span>.txt</span></div>
                 <div class="format-pill"><strong>Журналы</strong><span>.log</span></div>
-                <div class="format-pill"><strong>Карточки</strong><span>.support.md</span></div>
               </div>
             </div>
 
             <div class="glass-card" style="padding: 16px 18px;">
               <div class="card-title">Удобно в повседневной работе</div>
               <ul class="feat-list">
-                <li><span class="feat-dot green"></span><span><strong>Автообновление папок:</strong> сохранили правку в Word или Excel — программа сама обновит поиск в фоне.</span></li>
-                <li><span class="feat-dot"></span><span><strong>Просмотр точной строки:</strong> кнопка «Открыть источник» показывает нужный абзац прямо в окне.</span></li>
+                <li><span class="feat-dot green"></span><span><strong>Быстрые фильтры и история:</strong> переключайте поиск между Карточками, Word, PDF, Excel и Заметками в 1 клик и возвращайтесь к последним запросам.</span></li>
+                <li><span class="feat-dot"></span><span><strong>Автообновление папок:</strong> сохранили правку в Word или Excel — программа сама обновит поиск в фоне и покажет точную строку.</span></li>
                 <li><span class="feat-dot amber"></span><span><strong>Никаких «левых» файлов:</strong> автоматически пропускает системный мусор и документы с паролями.</span></li>
               </ul>
             </div>
@@ -293,7 +297,7 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div class="seg-tabs" data-gallery="search">
-                <button class="seg-tab active" data-img="assets/screenshots/01_search_verified_light.png" data-cap="Мгновенный поиск: проверенный первый шаг за 8 мс, ссылка на файл и кнопки фиксации результата">Проверенный ответ</button>
+                <button class="seg-tab active" data-img="assets/screenshots/01_search_verified_light.png" data-cap="Мгновенный поиск: точный ответ, быстрые фильтры по форматам и кнопки фиксации результата">Мгновенный поиск</button>
                 <button class="seg-tab" data-img="assets/screenshots/02_search_source_drawer_light.png" data-cap="Боковая панель источника: точная строка в файле Регламент.docx и копирование пути в один клик">Просмотр строки в Word</button>
               </div>
               <span class="badge badge-muted">Клик для увеличения</span>
@@ -301,7 +305,7 @@
             <div class="shot-frame" data-lightbox-target="search">
               <img id="img-search" src="assets/screenshots/01_search_verified_light.png" alt="Поиск в Second Brain">
               <div class="shot-caption">
-                <span id="cap-search">Мгновенный поиск: проверенный первый шаг за 8 мс, ссылка на файл и кнопки фиксации результата</span>
+                <span id="cap-search">Мгновенный поиск: точный ответ, быстрые фильтры по форматам и кнопки фиксации результата</span>
                 <span>🔍</span>
               </div>
             </div>
@@ -364,9 +368,9 @@
             <div class="glass-card" style="padding: 16px 18px;">
               <div class="card-title">ИИ отвечает строго по вашим документам</div>
               <ul class="feat-list">
-                <li><span class="feat-dot green"></span><span><strong>Кликабельные ссылки [1], [2]:</strong> каждое утверждение нейросети привязано к конкретной строке вашего файла.</span></li>
+                <li><span class="feat-dot green"></span><span><strong>Кликабельные ссылки [1], [2] и уточнение:</strong> каждое утверждение привязано к строке файла, а ответ можно сразу доуточнить кнопкой «Уточнить разбор».</span></li>
                 <li><span class="feat-dot"></span><span><strong>В базу решений за 1 клик:</strong> удачный разбор сразу превращается в новую проверенную карточку — только после вашего подтверждения.</span></li>
-                <li><span class="feat-dot amber"></span><span><strong>Подключается к вашим ИИ-помощникам:</strong> один раз включили общую память — и любые внешние ассистенты работают с вашими папками на равных условиях.</span></li>
+                <li><span class="feat-dot amber"></span><span><strong>Общая память для ИИ-помощников без Python:</strong> всё встроено прямо в <code class="inline">SecondBrain.exe</code> — внешние ассистенты подключаются на равных условиях.</span></li>
               </ul>
             </div>
 
@@ -509,15 +513,15 @@
             </div>
             <div class="glass-card" style="padding: 16px;">
               <span class="badge badge-green" style="margin-bottom: 8px;">Надёжность</span>
-              <div class="card-title">Резервная копия в 1 клик</div>
-              <p class="card-text">На вкладке «Обзор» можно в любой момент сохранить целостную копию базы знаний и перенести её на другой ПК.</p>
+              <div class="card-title">Бэкап и восстановление в 1 клик</div>
+              <p class="card-text">На вкладке «Обзор» можно сохранить целостную копию базы знаний и в любой момент восстановить её с проверкой целостности.</p>
             </div>
           </div>
 
           <div class="shot-frame">
-            <img src="assets/screenshots/10_overview_backup_dark.png" alt="Вкладка Обзор: резервная копия и защита секретов">
+            <img src="assets/screenshots/10_overview_backup_dark.png" alt="Вкладка Обзор: резервная копия, восстановление и защита секретов">
             <div class="shot-caption">
-              <span>Вкладка «Обзор»: автоиндексация, резервная копия в 1 клик и автоматический пропуск файла с паролем</span>
+              <span>Вкладка «Обзор»: автоиндексация, бэкап и восстановление в 1 клик, автоматический пропуск файла с паролем</span>
               <span>🔍</span>
             </div>
           </div>
@@ -544,7 +548,7 @@
                 <div style="padding: 10px 12px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--code-border);">
                   <div class="step-num">1</div>
                   <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">Откройте .exe</div>
-                  <p class="card-text" style="font-size: 12.2px;">Родное окно Windows (~39 МБ) без браузера и сложной установки.</p>
+                  <p class="card-text" style="font-size: 12.2px;">Архив ~20 МБ, родное окно Windows без браузера и Python + автосоздание ярлыка.</p>
                 </div>
                 <div style="padding: 10px 12px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--code-border);">
                   <div class="step-num">2</div>
@@ -553,8 +557,8 @@
                 </div>
                 <div style="padding: 10px 12px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--code-border);">
                   <div class="step-num">3</div>
-                  <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">Нажмите Ctrl+K</div>
-                  <p class="card-text" style="font-size: 12.2px;">Задайте вопрос и получите ответ со ссылкой на строку за ~15 мс.</p>
+                  <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">Нажмите <span class="hotkey-pill">Ctrl+Alt+K</span></div>
+                  <p class="card-text" style="font-size: 12.2px;">Вызывайте окно из трея поверх любых программ и получайте ответ за ~15 мс.</p>
                 </div>
               </div>
             </div>
@@ -562,9 +566,9 @@
             <div class="glass-card" style="padding: 16px 18px;">
               <div class="card-title">Аккуратный дизайн для долгой работы</div>
               <ul class="feat-list">
+                <li><span class="feat-dot green"></span><span><strong>Системный трей и глобальный хоткей:</strong> живёт в трее Windows и мгновенно всплывает по <code class="inline">Ctrl+Alt+K</code> поверх Word, Excel или браузера.</span></li>
                 <li><span class="feat-dot"></span><span><strong>Светлая и тёмная темы:</strong> спокойная палитра Liquid Glass не утомляет глаза даже вечером.</span></li>
-                <li><span class="feat-dot green"></span><span><strong>Удобно на любом экране:</strong> одинаково чисто выглядит на широком мониторе, ноутбуке и узком окне сбоку.</span></li>
-                <li><span class="feat-dot amber"></span><span><strong>Гибкие подключения:</strong> при желании в пару кликов настраивается любая нейросеть или локальная модель.</span></li>
+                <li><span class="feat-dot amber"></span><span><strong>Удобно на любом экране:</strong> одинаково чисто выглядит на широком мониторе, ноутбуке и узком окне сбоку.</span></li>
               </ul>
             </div>
           </div>
@@ -636,8 +640,15 @@
           </div>
         </div>
 
+        <div class="offer-strip reveal d2">
+          <span><strong>Что вы получаете:</strong></span>
+          <span>✓ Бессрочная программа Windows (.exe) без абонентки</span>
+          <span>✓ Архив ~20 МБ · работает без Python и интернета</span>
+          <span>✓ Автосоздание ярлыка + помощь с запуском в Telegram</span>
+        </div>
+
         <div class="cta-row reveal d3">
-          <a class="btn-primary" id="btn-buy-telegram" href="https://t.me/sillkiin" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Приобрести · Telegram @sillkiin</a>
+          <a class="btn-primary btn-shimmer" id="btn-buy-telegram" href="https://t.me/sillkiin" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Приобрести · Telegram @sillkiin</a>
           <button class="btn-glass" id="btn-restart">↺ В начало</button>
           <button class="btn-glass" id="btn-final-overview">⊞ Обзор всех 10 слайдов (G)</button>
         </div>

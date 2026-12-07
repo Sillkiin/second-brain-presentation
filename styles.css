@@ -1592,3 +1592,197 @@ code.inline {
     transition: none !important;
   }
 }
+
+
+/* ============================================================
+   Commercial CTA, Offer Strip & Enhanced Keynote Animations
+   ============================================================ */
+.hud-cta {
+  text-decoration: none;
+  background: linear-gradient(135deg, #2b385a 0%, #6075b0 100%) !important;
+  color: #f8fbff !important;
+  border-color: rgba(248, 251, 255, 0.28) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(43, 56, 90, 0.40);
+}
+
+.hud-cta:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.offer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(22px);
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 1120px;
+  width: 100%;
+}
+
+.offer-strip strong {
+  color: var(--text-primary);
+}
+
+.hotkey-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text-primary);
+  animation: hotkey-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes hotkey-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(116, 135, 174, 0.0); }
+  50%      { box-shadow: 0 0 0 5px rgba(116, 135, 174, 0.24); }
+}
+
+/* Specular Liquid Glass Shimmer on Primary CTA Buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(248, 251, 255, 0.28) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: cta-shimmer 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes cta-shimmer {
+  0%, 62% { left: -130%; }
+  100%    { left: 160%; }
+}
+
+/* Gentle 3D Float on Hero App Icon */
+.slide.active .hero-app-icon {
+  animation: hero-icon-float 5.4s ease-in-out infinite;
+}
+
+@keyframes hero-icon-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-4px) scale(1.025); }
+}
+
+/* Staggered Pop-In for Format Pills & KPI Tiles when slide activates */
+.slide.active .kpi-tile {
+  animation: kpi-spring-in 540ms var(--ease-apple) both;
+}
+.slide.active .kpi-tile:nth-child(1) { animation-delay: 120ms; }
+.slide.active .kpi-tile:nth-child(2) { animation-delay: 200ms; }
+.slide.active .kpi-tile:nth-child(3) { animation-delay: 280ms; }
+.slide.active .kpi-tile:nth-child(4) { animation-delay: 360ms; }
+
+@keyframes kpi-spring-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.slide.active .format-pill {
+  animation: pill-pop 420ms var(--ease-apple) both;
+  transition: transform 220ms var(--ease-apple), border-color 220ms ease, background-color 220ms ease;
+}
+.slide.active .format-pill:nth-child(1) { animation-delay: 60ms; }
+.slide.active .format-pill:nth-child(2) { animation-delay: 105ms; }
+.slide.active .format-pill:nth-child(3) { animation-delay: 150ms; }
+.slide.active .format-pill:nth-child(4) { animation-delay: 195ms; }
+.slide.active .format-pill:nth-child(5) { animation-delay: 240ms; }
+.slide.active .format-pill:nth-child(6) { animation-delay: 285ms; }
+.slide.active .format-pill:nth-child(7) { animation-delay: 330ms; }
+.slide.active .format-pill:nth-child(8) { animation-delay: 375ms; }
+.slide.active .format-pill:nth-child(9) { animation-delay: 420ms; }
+
+.format-pill:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--glass-border-strong);
+}
+
+@keyframes pill-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Smooth Glass Card Hover Elevation */
+.glass-card {
+  transition: transform 280ms var(--ease-apple), border-color 240ms ease, box-shadow 280ms ease;
+}
+
+.kpi-tile:hover,
+.accent-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-border-strong);
+}
+
+/* Comparison Highlight Column Gentle Glow */
+.slide.active .compare-table th.col-sb {
+  animation: col-sb-glow 4.2s ease-in-out infinite;
+}
+
+@keyframes col-sb-glow {
+  0%, 100% { box-shadow: inset 0 0 0 rgba(156, 172, 206, 0); }
+  50%      { box-shadow: inset 0 0 24px rgba(156, 172, 206, 0.16); }
+}
+
+/* Progress Bar Subtle Living Sheen */
+.progress-fill {
+  background-size: 200% 100%;
+  animation: progress-sheen 4s linear infinite;
+}
+
+@keyframes progress-sheen {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Respect Motion Pause Toggle & Reduced Motion */
+body.motion-paused .btn-shimmer::after,
+body.motion-paused .hero-app-icon,
+body.motion-paused .hotkey-pill,
+body.motion-paused .compare-table th.col-sb,
+body.motion-paused .progress-fill {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer::after,
+  .hero-app-icon,
+  .hotkey-pill,
+  .compare-table th.col-sb,
+  .progress-fill {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hud-cta {
+    padding: 5px 10px !important;
+    font-size: 11.5px !important;
+  }
+  .offer-strip {
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 12px;
+    padding: 10px 14px;
+    gap: 6px 12px;
+  }
+}
