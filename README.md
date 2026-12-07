@@ -1,4 +1,4 @@
-# Second Brain v1.2 — Интерактивная презентация (RU / EN)
+# Radian v1.2 — Интерактивная презентация (RU / EN)
 
 Онлайн-версия презентации (Apple Keynote / Liquid Glass):
 - Русский (по умолчанию): **https://sillkiin.github.io/second-brain-presentation/**

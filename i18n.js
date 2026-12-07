@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Second Brain v1.2 — Complete RU / EN Internationalization Dictionary
+   Radian v1.2 — Complete RU / EN Internationalization Dictionary
    ========================================================================== */
 
 (() => {
@@ -9,8 +9,8 @@
 
   const DICT = {
     ru: {
-      'meta.title': 'Second Brain v1.2 — Личная база знаний без облака и выдумок',
-      'meta.description': 'Second Brain v1.2 для Windows (Setup.exe, ~20 МБ): 7 дней бесплатно на пробу, интерфейс RU / EN, мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за ~15 мс без облака и выдумок.',
+      'meta.title': 'Radian v1.2 — Локальный ИИ-поисковик по вашим файлам',
+      'meta.description': 'Radian v1.2 для Windows (Setup.exe, ~20 МБ): 7 дней бесплатно на пробу, интерфейс RU / EN, мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за ~15 мс без облака и выдумок.',
 
       // HUD & Navigation
       'hud.motionOn': '✦ Анимация',
@@ -25,7 +25,7 @@
       'hud.langTitle': 'Switch to English (L)',
       'hud.langAria': 'Переключить язык на английский',
       'hud.buy': 'Приобрести',
-      'hud.buyTitle': 'Приобрести Second Brain в Telegram @sillkiin',
+      'hud.buyTitle': 'Приобрести Radian в Telegram @sillkiin',
       'nav.aria': 'Навигация по слайдам',
       'nav.prevAria': 'Предыдущий слайд',
       'nav.prevTitle': 'Назад (←)',
@@ -36,31 +36,31 @@
       'lightbox.aria': 'Просмотр скриншота',
       'lightbox.close': 'Закрыть',
       'overview.aria': 'Обзор слайдов',
-      'overview.title': 'Все слайды презентации Second Brain v1.2',
+      'overview.title': 'Все слайды презентации Radian v1.2',
       'overview.close': 'Закрыть (Esc)',
       'common.zoomHint': 'Клик для увеличения',
 
       // Slide titles & sections
       slides: [
-        { title: 'Second Brain v1.2', section: 'Обзор' },
+        { title: 'Radian v1.2', section: 'Обзор' },
         { title: 'Проблема и решение', section: 'Зачем это нужно' },
         { title: 'Как система находит точный ответ', section: 'Как это работает' },
         { title: 'Поиск по 9 форматам документов', section: 'Возможности' },
         { title: 'Карточки проверенных решений', section: 'Возможности' },
         { title: 'Работа с любой нейросетью на равных', section: 'Работа с ИИ' },
-        { title: 'Сравнение: Second Brain vs Hermes и аналоги', section: 'Сравнение' },
+        { title: 'Сравнение: Radian vs Hermes и аналоги', section: 'Сравнение' },
         { title: 'Приватность, защита и резервные копии', section: 'Приватность' },
         { title: 'Родное приложение Windows и старт за 1 минуту', section: 'Интерфейс' },
-        { title: 'Все функции Second Brain', section: 'Все функции' },
-        { title: 'Почему стоит выбрать Second Brain', section: 'Итоги' }
+        { title: 'Все функции Radian', section: 'Все функции' },
+        { title: 'Почему стоит выбрать Radian', section: 'Итоги' }
       ],
 
       // Slide 1: Hero
-      's1.iconAlt': 'Иконка Second Brain',
-      's1.badgeName': 'Second Brain v1.2 · Личный Google для ваших файлов с ИИ',
+      's1.iconAlt': 'Иконка Radian',
+      's1.badgeName': 'Radian · Локальный ИИ-поисковик по вашим файлам',
       's1.badgeSub': 'Установщик Windows Setup.exe (~20 МБ) · 7 дней бесплатно · Интерфейс RU / EN',
-      's1.h1': 'Думайте свободно.<br><span class="gradient-text keynote-mask">Система помнит всё.</span>',
-      's1.lead': 'Это локальный поисковик с ИИ и база проверенных решений на вашем компьютере: находит нужную строку в Word, Excel, PowerPoint, PDF и заметках за доли секунды — как Google, только по вашим закрытым папкам и без отправки файлов в интернет.',
+      's1.h1': 'Думайте свободно.<br><span class="gradient-text keynote-mask">Radian помнит всё.</span>',
+      's1.lead': 'Ваш личный Google для папок на компьютере: за доли секунды находит точную строку в Word, Excel, PowerPoint, PDF и заметках, сохраняет проверенные решения и работает с любой нейросетью — без облака и утечек.',
       's1.kpi1Label': 'форматов файлов: Word, Excel, PowerPoint, PDF, CSV, HTML, Markdown, TXT и логи',
       's1.kpi2Prefix': '~',
       's1.kpi2Suffix': ' мс',
@@ -84,8 +84,8 @@
       's2.pain2': '<strong>Обычные нейросети выдумывают:</strong> чат-боты не видят ваши локальные папки, а если загрузить документ вручную — могут нафантазировать детали.',
       's2.pain3': '<strong>Риск утечки данных:</strong> загружать договоры, прайсы, инструкции и клиентские разборы в чужое облако небезопасно и часто запрещено.',
       's2.pain4': '<strong>Опыт теряется:</strong> одно и то же решение приходится искать заново каждый месяц.',
-      's2.solBadge': 'Решение Second Brain',
-      's2.solTitle': 'Личная «вторая память» на вашем ПК',
+      's2.solBadge': 'Решение Radian',
+      's2.solTitle': 'Локальный ИИ-поисковик на вашем ПК',
       's2.sol1': '<strong>Указываете папку — готово:</strong> программа сама читает 9 форматов документов и автоматически подхватывает новые правки.',
       's2.sol2': '<strong>Ответ с точной цитатой:</strong> система показывает конкретный файл и номер строки — вы сразу видите источник, а не догадку.',
       's2.sol3': '<strong>Работает даже без интернета:</strong> все файлы и индекс остаются только на вашем диске.',
@@ -105,7 +105,7 @@
       's3.h2': 'Система никогда не выдаёт догадку за проверенный факт',
       's3.lead': 'Каждый ответ проходит проверку по вашим документам и получает честный статус — вы всегда знаете, можно ли сразу действовать или стоит уточнить деталь.',
       's3.swipeHint': '← Проведите пальцем по схеме →',
-      's3.svgAria': 'Как Second Brain находит ответ',
+      's3.svgAria': 'Как Radian находит ответ',
       's3.n1Title': '1. Ваш вопрос',
       's3.n1Sub1': 'Обычными словами,',
       's3.n1Sub2': 'кодом ошибки или темой',
@@ -166,7 +166,7 @@
       's4.cap1': 'Мгновенный поиск: точный ответ, быстрые фильтры по форматам и кнопки фиксации результата',
       's4.tab2': 'Просмотр строки в Word',
       's4.cap2': 'Боковая панель источника: точная строка в файле Регламент.docx и копирование пути в один клик',
-      's4.imgAlt': 'Поиск в Second Brain',
+      's4.imgAlt': 'Поиск в Radian',
 
       // Slide 5: Verified Cards
       's5.eyebrow': '<span class="eyebrow-dot"></span>Живая память, которая учится на практике',
@@ -180,7 +180,7 @@
       's5.cap1': 'Вкладка «Карточки»: статусы, счётчики «Помогло / Не помогло» и предупреждения об устаревших советах',
       's5.tab2': 'Наглядные правки',
       's5.cap2': 'Редактирование карточки: наглядное сравнение «было / стало» и запись заметки в историю',
-      's5.imgAlt': 'Вкладка Карточки в Second Brain',
+      's5.imgAlt': 'Вкладка Карточки в Radian',
 
       // Slide 6: Any AI on Equal Terms
       's6.eyebrow': '<span class="eyebrow-dot"></span>Свобода выбора ИИ · Все модели на равных',
@@ -188,7 +188,7 @@
       's6.card1Title': 'ИИ отвечает строго по вашим документам',
       's6.f1': '<strong>Кликабельные ссылки [1], [2] и уточнение:</strong> каждое утверждение привязано к строке файла, а ответ можно сразу доуточнить кнопкой «Уточнить разбор».',
       's6.f2': '<strong>В базу решений за 1 клик:</strong> удачный разбор сразу превращается в новую проверенную карточку — только после вашего подтверждения.',
-      's6.f3': '<strong>Общая память для ИИ-помощников без Python:</strong> всё встроено прямо в <code class="inline">SecondBrain.exe</code> — внешние ассистенты подключаются на равных условиях.',
+      's6.f3': '<strong>Общая память для ИИ-помощников без Python:</strong> всё встроено прямо в <code class="inline">Radian.exe</code> — внешние ассистенты подключаются на равных условиях.',
       's6.card2Title': 'Любой провайдер или локальная модель на ПК',
       's6.ollama': 'Ollama (локально)',
       's6.card2Text': 'Никакой привязки к одному бренду: меняйте модель в любой момент или пользуйтесь быстрым поиском вообще без API-ключей.',
@@ -196,14 +196,14 @@
       's6.cap1': 'Разбор с ИИ: ответ появляется в реальном времени со ссылками [1], [2] на конкретные строки документа',
       's6.tab2': 'В базу за 1 клик',
       's6.cap2': 'Сохранение разбора в карточку: предпросмотр изменений и обязательная галочка вашей проверки',
-      's6.imgAlt': 'Разбор с ИИ в Second Brain',
+      's6.imgAlt': 'Разбор с ИИ в Radian',
 
       // Slide 7: Comparison
       's7.eyebrow': '<span class="eyebrow-dot"></span>Честное сравнение по факту',
-      's7.h2': 'Почему Second Brain, а не Hermes, облачные ИИ или поиск Windows',
+      's7.h2': 'Почему Radian, а не Hermes, облачные ИИ или поиск Windows',
       's7.swipeHint': '← Проведите пальцем по таблице →',
       's7.th0': 'Критерий',
-      's7.th1': 'Second Brain v1.2',
+      's7.th1': 'Radian v1.2',
       's7.th2': 'Hermes (Nous Research)<br>и автономные агенты',
       's7.th3': 'Облачные ИИ и базы<br>(ChatGPT, Notion AI)',
       's7.th4': 'Обычный поиск<br>Windows / папки',
@@ -232,7 +232,7 @@
       's7.r5c2': '<span class="cmp-warn">Оплата токенов</span><br>Фоновые ревью и диалоги расходуют API-баланс',
       's7.r5c3': '<span class="cmp-bad">Платная подписка</span><br>Ежемесячный платёж, лимиты загрузки и привязка',
       's7.r5c4': '<span class="cmp-bad">Нет ИИ</span><br>Нельзя разобрать сложный вопрос по документам',
-      's7.note': '<strong>Итог сравнения:</strong> <strong>Hermes</strong> — отличный инструмент для разработчиков, готовых настраивать автономного агента в терминале и платить за его работу с моделью. <strong>Second Brain</strong> создан для реальной ежедневной работы на Windows: <strong>простота обычной программы + приватность локального диска + точность без выдумок + любая нейросеть на равных</strong>.',
+      's7.note': '<strong>Итог сравнения:</strong> <strong>Hermes</strong> — отличный инструмент для разработчиков, готовых настраивать автономного агента в терминале и платить за его работу с моделью. <strong>Radian</strong> создан для реальной ежедневной работы на Windows: <strong>простота обычной программы + приватность локального диска + точность без выдумок + любая нейросеть на равных</strong>.',
 
       // Slide 8: Privacy & Reliability
       's8.eyebrow': '<span class="eyebrow-dot"></span>Безопасность по умолчанию',
@@ -270,11 +270,11 @@
       's9.d3': '<strong>7 дней бесплатно на пробу:</strong> тестируйте все функции на своих файлах без ограничений, затем переходите на бессрочную лицензию.',
       's9.compactTitle': 'Компактное окно Windows рядом с работой',
       's9.compactSub': 'Удобно закрепить сбоку экрана — всё читаемо, ничего не обрезается и не мешает.',
-      's9.compactAlt': 'Компактное окно Second Brain в Windows',
+      's9.compactAlt': 'Компактное окно Radian в Windows',
 
       // Slide 10: Full Feature Catalog
       's10.eyebrow': '<span class="eyebrow-dot"></span>Полный набор возможностей · Понятно без IT-опыта',
-      's10.h2': 'Всё, что умеет Second Brain — для работы, учёбы и жизни',
+      's10.h2': 'Всё, что умеет Radian — для работы, учёбы и жизни',
       's10.lead': 'Создано не для программистов, а для всех, кто каждый день работает с документами, презентациями, таблицами и нейросетями.',
       's10.c1Badge': '1 · Поиск по файлам',
       's10.c1Title': 'Мгновенный поиск по 9 форматам',
@@ -304,8 +304,8 @@
       's10.a4Sub': 'конспекты, заметки, архивы и идеи',
 
       // Slide 11: Finale
-      's11.eyebrow': '<span class="eyebrow-dot"></span>Second Brain v1.2 · 7 дней бесплатно на пробу',
-      's11.h1': 'Ваш второй мозг<br><span class="gradient-text keynote-mask">уже включён.</span>',
+      's11.eyebrow': '<span class="eyebrow-dot"></span>Radian v1.2 · 7 дней бесплатно на пробу',
+      's11.h1': 'Ваш Radian<br><span class="gradient-text keynote-mask">уже включён.</span>',
       's11.lead': 'Один раз поставили Setup.exe — и все ваши инструкции, таблицы, договоры и прошлые решения всегда под рукой за доли секунды.',
       's11.k1Badge': 'Окупается с 1-го дня',
       's11.k1Val': '~15 мс',
@@ -329,8 +329,8 @@
     },
 
     en: {
-      'meta.title': 'Second Brain v1.2 — Private Desktop Knowledge Base Without Cloud or Guesswork',
-      'meta.description': 'Second Brain v1.2 for Windows (Setup.exe, ~20 MB): 7-day free trial, RU / EN interface, instant ~15 ms search across Word, Excel, PowerPoint, PDF, and notes with exact line citations and 100% local privacy.',
+      'meta.title': 'Radian v1.2 — Private AI Search for Your PC',
+      'meta.description': 'Radian v1.2 for Windows (Setup.exe, ~20 MB): 7-day free trial, RU / EN interface, instant ~15 ms search across Word, Excel, PowerPoint, PDF, and notes with exact line citations and 100% local privacy.',
 
       // HUD & Navigation
       'hud.motionOn': '✦ Motion',
@@ -345,7 +345,7 @@
       'hud.langTitle': 'Переключить на русский (L)',
       'hud.langAria': 'Switch language to Russian',
       'hud.buy': 'Buy',
-      'hud.buyTitle': 'Get Second Brain on Telegram @sillkiin',
+      'hud.buyTitle': 'Get Radian on Telegram @sillkiin',
       'nav.aria': 'Slide navigation',
       'nav.prevAria': 'Previous slide',
       'nav.prevTitle': 'Back (←)',
@@ -356,31 +356,31 @@
       'lightbox.aria': 'Screenshot preview',
       'lightbox.close': 'Close',
       'overview.aria': 'Slide overview',
-      'overview.title': 'All slides — Second Brain v1.2',
+      'overview.title': 'All slides — Radian v1.2',
       'overview.close': 'Close (Esc)',
       'common.zoomHint': 'Click to zoom',
 
       // Slide titles & sections
       slides: [
-        { title: 'Second Brain v1.2', section: 'Overview' },
+        { title: 'Radian v1.2', section: 'Overview' },
         { title: 'Problem & Solution', section: 'Why It Matters' },
         { title: 'How It Finds Verified Answers', section: 'How It Works' },
         { title: 'Instant Search Across 9 Formats', section: 'Features' },
         { title: 'Verified Solution Cards', section: 'Features' },
         { title: 'Works With Any AI on Equal Terms', section: 'AI Freedom' },
-        { title: 'Comparison: Second Brain vs Hermes & Others', section: 'Comparison' },
+        { title: 'Comparison: Radian vs Hermes & Others', section: 'Comparison' },
         { title: 'Privacy, Security & 1-Click Backups', section: 'Privacy' },
         { title: 'Native Windows App & 1-Minute Setup', section: 'Experience' },
-        { title: 'Everything Second Brain Can Do', section: 'All Features' },
-        { title: 'Why Choose Second Brain', section: 'Get Started' }
+        { title: 'Everything Radian Can Do', section: 'All Features' },
+        { title: 'Why Choose Radian', section: 'Get Started' }
       ],
 
       // Slide 1: Hero
-      's1.iconAlt': 'Second Brain app icon',
-      's1.badgeName': 'Second Brain v1.2 · Private AI Search for Your PC',
+      's1.iconAlt': 'Radian app icon',
+      's1.badgeName': 'Radian · Private AI Search for Your PC',
       's1.badgeSub': 'Windows Installer Setup.exe (~20 MB) · 7-day free trial · RU / EN interface',
-      's1.h1': 'Think freely.<br><span class="gradient-text keynote-mask">Your system remembers everything.</span>',
-      's1.lead': 'A local AI search engine and verified knowledge base on your PC: finds the exact line across Word, Excel, PowerPoint, PDF, and notes in milliseconds — like Google, strictly for your private folders with zero cloud uploads.',
+      's1.h1': 'Think freely.<br><span class="gradient-text keynote-mask">Radian remembers everything.</span>',
+      's1.lead': 'Your private Google for folders on Windows: finds the exact line across Word, Excel, PowerPoint, PDF, and notes in milliseconds, saves proven solutions, and works with any AI — zero cloud, zero leaks.',
       's1.kpi1Label': 'file formats out of the box: Word, Excel, PowerPoint, PDF, CSV, HTML, Markdown, TXT, and logs',
       's1.kpi2Prefix': '~',
       's1.kpi2Suffix': ' ms',
@@ -404,8 +404,8 @@
       's2.pain2': '<strong>Standard chatbots make things up:</strong> they cannot see your local folders, and even when you upload a file manually, they still invent details.',
       's2.pain3': '<strong>Data-leak risk:</strong> uploading contracts, pricing sheets, SOPs, and client notes to someone else’s cloud is unsafe — and often forbidden.',
       's2.pain4': '<strong>Hard-won fixes get forgotten:</strong> you end up solving the exact same issue from scratch every month.',
-      's2.solBadge': 'The Second Brain way',
-      's2.solTitle': 'A private “second memory” right on your PC',
+      's2.solBadge': 'The Radian way',
+      's2.solTitle': 'Private AI search right on your PC',
       's2.sol1': '<strong>Pick a folder — you’re set:</strong> the app reads 9 document formats automatically and stays in sync whenever you save an edit.',
       's2.sol2': '<strong>Answers backed by exact lines:</strong> every result shows the source file and line number so you see proof, not guesswork.',
       's2.sol3': '<strong>Works completely offline:</strong> your files and search index stay strictly on your own drive.',
@@ -425,7 +425,7 @@
       's3.h2': 'Never mistakes a guess for a verified fact',
       's3.lead': 'Every answer is checked against your actual files and gets an honest status — so you always know when to act immediately and when to double-check.',
       's3.swipeHint': '← Swipe diagram horizontally →',
-      's3.svgAria': 'How Second Brain finds a verified answer',
+      's3.svgAria': 'How Radian finds a verified answer',
       's3.n1Title': '1. Your question',
       's3.n1Sub1': 'In plain words,',
       's3.n1Sub2': 'error code, or topic',
@@ -445,7 +445,7 @@
       's3.o3Sub': 'Exact match in Word / PDF / Excel',
       's3.o4Title': 'File changed / conflict',
       's3.o4Sub': 'Never shows stale advice blindly',
-      's3.detailDefault': '<strong>Click any step:</strong> ask in everyday language — Second Brain finds the answer locally in milliseconds, offline and without guesswork.',
+      's3.detailDefault': '<strong>Click any step:</strong> ask in everyday language — Radian finds the answer locally in milliseconds, offline and without guesswork.',
       's3.tourBtn': '▶ Walk through',
       's3.c1Badge': 'Verified step',
       's3.c1Text': '100% accuracy across 130 checks. Outdated instructions are automatically filtered out.',
@@ -458,7 +458,7 @@
       pipeDetails: {
         query: '<strong>1. Your question:</strong> type in your own words, paste an error code, or search a topic. Everything runs locally in milliseconds — no internet needed.',
         understand: '<strong>2. Intent analysis:</strong> fixes typos, spots error codes, and separates your current issue from examples, quotes, or yesterday’s notes.',
-        verify: '<strong>3. File verification:</strong> before showing an answer, Second Brain checks your files on disk — if a document was just edited, you won’t get stale advice.',
+        verify: '<strong>3. File verification:</strong> before showing an answer, Radian checks your files on disk — if a document was just edited, you won’t get stale advice.',
         verified: '<strong>Verified step:</strong> a confirmed solution was found — you immediately see the first action, file name, line number, and last verified date.',
         clarify: '<strong>Needs clarification:</strong> if several models or variants match, the app asks one concise question with quick buttons instead of guessing.',
         source: '<strong>Source excerpt:</strong> a relevant passage was found in Word, Excel, PDF, or notes. You see the exact line and know it is reference material to verify.',
@@ -480,13 +480,13 @@
       's4.f9': 'Logs',
       's4.dailyTitle': 'Built for real everyday work',
       's4.daily1': '<strong>Quick filters & history:</strong> switch between Cards, Word, PDF, Excel, and Notes in 1 click and jump back to recent queries.',
-      's4.daily2': '<strong>Live folder sync:</strong> save an edit in Word or Excel and Second Brain updates its index quietly in the background.',
+      's4.daily2': '<strong>Live folder sync:</strong> save an edit in Word or Excel and Radian updates its index quietly in the background.',
       's4.daily3': '<strong>Zero clutter or leaks:</strong> automatically skips system junk and password-bearing files.',
       's4.tab1': 'Instant Search',
       's4.cap1': 'Instant search: verified answer, 1-click format filters, and quick outcome feedback buttons',
       's4.tab2': 'Word Line Preview',
       's4.cap2': 'Source preview drawer: exact highlighted line inside a Word document with 1-click path copy',
-      's4.imgAlt': 'Search inside Second Brain',
+      's4.imgAlt': 'Search inside Radian',
 
       // Slide 5: Verified Cards
       's5.eyebrow': '<span class="eyebrow-dot"></span>Living Memory That Learns From Real Work',
@@ -500,7 +500,7 @@
       's5.cap1': 'Cards tab: verification statuses, “Worked / Didn’t help” counters, and alerts for aging guides',
       's5.tab2': 'Visual Editing',
       's5.cap2': 'Card editor: clear before/after diff preview and built-in change history notes',
-      's5.imgAlt': 'Cards tab in Second Brain',
+      's5.imgAlt': 'Cards tab in Radian',
 
       // Slide 6: Any AI on Equal Terms
       's6.eyebrow': '<span class="eyebrow-dot"></span>Total AI Freedom · Every Model on Equal Terms',
@@ -508,7 +508,7 @@
       's6.card1Title': 'AI answers grounded strictly in your documents',
       's6.f1': '<strong>Clickable citations [1], [2] & follow-ups:</strong> every claim links straight to the source line, and you can refine any answer with a follow-up question.',
       's6.f2': '<strong>Save to your library in 1 click:</strong> turn a great AI breakdown into a verified card — only after your explicit approval.',
-      's6.f3': '<strong>Shared memory for AI assistants, zero Python:</strong> everything is built right into <code class="inline">SecondBrain.exe</code> so external assistants connect on equal terms.',
+      's6.f3': '<strong>Shared memory for AI assistants, zero Python:</strong> everything is built right into <code class="inline">Radian.exe</code> so external assistants connect on equal terms.',
       's6.card2Title': 'Any cloud provider or local model on your PC',
       's6.ollama': 'Ollama (local)',
       's6.card2Text': 'Zero lock-in to any single vendor: switch models anytime, or use instant local search with no API keys at all.',
@@ -516,14 +516,14 @@
       's6.cap1': 'AI breakdown: streams in real time with clickable [1], [2] citations pointing to exact document lines',
       's6.tab2': 'Save Card in 1 Click',
       's6.cap2': 'Save as solution card: full change preview plus your required verification check before saving',
-      's6.imgAlt': 'AI breakdown in Second Brain',
+      's6.imgAlt': 'AI breakdown in Radian',
 
       // Slide 7: Comparison
       's7.eyebrow': '<span class="eyebrow-dot"></span>Honest Side-by-Side Comparison',
-      's7.h2': 'Why Second Brain instead of Hermes, cloud AI, or Windows Search',
+      's7.h2': 'Why Radian instead of Hermes, cloud AI, or Windows Search',
       's7.swipeHint': '← Swipe table horizontally →',
       's7.th0': 'Criteria',
-      's7.th1': 'Second Brain v1.2',
+      's7.th1': 'Radian v1.2',
       's7.th2': 'Hermes (Nous Research)<br>& autonomous agents',
       's7.th3': 'Cloud AI & workspaces<br>(ChatGPT, Notion AI)',
       's7.th4': 'Built-in Windows<br>Search / folders',
@@ -552,7 +552,7 @@
       's7.r5c2': '<span class="cmp-warn">Ongoing token costs</span><br>Background reviews and chats burn API credits',
       's7.r5c3': '<span class="cmp-bad">Monthly subscription</span><br>Recurring fees, upload limits, and vendor lock-in',
       's7.r5c4': '<span class="cmp-bad">No AI option</span><br>Cannot synthesize complex answers from documents',
-      's7.note': '<strong>Bottom line:</strong> <strong>Hermes</strong> is great for developers happy to configure an autonomous terminal agent and pay for ongoing model calls. <strong>Second Brain</strong> is built for real everyday work on Windows: <strong>one-click desktop simplicity + local-disk privacy + verified accuracy + any AI model on equal terms</strong>.',
+      's7.note': '<strong>Bottom line:</strong> <strong>Hermes</strong> is great for developers happy to configure an autonomous terminal agent and pay for ongoing model calls. <strong>Radian</strong> is built for real everyday work on Windows: <strong>one-click desktop simplicity + local-disk privacy + verified accuracy + any AI model on equal terms</strong>.',
 
       // Slide 8: Privacy & Reliability
       's8.eyebrow': '<span class="eyebrow-dot"></span>Private & Safe by Default',
@@ -590,11 +590,11 @@
       's9.d3': '<strong>7-day free trial:</strong> test every feature on your own files with zero limits before moving to a lifetime license.',
       's9.compactTitle': 'Compact Windows sidebar right next to your work',
       's9.compactSub': 'Snap it to the side of your screen — crisp, readable, and never gets in the way.',
-      's9.compactAlt': 'Compact Second Brain window on Windows',
+      's9.compactAlt': 'Compact Radian window on Windows',
 
       // Slide 10: Full Feature Catalog
       's10.eyebrow': '<span class="eyebrow-dot"></span>Complete Feature Set · Zero Tech Jargon Required',
-      's10.h2': 'Everything Second Brain does — for work, study, and daily life',
+      's10.h2': 'Everything Radian does — for work, study, and daily life',
       's10.lead': 'Designed not just for engineers, but for anyone who works with documents, spreadsheets, slides, and AI every day.',
       's10.c1Badge': '1 · File Search',
       's10.c1Title': 'Instant search across 9 formats',
@@ -624,8 +624,8 @@
       's10.a4Sub': 'research notes, archives, drafts & ideas',
 
       // Slide 11: Finale
-      's11.eyebrow': '<span class="eyebrow-dot"></span>Second Brain v1.2 · 7-day free trial',
-      's11.h1': 'Your second brain<br><span class="gradient-text keynote-mask">is ready now.</span>',
+      's11.eyebrow': '<span class="eyebrow-dot"></span>Radian v1.2 · 7-day free trial',
+      's11.h1': 'Your Radian<br><span class="gradient-text keynote-mask">is ready now.</span>',
       's11.lead': 'Install Setup.exe once — and keep every guide, spreadsheet, contract, and proven fix milliseconds away.',
       's11.k1Badge': 'Pays off on day 1',
       's11.k1Val': '~15 ms',
@@ -643,7 +643,7 @@
       's11.offer1': '✓ 7-day free trial → lifetime license, no recurring fees',
       's11.offer2': '✓ Classic Windows Setup.exe (~20 MB) · no Python or internet required',
       's11.offer3': '✓ RU / EN interface + personal setup help in Telegram',
-      's11.ctaBuy': 'Get Second Brain · Telegram @sillkiin',
+      's11.ctaBuy': 'Get Radian · Telegram @sillkiin',
       's11.ctaRestart': '↺ Back to start',
       's11.ctaOverview': '⊞ View all 11 slides (G)'
     }

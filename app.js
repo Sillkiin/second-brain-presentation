@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Second Brain v1.2 — Interactive Keynote Controller & Liquid Glass Canvas
+   Radian v1.2 — Interactive Keynote Controller & Liquid Glass Canvas
    ========================================================================== */
 
 (() => {
