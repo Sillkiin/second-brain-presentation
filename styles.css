@@ -1786,3 +1786,64 @@ body.motion-paused .progress-fill {
     gap: 6px 12px;
   }
 }
+
+/* Full Feature Catalog Slide (Slide 10) */
+.feat-catalog-card {
+  padding: 15px 17px !important;
+}
+
+.slide.active .feat-catalog-card {
+  animation: kpi-spring-in 480ms var(--ease-apple) both;
+}
+.slide.active .feat-catalog-card:nth-child(1) { animation-delay: 70ms; }
+.slide.active .feat-catalog-card:nth-child(2) { animation-delay: 130ms; }
+.slide.active .feat-catalog-card:nth-child(3) { animation-delay: 190ms; }
+.slide.active .feat-catalog-card:nth-child(4) { animation-delay: 250ms; }
+.slide.active .feat-catalog-card:nth-child(5) { animation-delay: 310ms; }
+.slide.active .feat-catalog-card:nth-child(6) { animation-delay: 370ms; }
+
+.feat-catalog-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-border-strong);
+}
+
+.audience-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.audience-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+}
+
+.audience-pill strong {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.audience-pill span {
+  font-size: 11.8px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+@media (max-width: 960px) {
+  .audience-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .audience-strip {
+    grid-template-columns: 1fr;
+  }
+}
