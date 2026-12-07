@@ -520,6 +520,7 @@ html, body {
 
 .keynote-mask {
   display: inline-block;
+  padding-right: 0.08em;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 920ms var(--ease-apple) 220ms;
 }
@@ -843,6 +844,10 @@ html, body {
 .code-block .tok-v   { color: var(--text-primary); }
 .code-block .tok-c   { color: var(--text-muted); }
 .code-block .tok-s   { color: var(--amber); }
+
+.code-block[data-copy] {
+  padding-right: 112px;
+}
 
 .copy-btn {
   position: absolute;
@@ -1440,11 +1445,16 @@ code.inline {
     padding: 10px 12px;
   }
 
-  .code-block {
+  .code-block,
+  .code-block[data-copy] {
     font-size: 11px;
     padding: 34px 12px 12px;
   }
-  .copy-btn {
+  .code-block[data-copy] {
+  padding-right: 112px;
+}
+
+.copy-btn {
     top: 7px;
     right: 7px;
     font-size: 11px;
