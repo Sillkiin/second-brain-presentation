@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Second Brain v1.0.0 — Интерактивная презентация</title>
-  <meta name="description" content="Локальная память и диагностика для техподдержки на Windows x64: Python 3.14 stdlib, SQLite FTS5, карточки *.support.md с SHA-256, потоковый разбор с ИИ и универсальный MCP-сервер.">
+  <title>Second Brain v1.1.0 — Интерактивная презентация</title>
+  <meta name="description" content="Локальная память и диагностика для техподдержки на Windows x64: Python 3.14 stdlib, SQLite FTS5, 9 форматов (.md, .txt, Word, Excel, PowerPoint, PDF, HTML, CSV, LOG), карточки *.support.md с SHA-256, потоковый разбор с ИИ и универсальный MCP-сервер.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Second Brain v1.0.0 — Думайте свободно. Система помнит всё.">
-  <meta property="og:description" content="Интерактивная презентация: мгновенный локальный поиск за 16 мс, 0 pip-зависимостей, дизайн Apple Liquid Glass и MCP-сервер для Codex, Claude Code, Cursor и Antigravity.">
+  <meta property="og:title" content="Second Brain v1.1.0 — Думайте свободно. Система помнит всё.">
+  <meta property="og:description" content="Интерактивная презентация: мгновенный локальный поиск за 16 мс, 9 форматов без API-ключей, дизайн Midnight Indigo Liquid Glass и MCP-сервер для Codex, Claude Code, Cursor и Antigravity.">
   <meta property="og:url" content="https://sillkiin.github.io/second-brain-presentation/">
   <meta property="og:image" content="https://sillkiin.github.io/second-brain-presentation/assets/media/keynote_hero_light.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
     <div class="hud-brand">
       <img class="hud-icon" src="assets/icon.png" alt="Second Brain">
       <span class="hud-title">Second Brain</span>
-      <span class="hud-version">v1.0.0</span>
+      <span class="hud-version">v1.1.0</span>
       <span class="hud-section-pill" id="hud-section">Введение</span>
     </div>
     <div class="hud-controls">
@@ -51,7 +51,7 @@
   <main class="deck" id="deck">
 
     <!-- ==================== SLIDE 1: HERO ==================== -->
-    <section class="slide active" data-title="Second Brain v1.0.0" data-section="Введение">
+    <section class="slide active" data-title="Second Brain v1.1.0" data-section="Введение">
       <div class="slide-media-bg" aria-hidden="true">
         <video class="dark-backdrop" src="assets/media/hero_liquid_glass.mp4" autoplay muted loop playsinline></video>
         <img class="light-backdrop" src="assets/media/keynote_hero_light.jpg" alt="">
@@ -61,8 +61,8 @@
         <div class="hero-app-badge reveal">
           <img class="hero-app-icon" src="assets/icon.png" alt="Иконка Second Brain">
           <div class="hero-badge-meta">
-            <div class="hero-badge-name">Second Brain v1.0.0</div>
-            <div class="hero-badge-sub">Windows x64 · Python 3.14 stdlib · SQLite FTS5</div>
+            <div class="hero-badge-name">Second Brain v1.1.0</div>
+            <div class="hero-badge-sub">Windows x64 · Python 3.14 stdlib · SQLite FTS5 · 9 форматов</div>
           </div>
         </div>
 
@@ -72,25 +72,25 @@
         </h1>
 
         <p class="slide-lead reveal d2">
-          Мгновенный поиск по проверенным карточкам <code class="inline">*.support.md</code> с контролем SHA-256, потоковый разбор с любой нейросетью, опциональный гибридный поиск и универсальный MCP-сервер (<code class="inline">stdio</code> + <code class="inline">Streamable HTTP</code>).
+          Мгновенный локальный поиск по карточкам <code class="inline">*.support.md</code> и 9 форматам документов (Word, Excel, PowerPoint, PDF, HTML, CSV, LOG) с контролем SHA-256, потоковым разбором ИИ и универсальным MCP-сервером.
         </p>
 
         <div class="kpi-strip reveal d3">
           <div class="glass-card kpi-tile">
-            <div class="kpi-value" data-count="0">0</div>
-            <div class="kpi-label">pip-зависимостей — только Python 3.14 stdlib + SQLite FTS5</div>
+            <div class="kpi-value" data-count="9">9</div>
+            <div class="kpi-label">форматов локально без API-ключей (.md, .txt, Word, Excel, PPTX, PDF, HTML, CSV, LOG)</div>
           </div>
           <div class="glass-card kpi-tile">
             <div class="kpi-value" data-count="16" data-suffix=" мс">16 мс</div>
-            <div class="kpi-label">медианный поиск (p95 17.6–18.1 мс при пороге ≤ 2000 мс)</div>
+            <div class="kpi-label">медианный поиск (warm p50 15.7 мс, p95 18.0 мс при пороге ≤ 2000 мс)</div>
           </div>
           <div class="glass-card kpi-tile">
-            <div class="kpi-value" data-count="120" data-suffix="/120">120/120</div>
-            <div class="kpi-label">релизных тестов <code class="inline">verify_release.py --gui</code> + 57/57 манифест</div>
+            <div class="kpi-value" data-count="123" data-suffix="/123">123/123</div>
+            <div class="kpi-label">автотестов OK (включая Tk GUI, headless Chromium и все 7 новых форматов)</div>
           </div>
           <div class="glass-card kpi-tile">
             <div class="kpi-value" data-count="130" data-suffix=" PASS">130 PASS</div>
-            <div class="kpi-label">приёмочный экзамен: 100% точность, 0/30 ложных шагов</div>
+            <div class="kpi-label">приёмочный экзамен: 100% точность verified_step, 0/30 ложных шагов</div>
           </div>
         </div>
 
@@ -106,7 +106,7 @@
     <section class="slide" data-title="Конвейер поиска и уровни доверия" data-section="1. Возможности">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>1 · Что делает Second Brain v1.0.0</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>1 · Что делает Second Brain v1.1.0</div>
           <h2 class="slide-h2">Детерминированный конвейер поиска без галлюцинаций</h2>
           <p class="slide-lead">Правила карточек и FTS5 выполняются локально за миллисекунды. Система никогда не выдаёт обычный текст за проверенную инструкцию.</p>
         </div>
@@ -241,7 +241,7 @@
               <ul class="feat-list">
                 <li><span class="feat-dot red"></span><span><strong>3 сигнала наверх списка:</strong> <code class="inline">high_failed_ratio</code> (доля «Не помогло» ≥ 50% при ≥ 3 исходах текущей ревизии), <code class="inline">expired</code> (просрочен срок), <code class="inline">stale_checked</code> (старше 180 дней).</span></li>
                 <li><span class="feat-dot"></span><span><strong>Оптимистичная блокировка:</strong> правка берёт <code class="inline">support-cards.lock</code>, сверяет <code class="inline">expected_revision</code> и <code class="inline">expected_sha</code>, при внешней правке отдаёт <code class="inline">409 Conflict</code>.</span></li>
-                <li><span class="feat-dot green"></span><span><strong>Журнал исходов:</strong> каждый поиск получает UUID; оценки <code class="inline">✓ Помогло</code> / <code class="inline">✕ Не помогло</code> / <code class="inline">↗ Передано</code> пишутся в <code class="inline">support-observations.sqlite3</code>.</span></li>
+                <li><span class="feat-dot green"></span><span><strong>Удобная вкладка «Карточки»:</strong> кнопка <strong>«+ Новая карточка»</strong> с нуля через diff, живой поиск и фильтры (<code class="inline">Все · С предупреждениями · Проверено · Черновик · Отозвано</code>).</span></li>
               </ul>
             </div>
           </div>
@@ -281,7 +281,7 @@
               <ul class="feat-list">
                 <li><span class="feat-dot"></span><span><strong><code class="inline">POST /analyze/stream</code>:</strong> события <code class="inline">sources → delta → done</code>, до 6 SHA-сверенных фрагментов (~1800 символов), автооткат на обычный ответ без SSE.</span></li>
                 <li><span class="feat-dot green"></span><span><strong>Кликабельные сноски <code class="inline">[1]</code>, <code class="inline">[2]</code>:</strong> открывают шторку <code class="inline">#source-sheet</code> на нужной строке со сверкой SHA-256.</span></li>
-                <li><span class="feat-dot amber"></span><span><strong>Мгновенная отмена:</strong> <code class="inline">AbortController</code> в браузере + <code class="inline">StreamCancellation</code> (<code class="inline">shutdown(SHUT_RDWR)</code>) на сервере.</span></li>
+                <li><span class="feat-dot amber"></span><span><strong>«Уточнить разбор» + отмена:</strong> поле уточняющего вопроса прямо под ответом ИИ, мгновенная отмена <code class="inline">AbortController</code> + <code class="inline">SHUT_RDWR</code>.</span></li>
                 <li><span class="feat-dot"></span><span><strong><code class="inline">AI-Drafts.support.md</code>:</strong> форма черновика, unified diff (<code class="inline">preview_draft</code>) и обязательная галочка подтверждения.</span></li>
               </ul>
             </div>
@@ -433,8 +433,8 @@
             <p class="card-text">Обычные файлы с прежними <code class="inline">(size, mtime_ns)</code> пропускаются мгновенно; переименование сохраняет явный <code class="inline">ID:</code> без ложных дублей.</p>
           </div>
           <div class="glass-card" style="padding: 16px 18px;">
-            <div class="card-title">Отсев шума и секретов</div>
-            <p class="card-text">Только UTF-8 <code class="inline">.md/.txt ≤ 1 МБ</code>, пропуск <code class="inline">node_modules/build/_archive</code>, <code class="inline">.secondbrainignore</code>, симлинков и файлов с паролями/ключами (<code class="inline">SENSITIVE</code>).</p>
+            <div class="card-title">9 форматов, отсев шума и секретов</div>
+            <p class="card-text">UTF-8 <code class="inline">.md/.txt</code> + локальные <code class="inline">.docx/.xlsx/.pptx/.pdf/.html/.csv/.log</code> (защита от zip-bomb до 16 МБ), пропуск <code class="inline">node_modules/build/_archive</code>, <code class="inline">.secondbrainignore</code> и файлов с секретами (<code class="inline">SENSITIVE</code>).</p>
           </div>
         </div>
       </div>
@@ -496,10 +496,10 @@
         <div class="grid-2-wide-right reveal d1">
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div class="glass-card" style="padding: 16px 18px; display:flex; align-items:center; gap:14px;">
-              <img src="assets/icon.png" alt="Новая графитовая иконка" style="width:58px; height:58px; border-radius:14px; box-shadow:0 10px 24px rgba(0,0,0,0.3);">
+              <img src="assets/icon.png" alt="Фирменный логотип Second Brain" style="width:58px; height:58px; border-radius:14px; box-shadow:0 10px 24px rgba(14,19,38,0.4);">
               <div>
-                <div class="card-title" style="margin-bottom:4px;">Новая графитовая иконка</div>
-                <p class="card-text">Минималистичный тёмно-графитовый squircle (<code class="inline">ui/icon.png</code> и <code class="inline">second-brain.ico</code>) с чистыми слоями карточек и синим акцентом.</p>
+                <div class="card-title" style="margin-bottom:4px;">Дизайн Midnight Indigo Liquid Glass</div>
+                <p class="card-text">Фирменный логотип со стеклянными карточками и мозгом, единая палитра индиго + пружинная физика <code class="inline">stepSpring</code> (капля на кнопках, «жидкая линза» вкладок, шторка смены темы).</p>
               </div>
             </div>
 
@@ -715,7 +715,7 @@ py -3.14 -X utf8 -B .\project_memory.py --store '&lt;store&gt;' support card upd
         <div class="slide-media-scrim"></div>
       </div>
       <div class="slide-inner hero-center">
-        <div class="eyebrow reveal"><span class="eyebrow-dot"></span>Новая эра точности · Релиз v1.0.0</div>
+        <div class="eyebrow reveal"><span class="eyebrow-dot"></span>Новая эра точности · Релиз v1.1.0</div>
         <h2 class="slide-h1 reveal d1">
           Ваш второй мозг<br>
           <span class="gradient-text keynote-mask">уже включён.</span>
@@ -723,24 +723,24 @@ py -3.14 -X utf8 -B .\project_memory.py --store '&lt;store&gt;' support card upd
 
         <div class="grid-4 reveal d2" style="width:100%; max-width:1100px; text-align:left;">
           <div class="glass-card">
-            <span class="badge badge-green">MANIFEST.sha256</span>
-            <div class="kpi-value" style="margin-top:10px;">57 / 57</div>
-            <div class="kpi-label">Точное совпадение состава и SHA-256 файлов поставки, 0 лишних <code class="inline">__pycache__</code>.</div>
+            <span class="badge badge-blue">9 форматов локально</span>
+            <div class="kpi-value" style="margin-top:10px;">0 API-ключей</div>
+            <div class="kpi-label">Word, Excel, PowerPoint, PDF, HTML, CSV, LOG, Markdown и TXT с проверкой SHA-256 и фильтром секретов.</div>
           </div>
           <div class="glass-card">
-            <span class="badge badge-green">verify_release --gui</span>
-            <div class="kpi-value" style="margin-top:10px;">120 / 120</div>
-            <div class="kpi-label">0 ошибок, 0 пропусков. Включая Tk GUI, headless Chromium, 4 HTTP MCP-сессии и WAL-бэкап.</div>
+            <span class="badge badge-green">Полный регресс</span>
+            <div class="kpi-value" style="margin-top:10px;">123 / 123</div>
+            <div class="kpi-label">0 ошибок, 0 пропусков. Включая Tk GUI, headless Chromium, 4 HTTP MCP-сессии, WAL-бэкап и v1.1-экстракторы.</div>
           </div>
           <div class="glass-card">
             <span class="badge badge-green">acceptance_exam</span>
             <div class="kpi-value" style="margin-top:10px;">130 PASS</div>
-            <div class="kpi-label">115 языковых (100% точность, 0/30 ложных) + 15 операционных. Warm p50 16.0 мс, p95 18.1 мс.</div>
+            <div class="kpi-label">115 языковых (100% точность, 0/30 ложных) + 15 операционных. Warm p50 15.7 мс, p95 18.0 мс.</div>
           </div>
           <div class="glass-card">
-            <span class="badge badge-blue">UI &amp; Изоляция</span>
+            <span class="badge badge-blue">UI &amp; Liquid Glass</span>
             <div class="kpi-value" style="margin-top:10px;">12 / 12 PNG</div>
-            <div class="kpi-label">Проверено в реальном Chrome: 0 ошибок HTTP/JS, 0 переполнения на 390×844.</div>
+            <div class="kpi-label">Единая палитра Midnight Indigo, пружинная физика интерфейса, 0 ошибок HTTP/JS, 0 переполнения на 390×844.</div>
           </div>
         </div>
 
@@ -772,7 +772,7 @@ py -3.14 -X utf8 -B .\project_memory.py --store '&lt;store&gt;' support card upd
   <!-- Slide Overview Grid -->
   <div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Обзор слайдов">
     <div class="overview-header">
-      <h2>Все слайды презентации Second Brain v1.0.0</h2>
+      <h2>Все слайды презентации Second Brain v1.1.0</h2>
       <button class="btn-glass" id="overview-close">Закрыть (Esc)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>

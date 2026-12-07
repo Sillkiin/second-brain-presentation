@@ -1,4 +1,4 @@
-# Second Brain v1.0.0 — Интерактивная презентация
+# Second Brain v1.1.0 — Интерактивная презентация
 
 Онлайн-версия презентации (Apple Keynote / Liquid Glass):
 **https://sillkiin.github.io/second-brain-presentation/**
