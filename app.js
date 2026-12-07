@@ -1,9 +1,12 @@
 /* ==========================================================================
-   Second Brain v1.1 — Interactive Keynote Controller & Liquid Glass Canvas
+   Second Brain v1.2 — Interactive Keynote Controller & Liquid Glass Canvas
    ========================================================================== */
 
 (() => {
   'use strict';
+
+  const i18n = window.SB_I18N;
+  const t = (key) => (i18n ? i18n.t(key) : key);
 
   const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
@@ -17,8 +20,11 @@
   const btnPrev = document.getElementById('btn-prev');
   const btnNext = document.getElementById('btn-next');
   const btnTheme = document.getElementById('btn-theme');
+  const btnThemeIco = document.getElementById('btn-theme-ico');
+  const btnThemeLbl = document.getElementById('btn-theme-lbl');
   const btnMotion = document.getElementById('btn-motion');
   const btnOverview = document.getElementById('btn-overview');
+  const btnLang = document.getElementById('btn-lang');
   const dotsWrap = document.getElementById('slide-dots');
   const overview = document.getElementById('overview');
   const overviewGrid = document.getElementById('overview-grid');
@@ -30,8 +36,6 @@
   slides.forEach((slide, idx) => {
     const dot = document.createElement('button');
     dot.className = 'slide-dot';
-    dot.setAttribute('aria-label', `Слайд ${idx + 1}: ${slide.dataset.title || ''}`);
-    dot.title = `${idx + 1}. ${slide.dataset.title || ''}`;
     dot.addEventListener('click', () => goTo(idx));
     dotsWrap.appendChild(dot);
 
@@ -39,8 +43,8 @@
     tile.className = 'overview-item';
     tile.innerHTML = `
       <div class="overview-num">${idx + 1} / ${total}</div>
-      <div class="overview-title">${slide.dataset.title || ''}</div>
-      <div class="overview-sec">${slide.dataset.section || ''}</div>
+      <div class="overview-title"></div>
+      <div class="overview-sec"></div>
     `;
     tile.addEventListener('click', () => {
       goTo(idx);
@@ -51,6 +55,29 @@
 
   const dots = Array.from(dotsWrap.querySelectorAll('.slide-dot'));
   const overviewItems = Array.from(overviewGrid.querySelectorAll('.overview-item'));
+
+  function syncSlideMetaUI() {
+    const slideWord = t('nav.slideWord') || 'Slide';
+    slides.forEach((slide, idx) => {
+      const title = slide.dataset.title || '';
+      const section = slide.dataset.section || '';
+      const dot = dots[idx];
+      if (dot) {
+        dot.setAttribute('aria-label', `${slideWord} ${idx + 1}: ${title}`);
+        dot.title = `${idx + 1}. ${title}`;
+      }
+      const tile = overviewItems[idx];
+      if (tile) {
+        const titleEl = tile.querySelector('.overview-title');
+        const secEl = tile.querySelector('.overview-sec');
+        if (titleEl) titleEl.textContent = title;
+        if (secEl) secEl.textContent = section;
+      }
+    });
+    if (hudSection && slides[current]) {
+      hudSection.textContent = slides[current].dataset.section || '';
+    }
+  }
 
   // --- Navigation ---
   function goTo(index) {
@@ -89,9 +116,15 @@
   document.getElementById('btn-restart')?.addEventListener('click', () => goTo(0));
 
   // --- Theme Switcher ---
+  function updateThemeButton(theme) {
+    const isDark = theme === 'dark';
+    if (btnThemeIco) btnThemeIco.textContent = isDark ? '☀' : '☾';
+    if (btnThemeLbl) btnThemeLbl.textContent = isDark ? t('hud.themeLight') : t('hud.themeDark');
+  }
+
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    btnTheme.textContent = theme === 'dark' ? '☀ Светлая' : '☾ Тёмная';
+    updateThemeButton(theme);
     try { localStorage.setItem('sb_pres_theme', theme); } catch (_) {}
   }
 
@@ -108,6 +141,15 @@
     const saved = localStorage.getItem('sb_pres_theme');
     if (saved === 'light' || saved === 'dark') setTheme(saved);
   } catch (_) {}
+
+  // --- Language Switcher ---
+  function toggleLang() {
+    if (!i18n) return;
+    const next = i18n.getLang() === 'ru' ? 'en' : 'ru';
+    i18n.applyLang(next, { persist: true, updateUrl: true });
+  }
+
+  btnLang?.addEventListener('click', toggleLang);
 
   // --- Overview Overlay ---
   function openOverview() { overview.classList.add('open'); }
@@ -163,25 +205,18 @@
   });
 
   // --- Interactive Flow Inspector (Slide 3) ---
-  const pipeDetails = {
-    query: '<strong>1. Ваш вопрос:</strong> пишите своими словами, вставляйте код ошибки или тему. Поиск проходит на вашем компьютере за доли секунды — интернет не нужен.',
-    understand: '<strong>2. Разбор смысла:</strong> система исправляет опечатки, выделяет коды ошибок и не путает текущую проблему с примерами, цитатами или тем, что было вчера.',
-    verify: '<strong>3. Проверка актуальности:</strong> перед показом ответа программа сверяет исходные файлы на диске — если документ только что правили, вы не получите устаревший совет.',
-    verified: '<strong>Проверенный шаг:</strong> найдено точное подтверждённое решение — вы сразу видите первое действие, имя файла, номер строки и дату последней проверки.',
-    clarify: '<strong>Нужно уточнение:</strong> если в базе есть несколько похожих моделей или вариантов, система задаст один короткий вопрос с кнопками вместо того, чтобы угадывать.',
-    source: '<strong>Цитата для сверки:</strong> найден подходящий фрагмент в Word, Excel, PDF или заметке. Вы видите точную строку и сразу понимаете, что это материал для сверки.',
-    guard: '<strong>Файл изменился или есть спор:</strong> если исходный документ обновился или два правила противоречат друг другу, система честно предупредит и не даст ошибиться.'
-  };
-
   const pipeNodes = Array.from(document.querySelectorAll('.pipe-node[data-pipe]'));
   const pipeDetailBox = document.getElementById('pipeline-detail');
   let pipeTourTimer = null;
+  let activePipeKey = null;
 
   function selectPipeNode(key) {
+    activePipeKey = key;
     pipeNodes.forEach((n) => n.classList.toggle('selected', n.dataset.pipe === key));
-    if (pipeDetailBox && pipeDetails[key]) {
+    const details = i18n ? i18n.getPipeDetails() : {};
+    if (pipeDetailBox && details[key]) {
       const span = pipeDetailBox.querySelector('span');
-      if (span) span.innerHTML = pipeDetails[key];
+      if (span) span.innerHTML = details[key];
     }
   }
 
@@ -214,15 +249,15 @@
     countersAnimated = true;
     document.querySelectorAll('.kpi-value[data-count]').forEach((el) => {
       const target = Number(el.dataset.count);
-      const prefix = el.dataset.prefix || '';
-      const suffix = el.dataset.suffix || '';
-      if (!target) { el.textContent = `${prefix}0${suffix}`; return; }
+      const getPrefix = () => el.dataset.prefix || '';
+      const getSuffix = () => el.dataset.suffix || '';
+      if (!target) { el.textContent = `${getPrefix()}0${getSuffix()}`; return; }
       const duration = 680;
       const start = performance.now();
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+        el.textContent = `${getPrefix()}${Math.round(target * eased)}${getSuffix()}`;
         if (p < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
@@ -258,6 +293,8 @@
       openOverview();
     } else if (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') {
       toggleMotion();
+    } else if (e.key === 'l' || e.key === 'L' || e.key === 'д' || e.key === 'Д') {
+      toggleLang();
     }
   });
 
@@ -266,16 +303,16 @@
   let touchStartY = 0;
   let touchIgnore = false;
   window.addEventListener('touchstart', (e) => {
-    const t = e.changedTouches[0];
-    touchStartX = t.screenX;
-    touchStartY = t.screenY;
+    const t0 = e.changedTouches[0];
+    touchStartX = t0.screenX;
+    touchStartY = t0.screenY;
     touchIgnore = Boolean(e.target.closest('.pipeline-scroll, .compare-scroll'));
   }, { passive: true });
   window.addEventListener('touchend', (e) => {
     if (touchIgnore || lightbox.classList.contains('open') || overview.classList.contains('open')) return;
-    const t = e.changedTouches[0];
-    const dx = t.screenX - touchStartX;
-    const dy = t.screenY - touchStartY;
+    const t0 = e.changedTouches[0];
+    const dx = t0.screenX - touchStartX;
+    const dy = t0.screenY - touchStartY;
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       goTo(dx < 0 ? current + 1 : current - 1);
     }
@@ -340,11 +377,16 @@
     rafId = requestAnimationFrame(renderCanvas);
   }
 
-  function toggleMotion() {
-    motionEnabled = !motionEnabled;
+  function updateMotionButton() {
     btnMotion.classList.toggle('active', motionEnabled);
     btnMotion.setAttribute('aria-pressed', String(motionEnabled));
-    btnMotion.textContent = motionEnabled ? '✦ Анимация' : '✦ Пауза';
+    btnMotion.textContent = motionEnabled ? t('hud.motionOn') : t('hud.motionOff');
+    document.body.classList.toggle('motion-paused', !motionEnabled);
+  }
+
+  function toggleMotion() {
+    motionEnabled = !motionEnabled;
+    updateMotionButton();
     document.querySelectorAll('.orb').forEach((o) => {
       o.style.animationPlayState = motionEnabled ? 'running' : 'paused';
     });
@@ -361,12 +403,28 @@
     }
   }
 
+  // React to language changes
+  window.addEventListener('sb:langchange', () => {
+    syncSlideMetaUI();
+    updateThemeButton(document.documentElement.getAttribute('data-theme') || 'dark');
+    updateMotionButton();
+    if (activePipeKey) {
+      selectPipeNode(activePipeKey);
+    }
+  });
+
   btnMotion.addEventListener('click', toggleMotion);
-  btnMotion.classList.toggle('active', motionEnabled);
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
   if (motionEnabled) renderCanvas();
 
-  // Initialize Slide 1
+  // Initialize language & Slide 1
+  if (i18n) {
+    i18n.applyLang(i18n.getInitialLang(), { persist: false });
+  } else {
+    syncSlideMetaUI();
+    updateThemeButton(document.documentElement.getAttribute('data-theme') || 'dark');
+    updateMotionButton();
+  }
   goTo(0);
 })();

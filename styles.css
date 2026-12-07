@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Second Brain v1.1 — Apple Keynote / Liquid Glass Interactive Presentation
+   Second Brain v1.2 — Apple Keynote / Liquid Glass Interactive Presentation
    Brand Palette: Midnight Slate (#141833 / #191d38), Smoked Glass (#263147 / #2b385a),
    Frosted Steel (#7487ae / #9cacce), Ice Highlights (#d9e1ee / #f8fbff)
    ========================================================================== */
@@ -1611,6 +1611,26 @@ code.inline {
   transform: translateY(-1px);
 }
 
+.hud-lang {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  min-width: 34px;
+  justify-content: center;
+  border-color: var(--glass-border);
+  background: var(--accent-soft);
+}
+
+.hud-lang:hover {
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-hover);
+}
+
+.hud-ico {
+  line-height: 1;
+}
+
 .offer-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1780,7 +1800,8 @@ body.motion-paused .progress-fill {
   }
   .hud-title,
   .hud-version,
-  .hud-section-pill {
+  .hud-section-pill,
+  .hud-lbl {
     display: none !important;
   }
   .hud-controls {
@@ -1789,7 +1810,14 @@ body.motion-paused .progress-fill {
   }
   .hud-btn {
     padding: 5px 8px !important;
-    font-size: 11.5px !important;
+    font-size: 12px !important;
+    min-width: 28px;
+    justify-content: center;
+  }
+  .hud-lang {
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    min-width: 30px;
   }
   .hud-cta {
     padding: 5px 10px !important;
@@ -1797,6 +1825,7 @@ body.motion-paused .progress-fill {
   }
   .hud-counter {
     font-size: 11px !important;
+    min-width: 38px !important;
     padding-left: 2px !important;
   }
   .cta-row .badge-muted {

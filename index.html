@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Second Brain v1.1 — Личная база знаний без облака и выдумок</title>
-  <meta name="description" content="Second Brain для Windows (.exe): мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за доли секунды. Только проверенные факты из ваших файлов, 100% приватность и работа с любой нейросетью.">
+  <title>Second Brain v1.2 — Личная база знаний без облака и выдумок</title>
+  <meta name="description" content="Second Brain v1.2 для Windows (Setup.exe, ~20 МБ): 7 дней бесплатно на пробу, интерфейс RU / EN, мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за ~15 мс без облака и выдумок.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Second Brain — Думайте свободно. Система помнит всё.">
-  <meta property="og:description" content="Обычная программа для Windows (~39 МБ): ищет по 9 форматам документов за ~15 мс, отвечает с точной ссылкой на строку, не отправляет файлы в облако и дружит с любыми ИИ.">
+  <meta property="og:title" content="Second Brain v1.2 — Думайте свободно. Система помнит всё.">
+  <meta property="og:description" content="Классический установщик Windows Setup.exe (~20 МБ): 7 дней бесплатно, интерфейс RU / EN, поиск по 9 форматам документов за ~15 мс с точной ссылкой на строку, 100% локально.">
   <meta property="og:url" content="https://sillkiin.github.io/second-brain-presentation/">
   <meta property="og:image" content="https://sillkiin.github.io/second-brain-presentation/assets/media/keynote_hero_light.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,14 +36,15 @@
     <div class="hud-brand">
       <img class="hud-icon" src="assets/icon.png" alt="Second Brain">
       <span class="hud-title">Second Brain</span>
-      <span class="hud-version">v1.1</span>
+      <span class="hud-version">v1.2</span>
       <span class="hud-section-pill" id="hud-section">Обзор</span>
     </div>
     <div class="hud-controls">
-      <button class="hud-btn" id="btn-motion" title="Пауза или старт фоновой анимации (M)" aria-pressed="true">✦ Анимация</button>
-      <button class="hud-btn" id="btn-theme" title="Переключить тему (T)">☀ Светлая</button>
-      <button class="hud-btn" id="btn-overview" title="Сетка слайдов (G)">⊞ Слайды</button>
-      <a class="hud-btn hud-cta" href="https://t.me/sillkiin" target="_blank" rel="noopener noreferrer" title="Приобрести Second Brain в Telegram @sillkiin">Приобрести</a>
+      <button class="hud-btn" id="btn-motion" data-i18n-title="hud.motionTitle" title="Пауза или старт фоновой анимации (M)" aria-pressed="true">✦ Анимация</button>
+      <button class="hud-btn" id="btn-theme" data-i18n-title="hud.themeTitle" title="Переключить тему (T)"><span class="hud-ico" id="btn-theme-ico">☀</span><span class="hud-lbl" id="btn-theme-lbl">Светлая</span></button>
+      <button class="hud-btn" id="btn-overview" data-i18n-title="hud.slidesTitle" title="Сетка слайдов (G)"><span class="hud-ico">⊞</span><span class="hud-lbl" data-i18n="hud.slides">Слайды</span></button>
+      <button class="hud-btn hud-lang" id="btn-lang" data-i18n="hud.langBtn" data-i18n-title="hud.langTitle" data-i18n-aria="hud.langAria" title="Switch to English (L)" aria-label="Переключить язык на английский">EN</button>
+      <a class="hud-btn hud-cta" id="btn-hud-cta" href="https://t.me/sillkiin" target="_blank" rel="noopener noreferrer" data-i18n="hud.buy" data-i18n-title="hud.buyTitle" title="Приобрести Second Brain в Telegram @sillkiin">Приобрести</a>
       <span class="hud-counter" id="hud-counter">1 / 11</span>
     </div>
   </header>
@@ -52,7 +53,7 @@
   <main class="deck" id="deck">
 
     <!-- ==================== SLIDE 1: HERO ==================== -->
-    <section class="slide active" data-title="Second Brain v1.1" data-section="Обзор">
+    <section class="slide active" data-title="Second Brain v1.2" data-section="Обзор">
       <div class="slide-media-bg" aria-hidden="true">
         <video class="dark-backdrop" src="assets/media/hero_liquid_glass.mp4" autoplay muted loop playsinline></video>
         <img class="light-backdrop" src="assets/media/keynote_hero_light.jpg" alt="">
@@ -60,45 +61,45 @@
       </div>
       <div class="slide-inner hero-center">
         <div class="hero-app-badge reveal">
-          <img class="hero-app-icon" src="assets/icon.png" alt="Иконка Second Brain">
+          <img class="hero-app-icon" src="assets/icon.png" data-i18n-alt="s1.iconAlt" alt="Иконка Second Brain">
           <div class="hero-badge-meta">
-            <div class="hero-badge-name">Second Brain v1.1</div>
-            <div class="hero-badge-sub">Программа для Windows (.exe) · ~39 МБ · Без облака и подписок</div>
+            <div class="hero-badge-name" data-i18n="s1.badgeName">Second Brain v1.2</div>
+            <div class="hero-badge-sub" data-i18n="s1.badgeSub">Установщик Windows Setup.exe (~20 МБ) · 7 дней бесплатно · Интерфейс RU / EN</div>
           </div>
         </div>
 
-        <h1 class="slide-h1 reveal d1">
+        <h1 class="slide-h1 reveal d1" data-i18n-html="s1.h1">
           Думайте свободно.<br>
           <span class="gradient-text keynote-mask">Система помнит всё.</span>
         </h1>
 
-        <p class="slide-lead reveal d2">
+        <p class="slide-lead reveal d2" data-i18n="s1.lead">
           Мгновенный поиск по вашим файлам за доли секунды — только проверенные факты из документов Word, Excel, PowerPoint, PDF и заметок, без выдумок и отправки данных в интернет.
         </p>
 
         <div class="kpi-strip reveal d3">
           <div class="glass-card kpi-tile">
             <div class="kpi-value" data-count="9">9</div>
-            <div class="kpi-label">форматов файлов: Word, Excel, PowerPoint, PDF, CSV, HTML, Markdown, TXT и логи</div>
+            <div class="kpi-label" data-i18n="s1.kpi1Label">форматов файлов: Word, Excel, PowerPoint, PDF, CSV, HTML, Markdown, TXT и логи</div>
           </div>
           <div class="glass-card kpi-tile">
-            <div class="kpi-value" data-count="15" data-prefix="~" data-suffix=" мс">~15 мс</div>
-            <div class="kpi-label">среднее время ответа — сразу с точной ссылкой на нужный файл и строку</div>
+            <div class="kpi-value" data-count="15" data-prefix="~" data-suffix=" мс" data-i18n-prefix="s1.kpi2Prefix" data-i18n-suffix="s1.kpi2Suffix">~15 мс</div>
+            <div class="kpi-label" data-i18n="s1.kpi2Label">среднее время ответа — сразу с точной ссылкой на нужный файл и строку</div>
           </div>
           <div class="glass-card kpi-tile">
-            <div class="kpi-value" data-count="100" data-suffix="%">100%</div>
-            <div class="kpi-label">точность на 130 проверочных сценариях и 0 ложных срабатываний</div>
+            <div class="kpi-value" data-count="100" data-suffix="%" data-i18n-suffix="s1.kpi3Suffix">100%</div>
+            <div class="kpi-label" data-i18n="s1.kpi3Label">точность на 130 проверочных сценариях и 0 ложных срабатываний</div>
           </div>
           <div class="glass-card kpi-tile">
-            <div class="kpi-value" data-count="0" data-suffix=" ₽">0 ₽</div>
-            <div class="kpi-label">на обязательные подписки и облако — работает прямо на вашем компьютере</div>
+            <div class="kpi-value" data-count="0" data-prefix="" data-suffix=" ₽" data-i18n-prefix="s1.kpi4Prefix" data-i18n-suffix="s1.kpi4Suffix">0 ₽</div>
+            <div class="kpi-label" data-i18n="s1.kpi4Label">7 дней бесплатно на пробу → бессрочная лицензия без облака и обязательных подписок</div>
           </div>
         </div>
 
         <div class="cta-row reveal d4">
-          <button class="btn-primary btn-shimmer" id="btn-start">Смотреть презентацию →</button>
-          <button class="btn-glass" id="btn-hero-theme">Переключить тему (T)</button>
-          <span class="badge badge-muted">← / → слайды · G сетка · Клик по скриншотам — увеличение</span>
+          <button class="btn-primary btn-shimmer" id="btn-start" data-i18n="s1.ctaStart">Смотреть презентацию →</button>
+          <button class="btn-glass" id="btn-hero-theme" data-i18n="s1.ctaTheme">Переключить тему (T)</button>
+          <span class="badge badge-muted" data-i18n="s1.hint">← / → слайды · G сетка · L язык · Клик по скриншотам — увеличение</span>
         </div>
       </div>
     </section>
@@ -107,50 +108,50 @@
     <section class="slide" data-title="Проблема и решение" data-section="Зачем это нужно">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>По факту · Почему это нужно прямо сейчас</div>
-          <h2 class="slide-h2">Порядок в документах вместо часов ручного поиска</h2>
-          <p class="slide-lead">Инструкции, прайсы, регламенты и прошлые решения уже есть на вашем диске — просто в нужный момент их невозможно быстро найти.</p>
+          <div class="eyebrow" data-i18n-html="s2.eyebrow"><span class="eyebrow-dot"></span>По факту · Почему это нужно прямо сейчас</div>
+          <h2 class="slide-h2" data-i18n="s2.h2">Порядок в документах вместо часов ручного поиска</h2>
+          <p class="slide-lead" data-i18n="s2.lead">Инструкции, прайсы, регламенты и прошлые решения уже есть на вашем диске — просто в нужный момент их невозможно быстро найти.</p>
         </div>
 
         <div class="grid-2 reveal d1">
           <div class="glass-card pain-card">
-            <span class="badge badge-red" style="margin-bottom: 10px;">Знакомая боль</span>
-            <div class="card-title">Что тормозит работу каждый день</div>
+            <span class="badge badge-red" style="margin-bottom: 10px;" data-i18n="s2.painBadge">Знакомая боль</span>
+            <div class="card-title" data-i18n="s2.painTitle">Что тормозит работу каждый день</div>
             <ul class="feat-list">
-              <li><span class="feat-dot red"></span><span><strong>Файлы разбросаны по десяткам папок:</strong> Word, Excel, PDF и заметки лежат в разных местах — поиск нужного абзаца съедает по 15–30 минут.</span></li>
-              <li><span class="feat-dot red"></span><span><strong>Обычные нейросети выдумывают:</strong> чат-боты не видят ваши локальные папки, а если загрузить документ вручную — могут нафантазировать детали.</span></li>
-              <li><span class="feat-dot red"></span><span><strong>Риск утечки данных:</strong> загружать договоры, прайсы, инструкции и клиентские разборы в чужое облако небезопасно и часто запрещено.</span></li>
-              <li><span class="feat-dot red"></span><span><strong>Опыт теряется:</strong> одно и то же решение приходится искать заново каждый месяц.</span></li>
+              <li><span class="feat-dot red"></span><span data-i18n-html="s2.pain1"><strong>Файлы разбросаны по десяткам папок:</strong> Word, Excel, PDF и заметки лежат в разных местах — поиск нужного абзаца съедает по 15–30 минут.</span></li>
+              <li><span class="feat-dot red"></span><span data-i18n-html="s2.pain2"><strong>Обычные нейросети выдумывают:</strong> чат-боты не видят ваши локальные папки, а если загрузить документ вручную — могут нафантазировать детали.</span></li>
+              <li><span class="feat-dot red"></span><span data-i18n-html="s2.pain3"><strong>Риск утечки данных:</strong> загружать договоры, прайсы, инструкции и клиентские разборы в чужое облако небезопасно и часто запрещено.</span></li>
+              <li><span class="feat-dot red"></span><span data-i18n-html="s2.pain4"><strong>Опыт теряется:</strong> одно и то же решение приходится искать заново каждый месяц.</span></li>
             </ul>
           </div>
 
           <div class="glass-card solution-card">
-            <span class="badge badge-green" style="margin-bottom: 10px;">Решение Second Brain</span>
-            <div class="card-title">Личная «вторая память» на вашем ПК</div>
+            <span class="badge badge-green" style="margin-bottom: 10px;" data-i18n="s2.solBadge">Решение Second Brain</span>
+            <div class="card-title" data-i18n="s2.solTitle">Личная «вторая память» на вашем ПК</div>
             <ul class="feat-list">
-              <li><span class="feat-dot green"></span><span><strong>Указываете папку — готово:</strong> программа сама читает 9 форматов документов и автоматически подхватывает новые правки.</span></li>
-              <li><span class="feat-dot green"></span><span><strong>Ответ с точной цитатой:</strong> система показывает конкретный файл и номер строки — вы сразу видите источник, а не догадку.</span></li>
-              <li><span class="feat-dot green"></span><span><strong>Работает даже без интернета:</strong> все файлы и индекс остаются только на вашем диске.</span></li>
-              <li><span class="feat-dot green"></span><span><strong>Запоминает, что реально помогло:</strong> удачные решения сохраняются в карточки и сразу всплывают при похожем вопросе.</span></li>
+              <li><span class="feat-dot green"></span><span data-i18n-html="s2.sol1"><strong>Указываете папку — готово:</strong> программа сама читает 9 форматов документов и автоматически подхватывает новые правки.</span></li>
+              <li><span class="feat-dot green"></span><span data-i18n-html="s2.sol2"><strong>Ответ с точной цитатой:</strong> система показывает конкретный файл и номер строки — вы сразу видите источник, а не догадку.</span></li>
+              <li><span class="feat-dot green"></span><span data-i18n-html="s2.sol3"><strong>Работает даже без интернета:</strong> все файлы и индекс остаются только на вашем диске.</span></li>
+              <li><span class="feat-dot green"></span><span data-i18n-html="s2.sol4"><strong>Запоминает, что реально помогло:</strong> удачные решения сохраняются в карточки и сразу всплывают при похожем вопросе.</span></li>
             </ul>
           </div>
         </div>
 
         <div class="grid-3 reveal d2">
           <div class="glass-card accent-card" style="padding: 14px 18px;">
-            <span class="badge badge-green" style="margin-bottom: 6px;">Поддержка и сервис</span>
-            <div class="card-title" style="margin-bottom: 4px;">Ответ клиенту за секунды</div>
-            <p class="card-text">Вместо перебора инструкций — готовый проверенный шаг и ссылка на регламент за ~15 мс.</p>
+            <span class="badge badge-green" style="margin-bottom: 6px;" data-i18n="s2.use1Badge">Поддержка и сервис</span>
+            <div class="card-title" style="margin-bottom: 4px;" data-i18n="s2.use1Title">Ответ клиенту за секунды</div>
+            <p class="card-text" data-i18n="s2.use1Text">Вместо перебора инструкций — готовый проверенный шаг и ссылка на регламент за ~15 мс.</p>
           </div>
           <div class="glass-card accent-card" style="padding: 14px 18px;">
-            <span class="badge badge-blue" style="margin-bottom: 6px;">Продажи, юристы, бухгалтерия</span>
-            <div class="card-title" style="margin-bottom: 4px;">Прайсы и договоры без утечек</div>
-            <p class="card-text">Поиск по Word, Excel и PDF на своём диске — без загрузки коммерческих файлов в облако.</p>
+            <span class="badge badge-blue" style="margin-bottom: 6px;" data-i18n="s2.use2Badge">Продажи, юристы, бухгалтерия</span>
+            <div class="card-title" style="margin-bottom: 4px;" data-i18n="s2.use2Title">Прайсы и договоры без утечек</div>
+            <p class="card-text" data-i18n="s2.use2Text">Поиск по Word, Excel и PDF на своём диске — без загрузки коммерческих файлов в облако.</p>
           </div>
           <div class="glass-card accent-card" style="padding: 14px 18px;">
-            <span class="badge badge-amber" style="margin-bottom: 6px;">Инженеры и личная база</span>
-            <div class="card-title" style="margin-bottom: 4px;">Свобода выбора нейросети</div>
-            <p class="card-text">Работает без интернета или с любой моделью на равных — все прошлые решения всегда под рукой.</p>
+            <span class="badge badge-amber" style="margin-bottom: 6px;" data-i18n="s2.use3Badge">Инженеры и личная база</span>
+            <div class="card-title" style="margin-bottom: 4px;" data-i18n="s2.use3Title">Свобода выбора нейросети</div>
+            <p class="card-text" data-i18n="s2.use3Text">Работает без интернета или с любой моделью на равных — все прошлые решения всегда под рукой.</p>
           </div>
         </div>
       </div>
@@ -160,15 +161,15 @@
     <section class="slide" data-title="Как система находит точный ответ" data-section="Как это работает">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Точность без догадок</div>
-          <h2 class="slide-h2">Система никогда не выдаёт догадку за проверенный факт</h2>
-          <p class="slide-lead">Каждый ответ проходит проверку по вашим документам и получает честный статус — вы всегда знаете, можно ли сразу действовать или стоит уточнить деталь.</p>
+          <div class="eyebrow" data-i18n-html="s3.eyebrow"><span class="eyebrow-dot"></span>Точность без догадок</div>
+          <h2 class="slide-h2" data-i18n="s3.h2">Система никогда не выдаёт догадку за проверенный факт</h2>
+          <p class="slide-lead" data-i18n="s3.lead">Каждый ответ проходит проверку по вашим документам и получает честный статус — вы всегда знаете, можно ли сразу действовать или стоит уточнить деталь.</p>
         </div>
 
         <div class="glass-card pipeline-stage reveal d1">
-          <div class="mobile-scroll-hint" aria-hidden="true">← Проведите пальцем по схеме →</div>
+          <div class="mobile-scroll-hint" aria-hidden="true" data-i18n="s3.swipeHint">← Проведите пальцем по схеме →</div>
           <div class="pipeline-scroll">
-            <svg class="pipeline-svg" viewBox="0 0 1120 250" role="img" aria-label="Как Second Brain находит ответ">
+            <svg class="pipeline-svg" viewBox="0 0 1120 250" role="img" data-i18n-aria="s3.svgAria" aria-label="Как Second Brain находит ответ">
               <path class="pipe-line" d="M 205 125 L 260 125" />
               <path class="pipe-line" d="M 470 125 L 525 125" />
               <path class="pipe-line" d="M 735 125 C 780 125, 780 42, 835 42" />
@@ -185,75 +186,75 @@
 
               <g class="pipe-node selected" data-pipe="query">
                 <rect x="15" y="82" width="190" height="86" rx="16" />
-                <text x="32" y="114" font-size="14" font-weight="700">1. Ваш вопрос</text>
-                <text x="32" y="135" class="sub">Обычными словами,</text>
-                <text x="32" y="151" class="sub">кодом ошибки или темой</text>
+                <text x="32" y="114" font-size="14" font-weight="700" data-i18n="s3.n1Title">1. Ваш вопрос</text>
+                <text x="32" y="135" class="sub" data-i18n="s3.n1Sub1">Обычными словами,</text>
+                <text x="32" y="151" class="sub" data-i18n="s3.n1Sub2">кодом ошибки или темой</text>
               </g>
 
               <g class="pipe-node" data-pipe="understand">
                 <rect x="260" y="77" width="210" height="96" rx="16" />
-                <text x="277" y="108" font-size="14" font-weight="700">2. Разбор смысла</text>
-                <text x="277" y="128" class="sub">Понимает опечатки,</text>
-                <text x="277" y="144" class="sub">отличает реальную проблему</text>
-                <text x="277" y="160" class="sub">от примеров и «вчера»</text>
+                <text x="277" y="108" font-size="14" font-weight="700" data-i18n="s3.n2Title">2. Разбор смысла</text>
+                <text x="277" y="128" class="sub" data-i18n="s3.n2Sub1">Понимает опечатки,</text>
+                <text x="277" y="144" class="sub" data-i18n="s3.n2Sub2">отличает реальную проблему</text>
+                <text x="277" y="160" class="sub" data-i18n="s3.n2Sub3">от примеров и «вчера»</text>
               </g>
 
               <g class="pipe-node" data-pipe="verify">
                 <rect x="525" y="77" width="210" height="96" rx="16" />
-                <text x="542" y="108" font-size="14" font-weight="700">3. Проверка файлов</text>
-                <text x="542" y="128" class="sub">Сверяет, не изменился ли</text>
-                <text x="542" y="144" class="sub">исходный документ</text>
-                <text x="542" y="160" class="sub">прямо перед ответом</text>
+                <text x="542" y="108" font-size="14" font-weight="700" data-i18n="s3.n3Title">3. Проверка файлов</text>
+                <text x="542" y="128" class="sub" data-i18n="s3.n3Sub1">Сверяет, не изменился ли</text>
+                <text x="542" y="144" class="sub" data-i18n="s3.n3Sub2">исходный документ</text>
+                <text x="542" y="160" class="sub" data-i18n="s3.n3Sub3">прямо перед ответом</text>
               </g>
 
               <g class="pipe-node" data-pipe="verified">
                 <rect x="835" y="18" width="270" height="46" rx="13" />
-                <text x="851" y="40" font-size="13.5" font-weight="700" class="t-green">Проверенный шаг</text>
-                <text x="851" y="56" class="sub">Точное действие + ссылка на строку</text>
+                <text x="851" y="40" font-size="13.5" font-weight="700" class="t-green" data-i18n="s3.o1Title">Проверенный шаг</text>
+                <text x="851" y="56" class="sub" data-i18n="s3.o1Sub">Точное действие + ссылка на строку</text>
               </g>
 
               <g class="pipe-node" data-pipe="clarify">
                 <rect x="835" y="73" width="270" height="46" rx="13" />
-                <text x="851" y="95" font-size="13.5" font-weight="700" class="t-amber">Нужно уточнение</text>
-                <text x="851" y="111" class="sub">1 короткий вопрос и кнопки выбора</text>
+                <text x="851" y="95" font-size="13.5" font-weight="700" class="t-amber" data-i18n="s3.o2Title">Нужно уточнение</text>
+                <text x="851" y="111" class="sub" data-i18n="s3.o2Sub">1 короткий вопрос и кнопки выбора</text>
               </g>
 
               <g class="pipe-node" data-pipe="source">
                 <rect x="835" y="128" width="270" height="46" rx="13" />
-                <text x="851" y="150" font-size="13.5" font-weight="700" class="t-blue">Цитата для сверки</text>
-                <text x="851" y="166" class="sub">Найденный фрагмент в Word / PDF / Excel</text>
+                <text x="851" y="150" font-size="13.5" font-weight="700" class="t-blue" data-i18n="s3.o3Title">Цитата для сверки</text>
+                <text x="851" y="166" class="sub" data-i18n="s3.o3Sub">Найденный фрагмент в Word / PDF / Excel</text>
               </g>
 
               <g class="pipe-node" data-pipe="guard">
                 <rect x="835" y="183" width="270" height="46" rx="13" />
-                <text x="851" y="205" font-size="13.5" font-weight="700" class="t-red">Файл изменился / спор</text>
-                <text x="851" y="221" class="sub">Не покажет устаревший совет вслепую</text>
+                <text x="851" y="205" font-size="13.5" font-weight="700" class="t-red" data-i18n="s3.o4Title">Файл изменился / спор</text>
+                <text x="851" y="221" class="sub" data-i18n="s3.o4Sub">Не покажет устаревший совет вслепую</text>
               </g>
             </svg>
           </div>
 
           <div class="pipeline-detail" id="pipeline-detail">
-            <span><strong>Нажмите на любой этап:</strong> вы пишете вопрос обычным языком — программа находит ответ локально за доли секунды, без интернета и без выдумок.</span>
-            <button class="btn-glass" id="btn-pipe-tour" style="padding: 6px 14px; font-size: 12.5px; white-space: nowrap;">▶ Показать путь</button>
+            <span data-i18n-html="s3.detailDefault"><strong>Нажмите на любой этап:</strong> вы пишете вопрос обычным языком — программа находит ответ локально за доли секунды, без интернета и без выдумок.</span>
+            <button class="btn-glass" id="btn-pipe-tour" style="padding: 6px 14px; font-size: 12.5px; white-space: nowrap;" data-i18n="s3.tourBtn">▶ Показать путь</button>
           </div>
         </div>
 
         <div class="grid-4 reveal d2">
           <div class="glass-card" style="padding: 14px 16px;">
-            <span class="badge badge-green">Проверенный шаг</span>
-            <p class="card-text" style="margin-top: 8px;">100% точность на 130 проверках. Устаревшие советы автоматически отсекаются.</p>
+            <span class="badge badge-green" data-i18n="s3.c1Badge">Проверенный шаг</span>
+            <p class="card-text" style="margin-top: 8px;" data-i18n="s3.c1Text">100% точность на 130 проверках. Устаревшие советы автоматически отсекаются.</p>
           </div>
           <div class="glass-card" style="padding: 14px 16px;">
-            <span class="badge badge-amber">Уточнение</span>
-            <p class="card-text" style="margin-top: 8px;">Если данных мало — задаст один понятный вопрос вместо того, чтобы угадывать.</p>
+            <span class="badge badge-amber" data-i18n="s3.c2Badge">Уточнение</span>
+            <p class="card-text" style="margin-top: 8px;" data-i18n="s3.c2Text">Если данных мало — задаст один понятный вопрос вместо того, чтобы угадывать.</p>
           </div>
           <div class="glass-card" style="padding: 14px 16px;">
-            <span class="badge badge-blue">Цитата из файла</span>
-            <p class="card-text" style="margin-top: 8px;">Открывает нужную страницу и подсвечивает конкретную строку в один клик.</p>
+            <span class="badge badge-blue" data-i18n="s3.c3Badge">Цитата из файла</span>
+            <p class="card-text" style="margin-top: 8px;" data-i18n="s3.c3Text">Открывает нужную страницу и подсвечивает конкретную строку в один клик.</p>
           </div>
           <div class="glass-card" style="padding: 14px 16px;">
-            <span class="badge badge-red">Контроль правок</span>
-            <p class="card-text" style="margin-top: 8px;">Заметит любое изменение файла на диске и предупредит до того, как вы ошибётесь.</p>
+            <span class="badge badge-red" data-i18n="s3.c4Badge">Контроль правок</span>
+            <p class="card-text" style="margin-top: 8px;" data-i18n="s3.c4Text">Заметит любое изменение файла на диске и предупредит до того, как вы ошибётесь.</p>
           </div>
         </div>
       </div>
@@ -263,33 +264,33 @@
     <section class="slide" data-title="Поиск по 9 форматам документов" data-section="Возможности">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Все рабочие файлы в одном окне</div>
-          <h2 class="slide-h2">Читает Word, Excel, PowerPoint, PDF и заметки за ~15 мс</h2>
+          <div class="eyebrow" data-i18n-html="s4.eyebrow"><span class="eyebrow-dot"></span>Все рабочие файлы в одном окне</div>
+          <h2 class="slide-h2" data-i18n="s4.h2">Читает Word, Excel, PowerPoint, PDF и заметки за ~15 мс</h2>
         </div>
 
         <div class="grid-2-wide-right reveal d1">
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div class="glass-card" style="padding: 16px 18px;">
-              <div class="card-title">9 форматов сразу из коробки</div>
+              <div class="card-title" data-i18n="s4.formatsTitle">9 форматов сразу из коробки</div>
               <div class="format-grid" style="margin-top: 10px;">
-                <div class="format-pill"><strong>Word</strong><span>.docx</span></div>
-                <div class="format-pill"><strong>Excel</strong><span>.xlsx</span></div>
-                <div class="format-pill"><strong>Презентации</strong><span>.pptx</span></div>
-                <div class="format-pill"><strong>PDF</strong><span>.pdf</span></div>
-                <div class="format-pill"><strong>Таблицы</strong><span>.csv</span></div>
-                <div class="format-pill"><strong>Веб-файлы</strong><span>.html</span></div>
-                <div class="format-pill"><strong>Markdown</strong><span>.md</span></div>
-                <div class="format-pill"><strong>Текст</strong><span>.txt</span></div>
-                <div class="format-pill"><strong>Журналы</strong><span>.log</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f1">Word</strong><span>.docx</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f2">Excel</strong><span>.xlsx</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f3">Презентации</strong><span>.pptx</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f4">PDF</strong><span>.pdf</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f5">Таблицы</strong><span>.csv</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f6">Веб-файлы</strong><span>.html</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f7">Markdown</strong><span>.md</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f8">Текст</strong><span>.txt</span></div>
+                <div class="format-pill"><strong data-i18n="s4.f9">Журналы</strong><span>.log</span></div>
               </div>
             </div>
 
             <div class="glass-card" style="padding: 16px 18px;">
-              <div class="card-title">Удобно в повседневной работе</div>
+              <div class="card-title" data-i18n="s4.dailyTitle">Удобно в повседневной работе</div>
               <ul class="feat-list">
-                <li><span class="feat-dot green"></span><span><strong>Быстрые фильтры и история:</strong> переключайте поиск между Карточками, Word, PDF, Excel и Заметками в 1 клик и возвращайтесь к последним запросам.</span></li>
-                <li><span class="feat-dot"></span><span><strong>Автообновление папок:</strong> сохранили правку в Word или Excel — программа сама обновит поиск в фоне и покажет точную строку.</span></li>
-                <li><span class="feat-dot amber"></span><span><strong>Никаких «левых» файлов:</strong> автоматически пропускает системный мусор и документы с паролями.</span></li>
+                <li><span class="feat-dot green"></span><span data-i18n-html="s4.daily1"><strong>Быстрые фильтры и история:</strong> переключайте поиск между Карточками, Word, PDF, Excel и Заметками в 1 клик и возвращайтесь к последним запросам.</span></li>
+                <li><span class="feat-dot"></span><span data-i18n-html="s4.daily2"><strong>Автообновление папок:</strong> сохранили правку в Word или Excel — программа сама обновит поиск в фоне и покажет точную строку.</span></li>
+                <li><span class="feat-dot amber"></span><span data-i18n-html="s4.daily3"><strong>Никаких «левых» файлов:</strong> автоматически пропускает системный мусор и документы с паролями.</span></li>
               </ul>
             </div>
           </div>
@@ -297,13 +298,13 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div class="seg-tabs" data-gallery="search">
-                <button class="seg-tab active" data-img="assets/screenshots/01_search_verified_light.png" data-cap="Мгновенный поиск: точный ответ, быстрые фильтры по форматам и кнопки фиксации результата">Мгновенный поиск</button>
-                <button class="seg-tab" data-img="assets/screenshots/02_search_source_drawer_light.png" data-cap="Боковая панель источника: точная строка в файле Регламент.docx и копирование пути в один клик">Просмотр строки в Word</button>
+                <button class="seg-tab active" data-img="assets/screenshots/01_search_verified_light.png" data-cap="Мгновенный поиск: точный ответ, быстрые фильтры по форматам и кнопки фиксации результата" data-i18n="s4.tab1" data-i18n-cap="s4.cap1">Мгновенный поиск</button>
+                <button class="seg-tab" data-img="assets/screenshots/02_search_source_drawer_light.png" data-cap="Боковая панель источника: точная строка в файле Регламент.docx и копирование пути в один клик" data-i18n="s4.tab2" data-i18n-cap="s4.cap2">Просмотр строки в Word</button>
               </div>
-              <span class="badge badge-muted">Клик для увеличения</span>
+              <span class="badge badge-muted" data-i18n="common.zoomHint">Клик для увеличения</span>
             </div>
             <div class="shot-frame" data-lightbox-target="search">
-              <img id="img-search" src="assets/screenshots/01_search_verified_light.png" alt="Поиск в Second Brain">
+              <img id="img-search" src="assets/screenshots/01_search_verified_light.png" data-i18n-alt="s4.imgAlt" alt="Поиск в Second Brain">
               <div class="shot-caption">
                 <span id="cap-search">Мгновенный поиск: точный ответ, быстрые фильтры по форматам и кнопки фиксации результата</span>
                 <span>🔍</span>
@@ -318,19 +319,19 @@
     <section class="slide" data-title="Карточки проверенных решений" data-section="Возможности">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Живая память, которая учится на практике</div>
-          <h2 class="slide-h2">Система запоминает, что реально сработало</h2>
+          <div class="eyebrow" data-i18n-html="s5.eyebrow"><span class="eyebrow-dot"></span>Живая память, которая учится на практике</div>
+          <h2 class="slide-h2" data-i18n="s5.h2">Система запоминает, что реально сработало</h2>
         </div>
 
         <div class="grid-2-wide-right reveal d1">
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div class="glass-card" style="padding: 16px 18px;">
-              <div class="card-title">Порядок вместо забытых заметок</div>
+              <div class="card-title" data-i18n="s5.cardTitle">Порядок вместо забытых заметок</div>
               <ul class="feat-list">
-                <li><span class="feat-dot green"></span><span><strong>Оценка в один клик:</strong> после применения совета нажмите «✓ Помогло», «✕ Не помогло» или «↗ Передано» — статистика копится автоматически.</span></li>
-                <li><span class="feat-dot red"></span><span><strong>Умные предупреждения:</strong> если инструкция устарела или перестала помогать, она сама поднимается наверх списка, чтобы вы вовремя её обновили.</span></li>
-                <li><span class="feat-dot"></span><span><strong>Прозрачные правки:</strong> перед сохранением программа наглядно показывает, что было и что станет — случайно сломать карточку невозможно.</span></li>
-                <li><span class="feat-dot amber"></span><span><strong>Обычные текстовые файлы:</strong> карточки хранятся в понятном виде прямо в вашей папке — вы не привязаны к закрытой базе.</span></li>
+                <li><span class="feat-dot green"></span><span data-i18n-html="s5.f1"><strong>Оценка в один клик:</strong> после применения совета нажмите «✓ Помогло», «✕ Не помогло» или «↗ Передано» — статистика копится автоматически.</span></li>
+                <li><span class="feat-dot red"></span><span data-i18n-html="s5.f2"><strong>Умные предупреждения:</strong> если инструкция устарела или перестала помогать, она сама поднимается наверх списка, чтобы вы вовремя её обновили.</span></li>
+                <li><span class="feat-dot"></span><span data-i18n-html="s5.f3"><strong>Прозрачные правки:</strong> перед сохранением программа наглядно показывает, что было и что станет — случайно сломать карточку невозможно.</span></li>
+                <li><span class="feat-dot amber"></span><span data-i18n-html="s5.f4"><strong>Обычные текстовые файлы:</strong> карточки хранятся в понятном виде прямо в вашей папке — вы не привязаны к закрытой базе.</span></li>
               </ul>
             </div>
           </div>
@@ -338,13 +339,13 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div class="seg-tabs" data-gallery="cards">
-                <button class="seg-tab active" data-img="assets/screenshots/05_cards_tab_dark.png" data-cap="Вкладка «Карточки»: статусы, счётчики «Помогло / Не помогло» и предупреждения об устаревших советах">Список решений</button>
-                <button class="seg-tab" data-img="assets/screenshots/06_dialog_card_edit_dark.png" data-cap="Редактирование карточки: наглядное сравнение «было / стало» и запись заметки в историю">Наглядные правки</button>
+                <button class="seg-tab active" data-img="assets/screenshots/05_cards_tab_dark.png" data-cap="Вкладка «Карточки»: статусы, счётчики «Помогло / Не помогло» и предупреждения об устаревших советах" data-i18n="s5.tab1" data-i18n-cap="s5.cap1">Список решений</button>
+                <button class="seg-tab" data-img="assets/screenshots/06_dialog_card_edit_dark.png" data-cap="Редактирование карточки: наглядное сравнение «было / стало» и запись заметки в историю" data-i18n="s5.tab2" data-i18n-cap="s5.cap2">Наглядные правки</button>
               </div>
-              <span class="badge badge-muted">Клик для увеличения</span>
+              <span class="badge badge-muted" data-i18n="common.zoomHint">Клик для увеличения</span>
             </div>
             <div class="shot-frame" data-lightbox-target="cards">
-              <img id="img-cards" src="assets/screenshots/05_cards_tab_dark.png" alt="Вкладка Карточки в Second Brain">
+              <img id="img-cards" src="assets/screenshots/05_cards_tab_dark.png" data-i18n-alt="s5.imgAlt" alt="Вкладка Карточки в Second Brain">
               <div class="shot-caption">
                 <span id="cap-cards">Вкладка «Карточки»: статусы, счётчики «Помогло / Не помогло» и предупреждения об устаревших советах</span>
                 <span>🔍</span>
@@ -359,23 +360,23 @@
     <section class="slide" data-title="Работа с любой нейросетью на равных" data-section="Работа с ИИ">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Свобода выбора ИИ · Все модели на равных</div>
-          <h2 class="slide-h2">Подключайте любую нейросеть — или работайте вообще без неё</h2>
+          <div class="eyebrow" data-i18n-html="s6.eyebrow"><span class="eyebrow-dot"></span>Свобода выбора ИИ · Все модели на равных</div>
+          <h2 class="slide-h2" data-i18n="s6.h2">Подключайте любую нейросеть — или работайте вообще без неё</h2>
         </div>
 
         <div class="grid-2-wide-right reveal d1">
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div class="glass-card" style="padding: 16px 18px;">
-              <div class="card-title">ИИ отвечает строго по вашим документам</div>
+              <div class="card-title" data-i18n="s6.card1Title">ИИ отвечает строго по вашим документам</div>
               <ul class="feat-list">
-                <li><span class="feat-dot green"></span><span><strong>Кликабельные ссылки [1], [2] и уточнение:</strong> каждое утверждение привязано к строке файла, а ответ можно сразу доуточнить кнопкой «Уточнить разбор».</span></li>
-                <li><span class="feat-dot"></span><span><strong>В базу решений за 1 клик:</strong> удачный разбор сразу превращается в новую проверенную карточку — только после вашего подтверждения.</span></li>
-                <li><span class="feat-dot amber"></span><span><strong>Общая память для ИИ-помощников без Python:</strong> всё встроено прямо в <code class="inline">SecondBrain.exe</code> — внешние ассистенты подключаются на равных условиях.</span></li>
+                <li><span class="feat-dot green"></span><span data-i18n-html="s6.f1"><strong>Кликабельные ссылки [1], [2] и уточнение:</strong> каждое утверждение привязано к строке файла, а ответ можно сразу доуточнить кнопкой «Уточнить разбор».</span></li>
+                <li><span class="feat-dot"></span><span data-i18n-html="s6.f2"><strong>В базу решений за 1 клик:</strong> удачный разбор сразу превращается в новую проверенную карточку — только после вашего подтверждения.</span></li>
+                <li><span class="feat-dot amber"></span><span data-i18n-html="s6.f3"><strong>Общая память для ИИ-помощников без Python:</strong> всё встроено прямо в <code class="inline">SecondBrain.exe</code> — внешние ассистенты подключаются на равных условиях.</span></li>
               </ul>
             </div>
 
             <div class="glass-card" style="padding: 16px 18px;">
-              <div class="card-title">Любой провайдер или локальная модель на ПК</div>
+              <div class="card-title" data-i18n="s6.card2Title">Любой провайдер или локальная модель на ПК</div>
               <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px;">
                 <span class="badge badge-blue">Anthropic Claude</span>
                 <span class="badge badge-blue">Google Gemini</span>
@@ -385,23 +386,23 @@
                 <span class="badge badge-blue">GLM</span>
                 <span class="badge badge-blue">OpenRouter</span>
                 <span class="badge badge-blue">OpenAI</span>
-                <span class="badge badge-green">Ollama (локально)</span>
+                <span class="badge badge-green" data-i18n="s6.ollama">Ollama (локально)</span>
                 <span class="badge badge-green">LM Studio</span>
               </div>
-              <p class="card-text" style="margin-top: 10px;">Никакой привязки к одному бренду: меняйте модель в любой момент или пользуйтесь быстрым поиском вообще без API-ключей.</p>
+              <p class="card-text" style="margin-top: 10px;" data-i18n="s6.card2Text">Никакой привязки к одному бренду: меняйте модель в любой момент или пользуйтесь быстрым поиском вообще без API-ключей.</p>
             </div>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div class="seg-tabs" data-gallery="ai">
-                <button class="seg-tab active" data-img="assets/screenshots/03_search_ai_stream_light.png" data-cap="Разбор с ИИ: ответ появляется в реальном времени со ссылками [1], [2] на конкретные строки документа">Разбор со ссылками</button>
-                <button class="seg-tab" data-img="assets/screenshots/04_dialog_draft_card_light.png" data-cap="Сохранение разбора в карточку: предпросмотр изменений и обязательная галочка вашей проверки">В базу за 1 клик</button>
+                <button class="seg-tab active" data-img="assets/screenshots/03_search_ai_stream_light.png" data-cap="Разбор с ИИ: ответ появляется в реальном времени со ссылками [1], [2] на конкретные строки документа" data-i18n="s6.tab1" data-i18n-cap="s6.cap1">Разбор со ссылками</button>
+                <button class="seg-tab" data-img="assets/screenshots/04_dialog_draft_card_light.png" data-cap="Сохранение разбора в карточку: предпросмотр изменений и обязательная галочка вашей проверки" data-i18n="s6.tab2" data-i18n-cap="s6.cap2">В базу за 1 клик</button>
               </div>
-              <span class="badge badge-muted">Клик для увеличения</span>
+              <span class="badge badge-muted" data-i18n="common.zoomHint">Клик для увеличения</span>
             </div>
             <div class="shot-frame" data-lightbox-target="ai">
-              <img id="img-ai" src="assets/screenshots/03_search_ai_stream_light.png" alt="Разбор с ИИ в Second Brain">
+              <img id="img-ai" src="assets/screenshots/03_search_ai_stream_light.png" data-i18n-alt="s6.imgAlt" alt="Разбор с ИИ в Second Brain">
               <div class="shot-caption">
                 <span id="cap-ai">Разбор с ИИ: ответ появляется в реальном времени со ссылками [1], [2] на конкретные строки документа</span>
                 <span>🔍</span>
@@ -416,65 +417,65 @@
     <section class="slide" data-title="Сравнение: Second Brain vs Hermes и аналоги" data-section="Сравнение">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Честное сравнение по факту</div>
-          <h2 class="slide-h2">Почему Second Brain, а не Hermes, облачные ИИ или поиск Windows</h2>
+          <div class="eyebrow" data-i18n-html="s7.eyebrow"><span class="eyebrow-dot"></span>Честное сравнение по факту</div>
+          <h2 class="slide-h2" data-i18n="s7.h2">Почему Second Brain, а не Hermes, облачные ИИ или поиск Windows</h2>
         </div>
 
         <div class="glass-card compare-wrap reveal d1">
-          <div class="mobile-scroll-hint" aria-hidden="true" style="padding-top: 10px;">← Проведите пальцем по таблице →</div>
+          <div class="mobile-scroll-hint" aria-hidden="true" style="padding-top: 10px;" data-i18n="s7.swipeHint">← Проведите пальцем по таблице →</div>
           <div class="compare-scroll">
             <table class="compare-table">
               <thead>
                 <tr>
-                  <th>Критерий</th>
-                  <th class="col-sb">Second Brain v1.1</th>
-                  <th>Hermes (Nous Research)<br>и автономные агенты</th>
-                  <th>Облачные ИИ и базы<br>(ChatGPT, Notion AI)</th>
-                  <th>Обычный поиск<br>Windows / папки</th>
+                  <th data-i18n="s7.th0">Критерий</th>
+                  <th class="col-sb" data-i18n="s7.th1">Second Brain v1.2</th>
+                  <th data-i18n-html="s7.th2">Hermes (Nous Research)<br>и автономные агенты</th>
+                  <th data-i18n-html="s7.th3">Облачные ИИ и базы<br>(ChatGPT, Notion AI)</th>
+                  <th data-i18n-html="s7.th4">Обычный поиск<br>Windows / папки</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Запуск и простота</td>
-                  <td class="col-sb"><span class="cmp-good">✓ Обычный .exe (~39 МБ)</span><br>Открыли, выбрали папку — работает сразу</td>
-                  <td><span class="cmp-warn">Сложно для обычного ПК</span><br>Терминал, настройка окружения и конфигов</td>
-                  <td><span class="cmp-good">Браузер</span><br>Но файлы нужно вручную загружать в облако</td>
-                  <td><span class="cmp-good">Встроен</span><br>Но нет карточек решений и разбора вопросов</td>
+                  <td data-i18n="s7.r1c0">Запуск и простота</td>
+                  <td class="col-sb" data-i18n-html="s7.r1c1"><span class="cmp-good">✓ Установщик Setup.exe (~20 МБ)</span><br>Установили как обычную программу — работает сразу (RU / EN)</td>
+                  <td data-i18n-html="s7.r1c2"><span class="cmp-warn">Сложно для обычного ПК</span><br>Терминал, настройка окружения и конфигов</td>
+                  <td data-i18n-html="s7.r1c3"><span class="cmp-good">Браузер</span><br>Но файлы нужно вручную загружать в облако</td>
+                  <td data-i18n-html="s7.r1c4"><span class="cmp-good">Встроен</span><br>Но нет карточек решений и разбора вопросов</td>
                 </tr>
                 <tr>
-                  <td>Без интернета и API-ключей</td>
-                  <td class="col-sb"><span class="cmp-good">✓ Да, полностью</span><br>Поиск по 9 форматам за ~15 мс без API и сети</td>
-                  <td><span class="cmp-bad">✕ Нужна нейросеть</span><br>Зависит от API-бюджета или мощного ПК под LLM</td>
-                  <td><span class="cmp-bad">✕ Только онлайн</span><br>Без интернета и аккаунта не работает</td>
-                  <td><span class="cmp-good">✓ Локально</span><br>Но ищет только по именам и точным словам</td>
+                  <td data-i18n="s7.r2c0">Без интернета и API-ключей</td>
+                  <td class="col-sb" data-i18n-html="s7.r2c1"><span class="cmp-good">✓ Да, полностью</span><br>Поиск по 9 форматам за ~15 мс без API и сети</td>
+                  <td data-i18n-html="s7.r2c2"><span class="cmp-bad">✕ Нужна нейросеть</span><br>Зависит от API-бюджета или мощного ПК под LLM</td>
+                  <td data-i18n-html="s7.r2c3"><span class="cmp-bad">✕ Только онлайн</span><br>Без интернета и аккаунта не работает</td>
+                  <td data-i18n-html="s7.r2c4"><span class="cmp-good">✓ Локально</span><br>Но ищет только по именам и точным словам</td>
                 </tr>
                 <tr>
-                  <td>Точность и контроль фактов</td>
-                  <td class="col-sb"><span class="cmp-good">✓ 100% опора на файл</span><br>Точная цитата и строка, 0 выдумок, контроль правок</td>
-                  <td><span class="cmp-warn">Агент сам ведёт память</span><br>Дописывает MEMORY.md в фоне — может ошибиться</td>
-                  <td><span class="cmp-bad">Риск галлюцинаций</span><br>Уверенно додумывает детали без строгой сверки</td>
-                  <td><span class="cmp-warn">Много шума</span><br>Показывает список файлов без готового ответа</td>
+                  <td data-i18n="s7.r3c0">Точность и контроль фактов</td>
+                  <td class="col-sb" data-i18n-html="s7.r3c1"><span class="cmp-good">✓ 100% опора на файл</span><br>Точная цитата и строка, 0 выдумок, контроль правок</td>
+                  <td data-i18n-html="s7.r3c2"><span class="cmp-warn">Агент сам ведёт память</span><br>Дописывает MEMORY.md в фоне — может ошибиться</td>
+                  <td data-i18n-html="s7.r3c3"><span class="cmp-bad">Риск галлюцинаций</span><br>Уверенно додумывает детали без строгой сверки</td>
+                  <td data-i18n-html="s7.r3c4"><span class="cmp-warn">Много шума</span><br>Показывает список файлов без готового ответа</td>
                 </tr>
                 <tr>
-                  <td>Безопасность файлов</td>
-                  <td class="col-sb"><span class="cmp-good">✓ 100% на вашем диске</span><br>Ничего не меняет без вас, скрывает пароли</td>
-                  <td><span class="cmp-warn">Локально, но автономно</span><br>Агент сам правит заметки/навыки, если не ограничить</td>
-                  <td><span class="cmp-bad">✕ Чужие серверы</span><br>Рабочие документы уходят в облако провайдера</td>
-                  <td><span class="cmp-good">Локально</span><br>Но нет резервных копий базы знаний</td>
+                  <td data-i18n="s7.r4c0">Безопасность файлов</td>
+                  <td class="col-sb" data-i18n-html="s7.r4c1"><span class="cmp-good">✓ 100% на вашем диске</span><br>Ничего не меняет без вас, скрывает пароли</td>
+                  <td data-i18n-html="s7.r4c2"><span class="cmp-warn">Локально, но автономно</span><br>Агент сам правит заметки/навыки, если не ограничить</td>
+                  <td data-i18n-html="s7.r4c3"><span class="cmp-bad">✕ Чужие серверы</span><br>Рабочие документы уходят в облако провайдера</td>
+                  <td data-i18n-html="s7.r4c4"><span class="cmp-good">Локально</span><br>Но нет резервных копий базы знаний</td>
                 </tr>
                 <tr>
-                  <td>Выбор ИИ и стоимость</td>
-                  <td class="col-sb"><span class="cmp-good">✓ 0 ₽ подписки</span><br>Любые нейросети на равных — только когда нужно</td>
-                  <td><span class="cmp-warn">Оплата токенов</span><br>Фоновые ревью и диалоги расходуют API-баланс</td>
-                  <td><span class="cmp-bad">Платная подписка</span><br>Ежемесячный платёж, лимиты загрузки и привязка</td>
-                  <td><span class="cmp-bad">Нет ИИ</span><br>Нельзя разобрать сложный вопрос по документам</td>
+                  <td data-i18n="s7.r5c0">Выбор ИИ и стоимость</td>
+                  <td class="col-sb" data-i18n-html="s7.r5c1"><span class="cmp-good">✓ 7 дней бесплатно → бессрочно</span><br>Любые нейросети на равных — без обязательной подписки</td>
+                  <td data-i18n-html="s7.r5c2"><span class="cmp-warn">Оплата токенов</span><br>Фоновые ревью и диалоги расходуют API-баланс</td>
+                  <td data-i18n-html="s7.r5c3"><span class="cmp-bad">Платная подписка</span><br>Ежемесячный платёж, лимиты загрузки и привязка</td>
+                  <td data-i18n-html="s7.r5c4"><span class="cmp-bad">Нет ИИ</span><br>Нельзя разобрать сложный вопрос по документам</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="compare-note reveal d2">
+        <div class="compare-note reveal d2" data-i18n-html="s7.note">
           <strong>Итог сравнения:</strong> <strong>Hermes</strong> — отличный инструмент для разработчиков, готовых настраивать автономного агента в терминале и платить за его работу с моделью. <strong>Second Brain</strong> создан для реальной ежедневной работы на Windows: <strong>простота обычной программы + приватность локального диска + точность без выдумок + любая нейросеть на равных</strong>.
         </div>
       </div>
@@ -489,39 +490,39 @@
       </div>
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Безопасность по умолчанию</div>
-          <h2 class="slide-h2">Ваши документы принадлежат только вам</h2>
-          <p class="slide-lead">Подходит для коммерческих прайсов, внутренних регламентов, клиентской поддержки и личных архивов.</p>
+          <div class="eyebrow" data-i18n-html="s8.eyebrow"><span class="eyebrow-dot"></span>Безопасность по умолчанию</div>
+          <h2 class="slide-h2" data-i18n="s8.h2">Ваши документы принадлежат только вам</h2>
+          <p class="slide-lead" data-i18n="s8.lead">Подходит для коммерческих прайсов, внутренних регламентов, клиентской поддержки и личных архивов.</p>
         </div>
 
         <div class="grid-2-asym reveal d1">
           <div class="grid-2" style="gap: 14px;">
             <div class="glass-card" style="padding: 16px;">
-              <span class="badge badge-green" style="margin-bottom: 8px;">Локальный диск</span>
-              <div class="card-title">Файлы не уходят в облако</div>
-              <p class="card-text">Поиск, индекс и история работают на вашем компьютере. Вы сами решаете, подключать ли внешнюю нейросеть.</p>
+              <span class="badge badge-green" style="margin-bottom: 8px;" data-i18n="s8.c1Badge">Локальный диск</span>
+              <div class="card-title" data-i18n="s8.c1Title">Файлы не уходят в облако</div>
+              <p class="card-text" data-i18n="s8.c1Text">Поиск, индекс и история работают на вашем компьютере. Вы сами решаете, подключать ли внешнюю нейросеть.</p>
             </div>
             <div class="glass-card" style="padding: 16px;">
-              <span class="badge badge-blue" style="margin-bottom: 8px;">Полный контроль</span>
-              <div class="card-title">Никаких скрытых правок</div>
-              <p class="card-text">Программа не редактирует ваши документы сама по себе — любое изменение происходит только с вашего согласия.</p>
+              <span class="badge badge-blue" style="margin-bottom: 8px;" data-i18n="s8.c2Badge">Полный контроль</span>
+              <div class="card-title" data-i18n="s8.c2Title">Никаких скрытых правок</div>
+              <p class="card-text" data-i18n="s8.c2Text">Программа не редактирует ваши документы сама по себе — любое изменение происходит только с вашего согласия.</p>
             </div>
             <div class="glass-card" style="padding: 16px;">
-              <span class="badge badge-amber" style="margin-bottom: 8px;">Защита секретов</span>
-              <div class="card-title">Фильтр паролей и шифрование</div>
-              <p class="card-text">Файлы с паролями и токенами автоматически пропускаются, а ключи ИИ шифруются встроенной защитой Windows.</p>
+              <span class="badge badge-amber" style="margin-bottom: 8px;" data-i18n="s8.c3Badge">Защита секретов</span>
+              <div class="card-title" data-i18n="s8.c3Title">Фильтр паролей и шифрование</div>
+              <p class="card-text" data-i18n="s8.c3Text">Файлы с паролями и токенами автоматически пропускаются, а ключи ИИ шифруются встроенной защитой Windows.</p>
             </div>
             <div class="glass-card" style="padding: 16px;">
-              <span class="badge badge-green" style="margin-bottom: 8px;">Надёжность</span>
-              <div class="card-title">Бэкап и восстановление в 1 клик</div>
-              <p class="card-text">На вкладке «Обзор» можно сохранить целостную копию базы знаний и в любой момент восстановить её с проверкой целостности.</p>
+              <span class="badge badge-green" style="margin-bottom: 8px;" data-i18n="s8.c4Badge">Надёжность</span>
+              <div class="card-title" data-i18n="s8.c4Title">Бэкап и восстановление в 1 клик</div>
+              <p class="card-text" data-i18n="s8.c4Text">На вкладке «Обзор» можно сохранить целостную копию базы знаний и в любой момент восстановить её с проверкой целостности.</p>
             </div>
           </div>
 
           <div class="shot-frame">
-            <img src="assets/screenshots/10_overview_backup_dark.png" alt="Вкладка Обзор: резервная копия, восстановление и защита секретов">
+            <img src="assets/screenshots/10_overview_backup_dark.png" data-i18n-alt="s8.imgAlt" alt="Вкладка Обзор: резервная копия, восстановление и защита секретов">
             <div class="shot-caption">
-              <span>Вкладка «Обзор»: автоиндексация, бэкап и восстановление в 1 клик, автоматический пропуск файла с паролем</span>
+              <span data-i18n="s8.imgCap">Вкладка «Обзор»: автоиндексация, бэкап и восстановление в 1 клик, автоматический пропуск файла с паролем</span>
               <span>🔍</span>
             </div>
           </div>
@@ -534,49 +535,49 @@
       <div class="slide-inner">
         <div class="reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
           <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>Простота обычной программы</div>
-            <h2 class="slide-h2">Поставили .exe — и сразу работаете</h2>
+            <div class="eyebrow" data-i18n-html="s9.eyebrow"><span class="eyebrow-dot"></span>Простота обычной программы</div>
+            <h2 class="slide-h2" data-i18n="s9.h2">Запустили Setup.exe — и сразу работаете</h2>
           </div>
-          <button class="btn-glass" id="btn-slide9-theme">◐ Примерить светлую / тёмную тему</button>
+          <button class="btn-glass" id="btn-slide9-theme" data-i18n="s9.themeBtn">◐ Примерить светлую / тёмную тему</button>
         </div>
 
         <div class="grid-2-asym reveal d1">
           <div style="display:flex; flex-direction:column; gap:14px;">
           <div class="glass-card" style="padding: 16px 18px;">
-            <div class="card-title">Старт за 3 простых шага</div>
+            <div class="card-title" data-i18n="s9.stepsTitle">Старт за 3 простых шага</div>
             <div class="grid-3" style="gap: 10px; margin-top: 10px;">
               <div style="padding: 10px 12px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--code-border);">
                 <div class="step-num">1</div>
-                <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">Откройте программу</div>
-                <p class="card-text" style="font-size: 12.2px;">Архив ~20 МБ, родное окно Windows без браузера и сложных настроек + ярлык в 1 клик.</p>
+                <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;" data-i18n="s9.step1Title">Установите Setup.exe</div>
+                <p class="card-text" style="font-size: 12.2px;" data-i18n="s9.step1Text">Классический установщик ~20 МБ с интерфейсом RU / EN, без браузера и сложных настроек.</p>
               </div>
               <div style="padding: 10px 12px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--code-border);">
                 <div class="step-num">2</div>
-                <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">Выберите папку</div>
-                <p class="card-text" style="font-size: 12.2px;">Укажите каталог с Word, Excel, PowerPoint, PDF или заметками — можно добавить несколько.</p>
+                <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;" data-i18n="s9.step2Title">Выберите папку</div>
+                <p class="card-text" style="font-size: 12.2px;" data-i18n="s9.step2Text">Укажите каталог с Word, Excel, PowerPoint, PDF или заметками — можно добавить несколько.</p>
               </div>
               <div style="padding: 10px 12px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--code-border);">
                 <div class="step-num">3</div>
-                <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">Нажмите <span class="hotkey-pill">Ctrl+Alt+K</span></div>
-                <p class="card-text" style="font-size: 12.2px;">Вызывайте окно из трея поверх любых программ и получайте ответ за ~15 мс.</p>
+                <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;" data-i18n-html="s9.step3Title">Нажмите <span class="hotkey-pill">Ctrl+Alt+K</span></div>
+                <p class="card-text" style="font-size: 12.2px;" data-i18n="s9.step3Text">Вызывайте окно из трея поверх любых программ и получайте ответ за ~15 мс.</p>
               </div>
             </div>
           </div>
 
             <div class="glass-card" style="padding: 16px 18px;">
-              <div class="card-title">Аккуратный дизайн для долгой работы</div>
+              <div class="card-title" data-i18n="s9.designTitle">Аккуратный дизайн для долгой работы</div>
               <ul class="feat-list">
-                <li><span class="feat-dot green"></span><span><strong>Системный трей и глобальный хоткей:</strong> живёт в трее Windows и мгновенно всплывает по <code class="inline">Ctrl+Alt+K</code> поверх Word, Excel или браузера.</span></li>
-                <li><span class="feat-dot"></span><span><strong>Светлая и тёмная темы:</strong> спокойная палитра Liquid Glass не утомляет глаза даже вечером.</span></li>
-                <li><span class="feat-dot amber"></span><span><strong>Удобно на любом экране:</strong> одинаково чисто выглядит на широком мониторе, ноутбуке и узком окне сбоку.</span></li>
+                <li><span class="feat-dot green"></span><span data-i18n-html="s9.d1"><strong>Системный трей и глобальный хоткей:</strong> живёт в трее Windows и мгновенно всплывает по <code class="inline">Ctrl+Alt+K</code> поверх Word, Excel или браузера.</span></li>
+                <li><span class="feat-dot"></span><span data-i18n-html="s9.d2"><strong>Интерфейс RU / EN и две темы:</strong> переключение языка в 1 клик и спокойная светлая/тёмная палитра Liquid Glass.</span></li>
+                <li><span class="feat-dot amber"></span><span data-i18n-html="s9.d3"><strong>7 дней бесплатно на пробу:</strong> тестируйте все функции на своих файлах без ограничений, затем переходите на бессрочную лицензию.</span></li>
               </ul>
             </div>
           </div>
 
           <div class="glass-card" style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:18px;">
             <div style="text-align:center;">
-              <div class="card-title" style="margin-bottom:4px;">Компактное окно Windows рядом с работой</div>
-              <p class="card-text">Удобно закрепить сбоку экрана — всё читаемо, ничего не обрезается и не мешает.</p>
+              <div class="card-title" style="margin-bottom:4px;" data-i18n="s9.compactTitle">Компактное окно Windows рядом с работой</div>
+              <p class="card-text" data-i18n="s9.compactSub">Удобно закрепить сбоку экрана — всё читаемо, ничего не обрезается и не мешает.</p>
             </div>
             <div class="win-compact-frame shot-frame" style="border-radius:14px;">
               <div class="win-titlebar" aria-hidden="true">
@@ -591,7 +592,7 @@
                 </div>
               </div>
               <div class="win-compact-body">
-                <img src="assets/screenshots/11_compact_window_dark.png" alt="Компактное окно Second Brain в Windows">
+                <img src="assets/screenshots/11_compact_window_dark.png" data-i18n-alt="s9.compactAlt" alt="Компактное окно Second Brain в Windows">
               </div>
             </div>
           </div>
@@ -603,54 +604,54 @@
     <section class="slide" data-title="Все функции Second Brain" data-section="Все функции">
       <div class="slide-inner">
         <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Полный набор возможностей · Понятно без IT-опыта</div>
-          <h2 class="slide-h2">Всё, что умеет Second Brain — для работы, учёбы и жизни</h2>
-          <p class="slide-lead">Создано не для программистов, а для всех, кто каждый день работает с документами, презентациями, таблицами и нейросетями.</p>
+          <div class="eyebrow" data-i18n-html="s10.eyebrow"><span class="eyebrow-dot"></span>Полный набор возможностей · Понятно без IT-опыта</div>
+          <h2 class="slide-h2" data-i18n="s10.h2">Всё, что умеет Second Brain — для работы, учёбы и жизни</h2>
+          <p class="slide-lead" data-i18n="s10.lead">Создано не для программистов, а для всех, кто каждый день работает с документами, презентациями, таблицами и нейросетями.</p>
         </div>
 
         <div class="grid-3 features-catalog reveal d1">
           <div class="glass-card feat-catalog-card">
-            <span class="badge badge-blue">1 · Поиск по файлам</span>
-            <div class="card-title" style="margin-top: 8px;">Мгновенный поиск по 9 форматам</div>
-            <p class="card-text">Читает Word, Excel, PowerPoint, PDF, таблицы, заметки, веб-страницы и журналы. Понимает опечатки, фильтрует по типу файла, помнит историю запросов и открывает точную строку.</p>
+            <span class="badge badge-blue" data-i18n="s10.c1Badge">1 · Поиск по файлам</span>
+            <div class="card-title" style="margin-top: 8px;" data-i18n="s10.c1Title">Мгновенный поиск по 9 форматам</div>
+            <p class="card-text" data-i18n="s10.c1Text">Читает Word, Excel, PowerPoint, PDF, таблицы, заметки, веб-страницы и журналы. Понимает опечатки, фильтрует по типу файла, помнит историю запросов и открывает точную строку.</p>
           </div>
 
           <div class="glass-card feat-catalog-card">
-            <span class="badge badge-green">2 · Работа с ИИ</span>
-            <div class="card-title" style="margin-top: 8px;">Разбор с любой нейросетью</div>
-            <p class="card-text">Подключайте ChatGPT, Claude, Gemini, DeepSeek, Qwen или локальную модель. Ответ приходит со ссылками [1], [2] на ваши документы, и его можно сразу доуточнить вопросом.</p>
+            <span class="badge badge-green" data-i18n="s10.c2Badge">2 · Работа с ИИ</span>
+            <div class="card-title" style="margin-top: 8px;" data-i18n="s10.c2Title">Разбор с любой нейросетью</div>
+            <p class="card-text" data-i18n="s10.c2Text">Подключайте Claude, Gemini, DeepSeek, Qwen, Kimi, GLM, OpenRouter, OpenAI или локальную модель. Ответ приходит со ссылками [1], [2] на ваши документы и доуточняется в 1 клик.</p>
           </div>
 
           <div class="glass-card feat-catalog-card">
-            <span class="badge badge-amber">3 · База решений</span>
-            <div class="card-title" style="margin-top: 8px;">Карточки проверенных ответов</div>
-            <p class="card-text">Превращайте удачные ответы и инструкции в карточки за 1 клик. Оценки «Помогло / Не помогло», предупреждения об устаревших советах и наглядные правки «было / стало».</p>
+            <span class="badge badge-amber" data-i18n="s10.c3Badge">3 · База решений</span>
+            <div class="card-title" style="margin-top: 8px;" data-i18n="s10.c3Title">Карточки проверенных ответов</div>
+            <p class="card-text" data-i18n="s10.c3Text">Превращайте удачные ответы и инструкции в карточки за 1 клик. Оценки «Помогло / Не помогло», предупреждения об устаревших советах и наглядные правки «было / стало».</p>
           </div>
 
           <div class="glass-card feat-catalog-card">
-            <span class="badge badge-blue">4 · Общая память</span>
-            <div class="card-title" style="margin-top: 8px;">Не загружайте файлы заново</div>
-            <p class="card-text">Один раз подключили рабочие папки — и ваши ИИ-помощники сами берут нужные факты из договоров, прайсов и презентаций, без ручной загрузки в каждый новый чат.</p>
+            <span class="badge badge-blue" data-i18n="s10.c4Badge">4 · Общая память</span>
+            <div class="card-title" style="margin-top: 8px;" data-i18n="s10.c4Title">Не загружайте файлы заново</div>
+            <p class="card-text" data-i18n="s10.c4Text">Один раз подключили рабочие папки — и ваши ИИ-помощники сами берут нужные факты из договоров, прайсов и презентаций, без ручной загрузки в каждый новый чат.</p>
           </div>
 
           <div class="glass-card feat-catalog-card">
-            <span class="badge badge-green">5 · Удобство Windows</span>
-            <div class="card-title" style="margin-top: 8px;">Трей, Ctrl+Alt+K и несколько папок</div>
-            <p class="card-text">Обычная программа для Windows без браузера. Живёт в трее и всплывает поверх Word, Excel или презентаций по <code class="inline">Ctrl+Alt+K</code>. Отдельные базы для разных проектов и тем.</p>
+            <span class="badge badge-green" data-i18n="s10.c5Badge">5 · Удобство Windows</span>
+            <div class="card-title" style="margin-top: 8px;" data-i18n="s10.c5Title">Setup.exe (~20 МБ), RU / EN и Ctrl+Alt+K</div>
+            <p class="card-text" data-i18n-html="s10.c5Text">Классическая программа для Windows с интерфейсом на русском и английском. Живёт в трее, всплывает по <code class="inline">Ctrl+Alt+K</code> и держит отдельные базы для разных проектов.</p>
           </div>
 
           <div class="glass-card feat-catalog-card">
-            <span class="badge badge-amber">6 · Приватность и бэкапы</span>
-            <div class="card-title" style="margin-top: 8px;">Полный контроль и защита</div>
-            <p class="card-text">Работает без интернета, не отправляет файлы в облако, сама обновляет папки при правках, скрывает файлы с паролями и делает резервную копию и восстановление в 1 клик.</p>
+            <span class="badge badge-amber" data-i18n="s10.c6Badge">6 · Приватность и бэкапы</span>
+            <div class="card-title" style="margin-top: 8px;" data-i18n="s10.c6Title">Полный контроль и 7 дней бесплатно</div>
+            <p class="card-text" data-i18n="s10.c6Text">Работает без интернета, не отправляет файлы в облако, скрывает пароли, делает бэкап и восстановление в 1 клик. Пробуйте 7 дней бесплатно перед бессрочной лицензией.</p>
           </div>
         </div>
 
         <div class="audience-strip reveal d2">
-          <div class="audience-pill"><strong>Юристы и бухгалтеры</strong><span>договоры, законы, акты в Word и PDF</span></div>
-          <div class="audience-pill"><strong>Менеджеры и продажи</strong><span>прайсы Excel, КП и презентации</span></div>
-          <div class="audience-pill"><strong>Предприниматели и команды</strong><span>регламенты, инструкции, переписки</span></div>
-          <div class="audience-pill"><strong>Авторы, учёба и личные дела</strong><span>конспекты, заметки, архивы и идеи</span></div>
+          <div class="audience-pill"><strong data-i18n="s10.a1Title">Юристы и бухгалтеры</strong><span data-i18n="s10.a1Sub">договоры, законы, акты в Word и PDF</span></div>
+          <div class="audience-pill"><strong data-i18n="s10.a2Title">Менеджеры и продажи</strong><span data-i18n="s10.a2Sub">прайсы Excel, КП и презентации</span></div>
+          <div class="audience-pill"><strong data-i18n="s10.a3Title">Предприниматели и команды</strong><span data-i18n="s10.a3Sub">регламенты, инструкции, переписки</span></div>
+          <div class="audience-pill"><strong data-i18n="s10.a4Title">Авторы, учёба и личные дела</strong><span data-i18n="s10.a4Sub">конспекты, заметки, архивы и идеи</span></div>
         </div>
       </div>
     </section>
@@ -663,50 +664,50 @@
         <div class="slide-media-scrim"></div>
       </div>
       <div class="slide-inner hero-center">
-        <div class="eyebrow reveal"><span class="eyebrow-dot"></span>Second Brain v1.1 · Готово к работе сегодня</div>
-        <h2 class="slide-h1 reveal d1">
+        <div class="eyebrow reveal" data-i18n-html="s11.eyebrow"><span class="eyebrow-dot"></span>Second Brain v1.2 · 7 дней бесплатно на пробу</div>
+        <h2 class="slide-h1 reveal d1" data-i18n-html="s11.h1">
           Ваш второй мозг<br>
           <span class="gradient-text keynote-mask">уже включён.</span>
         </h2>
 
-        <p class="slide-lead reveal d1">
-          Один раз поставили — и все ваши инструкции, таблицы, договоры и прошлые решения всегда под рукой за доли секунды.
+        <p class="slide-lead reveal d1" data-i18n="s11.lead">
+          Один раз поставили Setup.exe — и все ваши инструкции, таблицы, договоры и прошлые решения всегда под рукой за доли секунды.
         </p>
 
         <div class="grid-4 reveal d2" style="width:100%; max-width:1120px; text-align:left;">
           <div class="glass-card">
-            <span class="badge badge-green">Окупается с 1-го дня</span>
-            <div class="kpi-value" style="margin-top:10px;">~15 мс</div>
-            <div class="kpi-label">Экономит часы ручного поиска по Word, Excel, PowerPoint, PDF и заметкам каждую неделю.</div>
+            <span class="badge badge-green" data-i18n="s11.k1Badge">Окупается с 1-го дня</span>
+            <div class="kpi-value" style="margin-top:10px;" data-i18n="s11.k1Val">~15 мс</div>
+            <div class="kpi-label" data-i18n="s11.k1Text">Экономит часы ручного поиска по Word, Excel, PowerPoint, PDF и заметкам каждую неделю.</div>
           </div>
           <div class="glass-card">
-            <span class="badge badge-blue">100% приватность</span>
-            <div class="kpi-value" style="margin-top:10px;">0 ₽ / облако</div>
-            <div class="kpi-label">Файлы не покидают ваш компьютер. Никаких обязательных подписок, лимитов и утечек.</div>
+            <span class="badge badge-blue" data-i18n="s11.k2Badge">100% приватность</span>
+            <div class="kpi-value" style="margin-top:10px;" data-i18n="s11.k2Val">0 ₽ / облако</div>
+            <div class="kpi-label" data-i18n="s11.k2Text">Файлы не покидают ваш компьютер. 7 дней бесплатно на пробу → бессрочная лицензия без абонентки.</div>
           </div>
           <div class="glass-card">
-            <span class="badge badge-green">Точность без выдумок</span>
-            <div class="kpi-value" style="margin-top:10px;">100% / 130</div>
-            <div class="kpi-label">100% точность на 130 проверках и 0 ложных срабатываний. Всегда ссылка на нужную строку.</div>
+            <span class="badge badge-green" data-i18n="s11.k3Badge">Точность без выдумок</span>
+            <div class="kpi-value" style="margin-top:10px;" data-i18n="s11.k3Val">100% / 130</div>
+            <div class="kpi-label" data-i18n="s11.k3Text">100% точность на 130 проверках и 0 ложных срабатываний. Всегда ссылка на нужную строку.</div>
           </div>
           <div class="glass-card">
-            <span class="badge badge-blue">Просто и свободно</span>
-            <div class="kpi-value" style="margin-top:10px;">~39 МБ .exe</div>
-            <div class="kpi-label">Обычная программа для Windows. Работает без интернета или с любой вашей нейросетью на равных.</div>
+            <span class="badge badge-blue" data-i18n="s11.k4Badge">Просто и свободно</span>
+            <div class="kpi-value" style="margin-top:10px;" data-i18n="s11.k4Val">~20 МБ</div>
+            <div class="kpi-label" data-i18n="s11.k4Text">Классический установщик Setup.exe с интерфейсом RU / EN. Работает без сети или с любой нейросетью.</div>
           </div>
         </div>
 
         <div class="offer-strip reveal d2">
-          <span><strong>Что вы получаете:</strong></span>
-          <span>✓ Бессрочная программа Windows (.exe) без абонентки</span>
-          <span>✓ Архив ~20 МБ · работает без Python и интернета</span>
-          <span>✓ Автосоздание ярлыка + помощь с запуском в Telegram</span>
+          <span data-i18n-html="s11.offerLead"><strong>Что вы получаете:</strong></span>
+          <span data-i18n="s11.offer1">✓ 7 дней бесплатно на пробу → бессрочная лицензия без абонентки</span>
+          <span data-i18n="s11.offer2">✓ Классический установщик Setup.exe (~20 МБ) · без Python и интернета</span>
+          <span data-i18n="s11.offer3">✓ Интерфейс RU / EN + помощь с запуском в Telegram</span>
         </div>
 
         <div class="cta-row reveal d3">
-          <a class="btn-primary btn-shimmer" id="btn-buy-telegram" href="https://t.me/sillkiin" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Приобрести · Telegram @sillkiin</a>
-          <button class="btn-glass" id="btn-restart">↺ В начало</button>
-          <button class="btn-glass" id="btn-final-overview">⊞ Обзор всех 11 слайдов (G)</button>
+          <a class="btn-primary btn-shimmer" id="btn-buy-telegram" href="https://t.me/sillkiin" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" data-i18n="s11.ctaBuy">Приобрести · Telegram @sillkiin</a>
+          <button class="btn-glass" id="btn-restart" data-i18n="s11.ctaRestart">↺ В начало</button>
+          <button class="btn-glass" id="btn-final-overview" data-i18n="s11.ctaOverview">⊞ Обзор всех 11 слайдов (G)</button>
         </div>
       </div>
     </section>
@@ -714,15 +715,15 @@
   </main>
 
   <!-- Bottom Floating Navigation Pill -->
-  <nav class="hud-bottom" aria-label="Навигация по слайдам">
-    <button class="nav-arrow" id="btn-prev" aria-label="Предыдущий слайд" title="Назад (←)">←</button>
-    <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Слайды"></div>
-    <button class="nav-arrow" id="btn-next" aria-label="Следующий слайд" title="Вперёд (→)">→</button>
+  <nav class="hud-bottom" data-i18n-aria="nav.aria" aria-label="Навигация по слайдам">
+    <button class="nav-arrow" id="btn-prev" data-i18n-aria="nav.prevAria" data-i18n-title="nav.prevTitle" aria-label="Предыдущий слайд" title="Назад (←)">←</button>
+    <div class="slide-dots" id="slide-dots" role="tablist" data-i18n-aria="nav.dotsAria" aria-label="Слайды"></div>
+    <button class="nav-arrow" id="btn-next" data-i18n-aria="nav.nextAria" data-i18n-title="nav.nextTitle" aria-label="Следующий слайд" title="Вперёд (→)">→</button>
   </nav>
 
   <!-- Lightbox Modal for Screenshots -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria="lightbox.aria" aria-label="Просмотр скриншота">
+    <button class="lightbox-close" id="lightbox-close" data-i18n-aria="lightbox.close" aria-label="Закрыть">✕</button>
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="">
       <div class="lightbox-caption" id="lightbox-cap"></div>
@@ -730,14 +731,15 @@
   </div>
 
   <!-- Slide Overview Grid -->
-  <div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Обзор слайдов">
+  <div class="overview" id="overview" role="dialog" aria-modal="true" data-i18n-aria="overview.aria" aria-label="Обзор слайдов">
     <div class="overview-header">
-      <h2>Все слайды презентации Second Brain v1.1</h2>
-      <button class="btn-glass" id="overview-close">Закрыть (Esc)</button>
+      <h2 data-i18n="overview.title">Все слайды презентации Second Brain v1.2</h2>
+      <button class="btn-glass" id="overview-close" data-i18n="overview.close">Закрыть (Esc)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
