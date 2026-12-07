@@ -669,7 +669,14 @@
       const saved = normalizeLang(localStorage.getItem(STORAGE_KEY));
       if (saved) return saved;
     } catch (_) {}
-    return 'ru';
+    try {
+      const navLang = String(navigator.language || (navigator.languages && navigator.languages[0]) || '').trim().toLowerCase();
+      if (navLang.startsWith('ru') || navLang.startsWith('be') || navLang.startsWith('kk')) {
+        return 'ru';
+      }
+      if (navLang) return 'en';
+    } catch (_) {}
+    return 'en';
   }
 
   function t(key, lang = currentLang) {
