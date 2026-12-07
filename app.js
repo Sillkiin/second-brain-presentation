@@ -264,7 +264,7 @@ py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
   }
 
   mcpTabBtns.forEach((btn) => btn.addEventListener('click', () => setMcpConfig(btn.dataset.mcp)));
-  setMcpConfig('codex');
+  setMcpConfig('antigravity');
 
   // --- Copy Buttons ---
   document.querySelectorAll('.code-block .copy-btn').forEach((btn) => {

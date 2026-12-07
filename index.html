@@ -7,7 +7,7 @@
   <meta name="description" content="Локальная память и диагностика для техподдержки на Windows x64: Python 3.14 stdlib, SQLite FTS5, 9 форматов (.md, .txt, Word, Excel, PowerPoint, PDF, HTML, CSV, LOG), карточки *.support.md с SHA-256, потоковый разбор с ИИ и универсальный MCP-сервер.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Second Brain v1.1.0 — Думайте свободно. Система помнит всё.">
-  <meta property="og:description" content="Интерактивная презентация: мгновенный локальный поиск за 16 мс, 9 форматов без API-ключей, дизайн Midnight Indigo Liquid Glass и MCP-сервер для Codex, Claude Code, Cursor и Antigravity.">
+  <meta property="og:description" content="Интерактивная презентация: мгновенный локальный поиск за 16 мс, 9 форматов без API-ключей, дизайн Midnight Indigo Liquid Glass и универсальный MCP-сервер для любых ИИ-агентов.">
   <meta property="og:url" content="https://sillkiin.github.io/second-brain-presentation/">
   <meta property="og:image" content="https://sillkiin.github.io/second-brain-presentation/assets/media/keynote_hero_light.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -320,7 +320,7 @@
       <div class="slide-inner">
         <div class="reveal">
           <div class="eyebrow"><span class="eyebrow-dot"></span>1 · Универсальный MCP (stdio + Streamable HTTP)</div>
-          <h2 class="slide-h2">Одна локальная память для Codex, Claude Code, Cursor и Antigravity</h2>
+          <h2 class="slide-h2">Одна локальная память для любых ИИ-агентов и MCP-клиентов</h2>
         </div>
 
         <div class="grid-2-wide-right reveal d1">
@@ -344,9 +344,9 @@
           </div>
 
           <div class="shot-frame">
-            <img src="assets/screenshots/07_connections_mcp_light.png" alt="Вкладка Подключения: Codex, Claude Code и Универсальный MCP">
+            <img src="assets/screenshots/07_connections_mcp_light.png" alt="Вкладка Подключения: прямые интеграции и Универсальный MCP">
             <div class="shot-caption">
-              <span>Вкладка «Подключения»: тумблеры Codex / Claude Code и генератор конфигов MCP (TOML / JSON)</span>
+              <span>Вкладка «Подключения»: прямые интеграции ИИ-агентов и генератор конфигов MCP (JSON / TOML)</span>
               <span>🔍</span>
             </div>
           </div>
@@ -388,7 +388,7 @@
             <g class="pipe-node">
               <rect x="18" y="118" width="252" height="74" rx="15" />
               <text x="34" y="147" font-size="13.5" font-weight="700">MCP-клиенты и CLI</text>
-              <text x="34" y="166" class="sub">Codex · Claude Code · Cursor · Antigravity</text>
+              <text x="34" y="166" class="sub">Antigravity · Claude Code · Cursor · Codex · Gemini CLI</text>
               <text x="34" y="182" class="sub">Bearer + X-Second-Brain-Project</text>
             </g>
 
@@ -458,7 +458,7 @@
           <div class="glass-card">
             <span class="badge badge-blue" style="margin-bottom: 10px;">Контур 1 · Loopback &amp; CSRF</span>
             <div class="card-title">Строгие Host / Origin до маршрутизации</div>
-            <p class="card-text">UI-сервер, резидент Codex и MCP HTTP в <code class="inline">parse_request()</code> сразу возвращают <code class="inline">403</code>, если <code class="inline">Host ≠ 127.0.0.1:&lt;порт&gt;</code> или <code class="inline">Origin</code> не совпадает с локальным адресом.</p>
+            <p class="card-text">UI-сервер, локальный ускоритель и MCP HTTP в <code class="inline">parse_request()</code> сразу возвращают <code class="inline">403</code>, если <code class="inline">Host ≠ 127.0.0.1:&lt;порт&gt;</code> или <code class="inline">Origin</code> не совпадает с локальным адресом.</p>
           </div>
 
           <div class="glass-card">
@@ -551,29 +551,30 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div class="seg-tabs" data-gallery="llm">
-                <button class="seg-tab active" data-img="assets/screenshots/08_connections_llm_proxy_dark.png" data-cap="Пресет «Локальный прокси (gpt-6.2)»: 127.0.0.1:28317/v1, gpt-6.2-sol / gpt-6.2-astra, путь DPAPI">Локальный прокси (gpt-6.2)</button>
-                <button class="seg-tab" data-img="assets/screenshots/09_connections_openai_hybrid_light.png" data-cap="Пресет «OpenAI (GPT)» (gpt-5.4) и настройка гибридного поиска Ollama / OpenAI">OpenAI (gpt-5.4) + Гибрид</button>
+                <button class="seg-tab active" data-img="assets/screenshots/09_connections_openai_hybrid_light.png" data-cap="Настройка провайдера ИИ (OpenAI, Claude, Gemini, DeepSeek, Qwen, Ollama) и гибридного поиска">Провайдеры ИИ + Гибрид</button>
+                <button class="seg-tab" data-img="assets/screenshots/08_connections_llm_proxy_dark.png" data-cap="Локальный OpenAI-совместимый прокси и шифрование ключей через Windows DPAPI">Локальный прокси (Тёмная)</button>
               </div>
             </div>
             <div class="shot-frame" data-lightbox-target="llm">
-              <img id="img-llm" src="assets/screenshots/08_connections_llm_proxy_dark.png" alt="Пресеты провайдеров ИИ">
+              <img id="img-llm" src="assets/screenshots/09_connections_openai_hybrid_light.png" alt="Пресеты провайдеров ИИ">
               <div class="shot-caption">
-                <span id="cap-llm">Пресет «Локальный прокси (gpt-6.2)»: 127.0.0.1:28317/v1, gpt-6.2-sol / gpt-6.2-astra, путь DPAPI</span>
+                <span id="cap-llm">Настройка провайдера ИИ (OpenAI, Claude, Gemini, DeepSeek, Qwen, Ollama) и гибридного поиска</span>
                 <span>🔍</span>
               </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <span class="badge badge-blue">OpenAI (gpt-5.4)</span>
-              <span class="badge badge-blue">Локальный прокси (gpt-6.2)</span>
+              <span class="badge badge-muted">OpenAI</span>
               <span class="badge badge-muted">Anthropic Claude</span>
+              <span class="badge badge-muted">Gemini</span>
               <span class="badge badge-muted">DeepSeek</span>
               <span class="badge badge-muted">Qwen</span>
               <span class="badge badge-muted">Kimi</span>
               <span class="badge badge-muted">GLM</span>
               <span class="badge badge-muted">OpenRouter</span>
-              <span class="badge badge-muted">Gemini</span>
-              <span class="badge badge-muted">Ollama / LM Studio</span>
-              <span class="badge badge-muted">Custom</span>
+              <span class="badge badge-muted">Ollama</span>
+              <span class="badge badge-muted">LM Studio</span>
+              <span class="badge badge-muted">Локальный прокси</span>
+              <span class="badge badge-muted">Custom API</span>
             </div>
           </div>
 
@@ -660,7 +661,7 @@ py -3.14 -X utf8 -B .\project_memory.py --store '&lt;store&gt;' support card upd
       <div class="slide-inner">
         <div class="reveal">
           <div class="eyebrow"><span class="eyebrow-dot"></span>4 · Пошаговое руководство (Часть 2)</div>
-          <h2 class="slide-h2">Подключение Codex, Claude Code, Cursor, Antigravity и бэкапы</h2>
+          <h2 class="slide-h2">Подключение любых ИИ-агентов по MCP и резервные копии</h2>
         </div>
 
         <div class="grid-2-asym reveal d1">
@@ -671,10 +672,10 @@ py -3.14 -X utf8 -B .\project_memory.py --store '&lt;store&gt;' support card upd
                 <div class="card-title" style="margin-bottom:0;">Готовые конфиги MCP (Streamable HTTP / stdio)</div>
               </div>
               <div class="seg-tabs" id="mcp-tabs">
-                <button class="seg-tab active" data-mcp="codex">Codex</button>
-                <button class="seg-tab" data-mcp="antigravity">Antigravity</button>
+                <button class="seg-tab active" data-mcp="antigravity">Antigravity</button>
                 <button class="seg-tab" data-mcp="claude">Claude Code</button>
                 <button class="seg-tab" data-mcp="cursor">Cursor</button>
+                <button class="seg-tab" data-mcp="codex">Codex</button>
                 <button class="seg-tab" data-mcp="stdio">stdio</button>
               </div>
             </div>
