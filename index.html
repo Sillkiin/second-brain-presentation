@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second Brain v1.0.0 — Интерактивная презентация</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Mesh + Canvas Motion Layer -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas id="ambient-particles"></canvas>
+  </div>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Top Floating Liquid Glass HUD -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <img class="hud-icon" src="assets/icon.png" alt="Second Brain">
+      <span class="hud-title">Second Brain</span>
+      <span class="hud-version">v1.0.0</span>
+      <span class="hud-section-pill" id="hud-section">Введение</span>
+    </div>
+    <div class="hud-controls">
+      <button class="hud-btn" id="btn-motion" title="Пауза/старт фоновой анимации (M)" aria-pressed="true">✦ Анимация</button>
+      <button class="hud-btn" id="btn-theme" title="Переключить тему (T)">☀ Светлая</button>
+      <button class="hud-btn" id="btn-overview" title="Сетка слайдов (G)">⊞ Слайды</button>
+      <span class="hud-counter" id="hud-counter">1 / 12</span>
+    </div>
+  </header>
+
+  <!-- Slide Deck -->
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1: HERO ==================== -->
+    <section class="slide active" data-title="Second Brain v1.0.0" data-section="Введение">
+      <div class="slide-media-bg" aria-hidden="true">
+        <video class="dark-backdrop" src="assets/media/hero_liquid_glass.mp4" autoplay muted loop playsinline></video>
+        <img class="light-backdrop" src="assets/media/keynote_hero_light.jpg" alt="">
+        <div class="slide-media-scrim"></div>
+      </div>
+      <div class="slide-inner hero-center">
+        <div class="hero-app-badge reveal">
+          <img class="hero-app-icon" src="assets/icon.png" alt="Иконка Second Brain">
+          <div class="hero-badge-meta">
+            <div class="hero-badge-name">Second Brain v1.0.0</div>
+            <div class="hero-badge-sub">Windows x64 · Python 3.14 stdlib · SQLite FTS5</div>
+          </div>
+        </div>
+
+        <h1 class="slide-h1 reveal d1">
+          Думайте свободно.<br>
+          <span class="gradient-text keynote-mask">Система помнит всё.</span>
+        </h1>
+
+        <p class="slide-lead reveal d2">
+          Мгновенный поиск по проверенным карточкам <code class="inline">*.support.md</code> с контролем SHA-256, потоковый разбор с любой нейросетью, опциональный гибридный поиск и универсальный MCP-сервер (<code class="inline">stdio</code> + <code class="inline">Streamable HTTP</code>).
+        </p>
+
+        <div class="kpi-strip reveal d3">
+          <div class="glass-card kpi-tile">
+            <div class="kpi-value" data-count="0">0</div>
+            <div class="kpi-label">pip-зависимостей — только Python 3.14 stdlib + SQLite FTS5</div>
+          </div>
+          <div class="glass-card kpi-tile">
+            <div class="kpi-value" data-count="16" data-suffix=" мс">16 мс</div>
+            <div class="kpi-label">медианный поиск (p95 17.6–18.1 мс при пороге ≤ 2000 мс)</div>
+          </div>
+          <div class="glass-card kpi-tile">
+            <div class="kpi-value" data-count="120" data-suffix="/120">120/120</div>
+            <div class="kpi-label">релизных тестов <code class="inline">verify_release.py --gui</code> + 57/57 манифест</div>
+          </div>
+          <div class="glass-card kpi-tile">
+            <div class="kpi-value" data-count="130" data-suffix=" PASS">130 PASS</div>
+            <div class="kpi-label">приёмочный экзамен: 100% точность, 0/30 ложных шагов</div>
+          </div>
+        </div>
+
+        <div class="cta-row reveal d4">
+          <button class="btn-primary" id="btn-start">Начать презентацию →</button>
+          <button class="btn-glass" id="btn-hero-theme">Переключить тему (T)</button>
+          <span class="badge badge-muted">← / → навигация · G сетка · Клик по скриншотам — зум</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: SEARCH PIPELINE ==================== -->
+    <section class="slide" data-title="Конвейер поиска и уровни доверия" data-section="1. Возможности">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>1 · Что делает Second Brain v1.0.0</div>
+          <h2 class="slide-h2">Детерминированный конвейер поиска без галлюцинаций</h2>
+          <p class="slide-lead">Правила карточек и FTS5 выполняются локально за миллисекунды. Система никогда не выдаёт обычный текст за проверенную инструкцию.</p>
+        </div>
+
+        <div class="glass-card pipeline-stage reveal d1">
+          <div class="mobile-scroll-hint" aria-hidden="true">← Проведите пальцем по схеме →</div>
+          <div class="pipeline-scroll">
+          <svg class="pipeline-svg" viewBox="0 0 1120 250" role="img" aria-label="Конвейер поиска Second Brain">
+            <!-- Base paths -->
+            <path class="pipe-line" d="M 195 125 L 250 125" />
+            <path class="pipe-line" d="M 460 125 L 520 125" />
+            <path class="pipe-line" d="M 720 125 C 770 125, 770 42, 830 42" />
+            <path class="pipe-line" d="M 720 125 C 770 125, 770 96, 830 96" />
+            <path class="pipe-line" d="M 720 125 C 770 125, 770 152, 830 152" />
+            <path class="pipe-line" d="M 720 125 C 770 125, 770 208, 830 208" />
+
+            <!-- Animated flow paths -->
+            <path class="pipe-flow" d="M 195 125 L 250 125" />
+            <path class="pipe-flow" d="M 460 125 L 520 125" />
+            <path class="pipe-flow green" d="M 720 125 C 770 125, 770 42, 830 42" />
+            <path class="pipe-flow amber" d="M 720 125 C 770 125, 770 96, 830 96" />
+            <path class="pipe-flow" d="M 720 125 C 770 125, 770 152, 830 152" />
+            <path class="pipe-flow red" d="M 720 125 C 770 125, 770 208, 830 208" />
+
+            <!-- Nodes -->
+            <g class="pipe-node selected" data-pipe="query">
+              <rect x="15" y="85" width="180" height="80" rx="16" />
+              <text x="32" y="116" font-size="14" font-weight="700">1. Запрос (≤ 1000)</text>
+              <text x="32" y="136" class="sub">Вопрос + продукт,</text>
+              <text x="32" y="152" class="sub">модель, версия</text>
+            </g>
+
+            <g class="pipe-node" data-pipe="signals">
+              <rect x="250" y="77" width="210" height="96" rx="16" />
+              <text x="267" y="108" font-size="14" font-weight="700">2. support_signals.py</text>
+              <text x="267" y="128" class="sub">Коды ошибок (0x / цифр.),</text>
+              <text x="267" y="144" class="sub">клаузы отрицания/прошлого,</text>
+              <text x="267" y="160" class="sub">нормализация и опечатки</text>
+            </g>
+
+            <g class="pipe-node" data-pipe="sha">
+              <rect x="520" y="77" width="200" height="96" rx="16" />
+              <text x="537" y="108" font-size="14" font-weight="700">3. Карточки + SHA-256</text>
+              <text x="537" y="128" class="sub">Правила *.support.md,</text>
+              <text x="537" y="144" class="sub">сверка всего корпуса</text>
+              <text x="537" y="160" class="sub">карточек cards_current()</text>
+            </g>
+
+            <g class="pipe-node" data-pipe="verified">
+              <rect x="830" y="18" width="275" height="46" rx="13" />
+              <text x="846" y="40" font-size="13.5" font-weight="700" class="t-green">verified_step</text>
+              <text x="955" y="40" class="sub">1 шаг + file:line</text>
+              <text x="846" y="56" class="sub">ID, ревизия, дата проверки, SHA-256</text>
+            </g>
+
+            <g class="pipe-node" data-pipe="clarify">
+              <rect x="830" y="73" width="275" height="46" rx="13" />
+              <text x="846" y="95" font-size="13.5" font-weight="700" class="t-amber">clarify</text>
+              <text x="905" y="95" class="sub">1 вопрос · до 5 кнопок</text>
+              <text x="846" y="111" class="sub">Не хватает фильтра, 2+ кода, опечатка</text>
+            </g>
+
+            <g class="pipe-node" data-pipe="source_found">
+              <rect x="830" y="128" width="275" height="46" rx="13" />
+              <text x="846" y="150" font-size="13.5" font-weight="700" class="t-blue">source_found</text>
+              <text x="952" y="150" class="sub">FTS5 bm25 + RRF</text>
+              <text x="846" y="166" class="sub">Фрагмент для сверки, не инструкция</text>
+            </g>
+
+            <g class="pipe-node" data-pipe="guard">
+              <rect x="830" y="183" width="275" height="46" rx="13" />
+              <text x="846" y="205" font-size="13.5" font-weight="700" class="t-red">conflict / source_changed</text>
+              <text x="846" y="221" class="sub">Удерживает спорный или устаревший шаг</text>
+            </g>
+          </svg>
+          </div>
+
+          <div class="pipeline-detail" id="pipeline-detail">
+            <span><strong>Кликните по любому узлу схемы:</strong> входной запрос (до 1000 символов) с опциональными <code class="inline">product / model / version</code> передаётся в локальный анализатор без вызова LLM.</span>
+            <button class="btn-glass" id="btn-pipe-tour" style="padding: 6px 14px; font-size: 12.5px; white-space: nowrap;">▶ Авто-проход</button>
+          </div>
+        </div>
+
+        <div class="grid-4 reveal d2">
+          <div class="glass-card" style="padding: 14px 16px;">
+            <span class="badge badge-green">verified_step</span>
+            <p class="card-text" style="margin-top: 8px;">100% точность (40/40) на экзамене. Отозванные и просроченные карточки отсекаются.</p>
+          </div>
+          <div class="glass-card" style="padding: 14px 16px;">
+            <span class="badge badge-amber">clarify</span>
+            <p class="card-text" style="margin-top: 8px;">Отличает активный отказ («не работает») от отрицаний, цитат и вчерашних логов.</p>
+          </div>
+          <div class="glass-card" style="padding: 14px 16px;">
+            <span class="badge badge-blue">source_found</span>
+            <p class="card-text" style="margin-top: 8px;"><code class="inline">bm25(search,4,1)</code>, ≥ 2 совпадений и ≥ 50% термов запроса. Показывает точную строку.</p>
+          </div>
+          <div class="glass-card" style="padding: 14px 16px;">
+            <span class="badge badge-red">source_changed</span>
+            <p class="card-text" style="margin-top: 8px;">Ловит правку даже при неизменных размере и <code class="inline">mtime</code> через SHA-256.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: CANONICAL CARDS ==================== -->
+    <section class="slide" data-title="Канонические карточки и контроль качества" data-section="1. Возможности">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>1 · Канонические карточки *.support.md</div>
+          <h2 class="slide-h2">Читаемый Markdown рядом с кодом + ревизии и исходы</h2>
+        </div>
+
+        <div class="grid-2-asym reveal d1">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="glass-card" style="padding: 16px 18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:14px;">Приставка.support.md</strong>
+                <span class="badge badge-green">Статус: проверено</span>
+              </div>
+              <pre class="code-block"><span class="tok-h">## Видео зависает в одном приложении</span>
+<span class="tok-k">ID:</span> <span class="tok-v">tv-video-freeze-01</span>
+<span class="tok-k">Продукт:</span> <span class="tok-v">приставка</span>
+<span class="tok-k">Ключевые слова:</span> <span class="tok-v">приставка телевизор видео зависает поток</span>
+<span class="tok-k">Признаки:</span> <span class="tok-s">зависает | застывает | застыл; видео | видеопоток</span>
+<span class="tok-k">Статус:</span> <span class="tok-v">проверено</span>
+<span class="tok-k">Проверено:</span> <span class="tok-v">2026-12-05</span>
+<span class="tok-k">Первый шаг:</span> <span class="tok-v">Проверьте другой видеосервис на той же приставке в момент сбоя.</span></pre>
+            </div>
+
+            <div class="glass-card" style="padding: 16px 18px;">
+              <div class="card-title">Автоматический контроль качества и защита от конфликтов</div>
+              <ul class="feat-list">
+                <li><span class="feat-dot red"></span><span><strong>3 сигнала наверх списка:</strong> <code class="inline">high_failed_ratio</code> (доля «Не помогло» ≥ 50% при ≥ 3 исходах текущей ревизии), <code class="inline">expired</code> (просрочен срок), <code class="inline">stale_checked</code> (старше 180 дней).</span></li>
+                <li><span class="feat-dot"></span><span><strong>Оптимистичная блокировка:</strong> правка берёт <code class="inline">support-cards.lock</code>, сверяет <code class="inline">expected_revision</code> и <code class="inline">expected_sha</code>, при внешней правке отдаёт <code class="inline">409 Conflict</code>.</span></li>
+                <li><span class="feat-dot green"></span><span><strong>Журнал исходов:</strong> каждый поиск получает UUID; оценки <code class="inline">✓ Помогло</code> / <code class="inline">✕ Не помогло</code> / <code class="inline">↗ Передано</code> пишутся в <code class="inline">support-observations.sqlite3</code>.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="seg-tabs" data-gallery="cards">
+                <button class="seg-tab active" data-img="assets/screenshots/05_cards_tab_dark.png" data-cap="Вкладка «Карточки» (тёмная тема): проблемные карточки сверху, ревизии r1 и счётчики +1/-1/↗1">Список карточек</button>
+                <button class="seg-tab" data-img="assets/screenshots/06_dialog_card_edit_dark.png" data-cap="Нативный &lt;dialog id=&quot;glass-modal&quot;&gt;: редактирование шага с зачёркнуто-зелёным diff и заметкой в История:">Редактор diff</button>
+              </div>
+              <span class="badge badge-muted">Клик для зума</span>
+            </div>
+            <div class="shot-frame" data-lightbox-target="cards">
+              <img id="img-cards" src="assets/screenshots/05_cards_tab_dark.png" alt="Вкладка Карточки в тёмной теме">
+              <div class="shot-caption">
+                <span id="cap-cards">Вкладка «Карточки» (тёмная тема): проблемные карточки сверху, ревизии r1 и счётчики +1/-1/↗1</span>
+                <span>🔍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: AI STREAM + HYBRID ==================== -->
+    <section class="slide" data-title="Потоковый ИИ и гибридный поиск" data-section="1. Возможности">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>1 · Потоковый «✦ Разобрать с ИИ» и Гибридный поиск</div>
+          <h2 class="slide-h2">От ответа нейросети к проверенной карточке за один цикл</h2>
+        </div>
+
+        <div class="grid-2-wide-right reveal d1">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="glass-card" style="padding: 16px 18px;">
+              <div class="card-title">Потоковый разбор SSE + черновик карточки</div>
+              <ul class="feat-list">
+                <li><span class="feat-dot"></span><span><strong><code class="inline">POST /analyze/stream</code>:</strong> события <code class="inline">sources → delta → done</code>, до 6 SHA-сверенных фрагментов (~1800 символов), автооткат на обычный ответ без SSE.</span></li>
+                <li><span class="feat-dot green"></span><span><strong>Кликабельные сноски <code class="inline">[1]</code>, <code class="inline">[2]</code>:</strong> открывают шторку <code class="inline">#source-sheet</code> на нужной строке со сверкой SHA-256.</span></li>
+                <li><span class="feat-dot amber"></span><span><strong>Мгновенная отмена:</strong> <code class="inline">AbortController</code> в браузере + <code class="inline">StreamCancellation</code> (<code class="inline">shutdown(SHUT_RDWR)</code>) на сервере.</span></li>
+                <li><span class="feat-dot"></span><span><strong><code class="inline">AI-Drafts.support.md</code>:</strong> форма черновика, unified diff (<code class="inline">preview_draft</code>) и обязательная галочка подтверждения.</span></li>
+              </ul>
+            </div>
+
+            <div class="glass-card" style="padding: 16px 18px;">
+              <div class="card-title">Гибридный поиск (Ollama / OpenAI) на чистом Python 3.14</div>
+              <ul class="feat-list">
+                <li><span class="feat-dot green"></span><span><strong>Бинарный + косинусный поиск:</strong> <code class="inline">float32</code> + <code class="inline">sign_bits</code> → 128 ближайших по Хэммингу (<code class="inline">XOR.bit_count()</code>) → <code class="inline">math.sumprod ≥ 0.55</code> → <strong>RRF</strong> <code class="inline">1/(60+rank)</code>.</span></li>
+                <li><span class="feat-dot"></span><span><strong>Провайдеры:</strong> локальный Ollama (<code class="inline">nomic-embed-text</code>) или OpenAI (<code class="inline">text-embedding-3-small</code>). LRU-кеш на 128 запросов и прозрачный откат на FTS5.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="seg-tabs" data-gallery="ai">
+                <button class="seg-tab active" data-img="assets/screenshots/03_search_ai_stream_light.png" data-cap="Потоковый «✦ Разбор ИИ» со ссылками [1] и кнопкой «Создать карточку из разбора»">Потоковый ИИ</button>
+                <button class="seg-tab" data-img="assets/screenshots/04_dialog_draft_card_light.png" data-cap="Нативный &lt;dialog id=&quot;draft-dialog&quot;&gt;: предпросмотр unified diff для AI-Drafts.support.md и чекбокс подтверждения">Черновик + Diff</button>
+              </div>
+              <span class="badge badge-muted">Клик для зума</span>
+            </div>
+            <div class="shot-frame" data-lightbox-target="ai">
+              <img id="img-ai" src="assets/screenshots/03_search_ai_stream_light.png" alt="Потоковый разбор с ИИ">
+              <div class="shot-caption">
+                <span id="cap-ai">Потоковый «✦ Разбор ИИ» со ссылками [1] и кнопкой «Создать карточку из разбора»</span>
+                <span>🔍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: UNIVERSAL MCP ==================== -->
+    <section class="slide" data-title="Универсальный MCP-сервер" data-section="1. Возможности">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>1 · Универсальный MCP (stdio + Streamable HTTP)</div>
+          <h2 class="slide-h2">Одна локальная память для Codex, Claude Code, Cursor и Antigravity</h2>
+        </div>
+
+        <div class="grid-2-wide-right reveal d1">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="glass-card" style="padding: 16px 18px;">
+              <div class="card-title">JSON-RPC 2.0 · Версии до 2025-11-25</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                <span class="badge badge-blue">list_projects</span>
+                <span class="badge badge-blue">search_project</span>
+                <span class="badge badge-blue">read_source</span>
+                <span class="badge badge-blue">list_cards</span>
+                <span class="badge badge-blue">record_outcome</span>
+              </div>
+              <ul class="feat-list">
+                <li><span class="feat-dot green"></span><span><strong>Ресурсы и шаблоны:</strong> <code class="inline">secondbrain://projects/{project}/cards/{card_id}</code> со сверкой SHA-256 перед чтением.</span></li>
+                <li><span class="feat-dot"></span><span><strong>Живые уведомления SSE:</strong> в Streamable HTTP опрос каталога раз в 1 с отправляет <code class="inline">notifications/resources/list_changed</code> (до 128 сессий, keepalive 5 с).</span></li>
+                <li><span class="feat-dot amber"></span><span><strong>Промпты и области:</strong> <code class="inline">triage_issue</code>, <code class="inline">compare_runbooks</code>; режим «Все проекты» или «Только этот» (<code class="inline">--project</code> / <code class="inline">X-Second-Brain-Project</code> + отдельный HMAC-SHA-256 Bearer).</span></li>
+                <li><span class="feat-dot"></span><span><strong>Независимый HTTP-сервис:</strong> один процесс на <code class="inline">127.0.0.1:&lt;порт&gt;/mcp</code> продолжает работать после закрытия окна приложения.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="shot-frame">
+            <img src="assets/screenshots/07_connections_mcp_light.png" alt="Вкладка Подключения: Codex, Claude Code и Универсальный MCP">
+            <div class="shot-caption">
+              <span>Вкладка «Подключения»: тумблеры Codex / Claude Code и генератор конфигов MCP (TOML / JSON)</span>
+              <span>🔍</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: ARCHITECTURE UNDER THE HOOD ==================== -->
+    <section class="slide" data-title="Архитектура под капотом" data-section="2. Под капотом">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>2 · Как это работает под капотом</div>
+          <h2 class="slide-h2">Python 3.14 stdlib + SQLite FTS5 + единая очередь записи</h2>
+        </div>
+
+        <div class="glass-card pipeline-stage reveal d1">
+          <div class="mobile-scroll-hint" aria-hidden="true">← Проведите пальцем по схеме →</div>
+          <div class="pipeline-scroll">
+          <svg class="pipeline-svg" viewBox="0 0 1120 215" role="img" aria-label="Схема архитектуры Second Brain v1.0.0">
+            <!-- Animated connectors -->
+            <path class="pipe-line" d="M 270 62 L 355 62" />
+            <path class="pipe-line" d="M 270 155 L 355 155" />
+            <path class="pipe-line" d="M 675 62 L 760 62" />
+            <path class="pipe-line" d="M 675 155 L 760 155" />
+            <path class="pipe-line" d="M 515 98 L 515 118" />
+
+            <path class="pipe-flow" d="M 270 62 L 355 62" />
+            <path class="pipe-flow green" d="M 270 155 L 355 155" />
+            <path class="pipe-flow" d="M 675 62 L 760 62" />
+            <path class="pipe-flow amber" d="M 675 155 L 760 155" />
+
+            <!-- Left Column: Clients -->
+            <g class="pipe-node">
+              <rect x="18" y="24" width="252" height="74" rx="15" />
+              <text x="34" y="53" font-size="13.5" font-weight="700">Chrome --app / Tk UI</text>
+              <text x="34" y="72" class="sub">ui/index.html + app.js + app.css</text>
+              <text x="34" y="88" class="sub">Host/Origin + Cookie + X-SB-Token</text>
+            </g>
+            <g class="pipe-node">
+              <rect x="18" y="118" width="252" height="74" rx="15" />
+              <text x="34" y="147" font-size="13.5" font-weight="700">MCP-клиенты и CLI</text>
+              <text x="34" y="166" class="sub">Codex · Claude Code · Cursor · Antigravity</text>
+              <text x="34" y="182" class="sub">Bearer + X-Second-Brain-Project</text>
+            </g>
+
+            <!-- Center Column: Loopback Services -->
+            <g class="pipe-node">
+              <rect x="355" y="24" width="320" height="74" rx="15" />
+              <text x="372" y="53" font-size="13.5" font-weight="700" class="t-blue">IndexCoordinator (127.0.0.1)</text>
+              <text x="372" y="72" class="sub">Единая Queue записи + watcher os.scandir (9 с)</text>
+              <text x="372" y="88" class="sub">support-index.lock · хеш 8 потоков до BEGIN IMMEDIATE</text>
+            </g>
+            <g class="pipe-node">
+              <rect x="355" y="118" width="320" height="74" rx="15" />
+              <text x="372" y="147" font-size="13.5" font-weight="700" class="t-green">Streamable HTTP MCP &amp; LLM Proxy</text>
+              <text x="372" y="166" class="sub">/mcp (Mcp-Session-Id + GET SSE) · support_llm.py</text>
+              <text x="372" y="182" class="sub">HTTPS / loopback · без редиректов · _scrub</text>
+            </g>
+
+            <!-- Right Column: Isolated Storage -->
+            <g class="pipe-node">
+              <rect x="760" y="24" width="342" height="74" rx="15" />
+              <text x="776" y="53" font-size="13.5" font-weight="700">%LOCALAPPDATA%\SecondBrain\projects\&lt;id&gt;</text>
+              <text x="776" y="72" class="sub">support-index.sqlite3 (WAL, SCHEMA=4, FTS5, embeddings)</text>
+              <text x="776" y="88" class="sub">support-observations.sqlite3 · привязка st_dev/st_ino</text>
+            </g>
+            <g class="pipe-node">
+              <rect x="760" y="118" width="342" height="74" rx="15" />
+              <text x="776" y="147" font-size="13.5" font-weight="700">Реестр, Секреты DPAPI и Бэкапы</text>
+              <text x="776" y="166" class="sub">registry.json + .bak · llm-secrets.json (CryptProtectData)</text>
+              <text x="776" y="182" class="sub">backups/&lt;project&gt;-&lt;utc&gt;-&lt;hex&gt;/ (Online Backup API)</text>
+            </g>
+          </svg>
+          </div>
+        </div>
+
+        <div class="grid-3 reveal d2">
+          <div class="glass-card" style="padding: 16px 18px;">
+            <div class="card-title">Изоляция проектов</div>
+            <p class="card-text">ID проекта = <code class="inline">slug + sha8</code> пути и физической идентичности папки (<code class="inline">st_dev/st_ino</code>). <code class="inline">SingleInstanceMutex</code> не даёт открыть дубль окна.</p>
+          </div>
+          <div class="glass-card" style="padding: 16px 18px;">
+            <div class="card-title">Инкрементальный индекс без гонок</div>
+            <p class="card-text">Обычные файлы с прежними <code class="inline">(size, mtime_ns)</code> пропускаются мгновенно; переименование сохраняет явный <code class="inline">ID:</code> без ложных дублей.</p>
+          </div>
+          <div class="glass-card" style="padding: 16px 18px;">
+            <div class="card-title">Отсев шума и секретов</div>
+            <p class="card-text">Только UTF-8 <code class="inline">.md/.txt ≤ 1 МБ</code>, пропуск <code class="inline">node_modules/build/_archive</code>, <code class="inline">.secondbrainignore</code>, симлинков и файлов с паролями/ключами (<code class="inline">SENSITIVE</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: SECURITY & BACKUP ==================== -->
+    <section class="slide" data-title="Безопасность, DPAPI и бэкапы" data-section="2. Под капотом">
+      <div class="slide-media-bg" aria-hidden="true">
+        <video class="dark-backdrop" src="assets/media/hero_liquid_glass.mp4" autoplay muted loop playsinline></video>
+        <img class="light-backdrop" src="assets/media/keynote_hero_light.jpg" alt="">
+        <div class="slide-media-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>2 · Безопасность локального контура</div>
+          <h2 class="slide-h2">Защита HTTP, Windows DPAPI и консистентный Online Backup</h2>
+          <p class="slide-lead">Все сервисы привязаны исключительно к <code class="inline">127.0.0.1</code> и защищены от DNS-rebinding, CSRF, утечки токенов и повреждения базы.</p>
+        </div>
+
+        <div class="grid-2 reveal d1">
+          <div class="glass-card">
+            <span class="badge badge-blue" style="margin-bottom: 10px;">Контур 1 · Loopback &amp; CSRF</span>
+            <div class="card-title">Строгие Host / Origin до маршрутизации</div>
+            <p class="card-text">UI-сервер, резидент Codex и MCP HTTP в <code class="inline">parse_request()</code> сразу возвращают <code class="inline">403</code>, если <code class="inline">Host ≠ 127.0.0.1:&lt;порт&gt;</code> или <code class="inline">Origin</code> не совпадает с локальным адресом.</p>
+          </div>
+
+          <div class="glass-card">
+            <span class="badge badge-green" style="margin-bottom: 10px;">Контур 2 · Сессия и токены</span>
+            <div class="card-title">Bootstrap 60 с → HttpOnly Cookie + X-SB-Token</div>
+            <p class="card-text">Одноразовый <code class="inline">/?code=…</code> гасится под <code class="inline">Lock</code> → <code class="inline">303</code> с <code class="inline">sb_session; HttpOnly; SameSite=Strict</code>. API сверяет <code class="inline">X-SB-Token</code> через <code class="inline">secrets.compare_digest</code>, <code class="inline">?token=</code> всегда даёт <code class="inline">403</code>.</p>
+          </div>
+
+          <div class="glass-card">
+            <span class="badge badge-amber" style="margin-bottom: 10px;">Контур 3 · Windows DPAPI</span>
+            <div class="card-title">Шифрование ключей ИИ вне папок проектов</div>
+            <p class="card-text"><code class="inline">CryptProtectData</code> (<code class="inline">ctypes</code>, энтропия <code class="inline">SecondBrain.llm.v1</code>) в <code class="inline">llm-secrets.json</code> с привязкой к origin. Внешние API только по HTTPS, редиректы запрещены, <code class="inline">_scrub</code> и <code class="inline">_VisibleDeltas</code> скрывают ключи и <code class="inline">&lt;think&gt;</code>.</p>
+          </div>
+
+          <div class="glass-card">
+            <span class="badge badge-green" style="margin-bottom: 10px;">Контур 4 · SQLite Online Backup API</span>
+            <div class="card-title">Атомарный бэкап с активным WAL</div>
+            <p class="card-text"><code class="inline">sqlite3.Connection.backup</code> (128 страниц/шаг) копирует <code class="inline">support-index.sqlite3</code> и <code class="inline">support-observations.sqlite3</code>, ставит <code class="inline">journal_mode=DELETE</code> и проверяет <code class="inline">PRAGMA quick_check == ok</code>. Ключи DPAPI и токены в бэкап не попадают.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: LIQUID GLASS DESIGN ==================== -->
+    <section class="slide" data-title="Дизайн Apple Liquid Glass и темы" data-section="3. Дизайн UI">
+      <div class="slide-inner">
+        <div class="reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>3 · Обновлённый дизайн Apple Liquid Glass</div>
+            <h2 class="slide-h2">Светлая и тёмная темы, 4 вкладки, шторка и нативные &lt;dialog&gt;</h2>
+          </div>
+          <button class="btn-glass" id="btn-slide8-theme">◐ Примерить тему прямо сейчас</button>
+        </div>
+
+        <div class="grid-2-wide-right reveal d1">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="glass-card" style="padding: 16px 18px; display:flex; align-items:center; gap:14px;">
+              <img src="assets/icon.png" alt="Новая графитовая иконка" style="width:58px; height:58px; border-radius:14px; box-shadow:0 10px 24px rgba(0,0,0,0.3);">
+              <div>
+                <div class="card-title" style="margin-bottom:4px;">Новая графитовая иконка</div>
+                <p class="card-text">Минималистичный тёмно-графитовый squircle (<code class="inline">ui/icon.png</code> и <code class="inline">second-brain.ico</code>) с чистыми слоями карточек и синим акцентом.</p>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding: 16px 18px;">
+              <div class="card-title">Токены интерфейса и доступность</div>
+              <div class="swatch-grid" style="margin-bottom:12px;">
+                <div class="swatch"><span class="swatch-chip" style="background:#f4f5f7"></span><span>#f4f5f7</span></div>
+                <div class="swatch"><span class="swatch-chip" style="background:#111317"></span><span>#111317</span></div>
+                <div class="swatch"><span class="swatch-chip" style="background:#2563eb"></span><span>#2563eb</span></div>
+                <div class="swatch"><span class="swatch-chip" style="background:#17653a"></span><span>#17653a</span></div>
+                <div class="swatch"><span class="swatch-chip" style="background:#85440c"></span><span>#85440c</span></div>
+              </div>
+              <ul class="feat-list">
+                <li><span class="feat-dot"></span><span><strong>4 вкладки:</strong> <code class="inline">Поиск | Карточки | Подключения | Обзор</code> со скользящим индикатором <code class="inline">#seg-thumb</code> и клавишами <code class="inline">←/→/Home/End</code>.</span></li>
+                <li><span class="feat-dot green"></span><span><strong>Шторка <code class="inline">#source-sheet</code>:</strong> подсветка строки (12 до / 24 после), <code class="inline">inert</code> фона, ловушка <code class="inline">Tab</code>, закрытие по <code class="inline">Escape</code>.</span></li>
+                <li><span class="feat-dot amber"></span><span><strong>Нативные <code class="inline">&lt;dialog&gt;</code>:</strong> <code class="inline">glass-modal</code> и <code class="inline">draft-dialog</code>, уважение <code class="inline">prefers-reduced-motion</code>.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="seg-tabs" data-gallery="ui">
+              <button class="seg-tab active" data-img="assets/screenshots/01_search_verified_light.png" data-cap="Поиск (светлая тема): verified_step за 9 мс, Ctrl+K и строка фиксации исходов">Поиск (Светлая)</button>
+              <button class="seg-tab" data-img="assets/screenshots/02_search_source_drawer_light.png" data-cap="Шторка #source-sheet поверх source_found с подсветкой строки 7 и кнопкой копирования пути">Шторка источника</button>
+              <button class="seg-tab" data-img="assets/screenshots/05_cards_tab_dark.png" data-cap="Карточки (тёмная тема): глубокая палитра #111317, бейджи и счётчики исходов">Карточки (Тёмная)</button>
+              <button class="seg-tab" data-img="assets/screenshots/10_overview_backup_dark.png" data-cap="Обзор (тёмная тема): метрики индекса, автоиндексация os.scandir, бэкап SQLite и пропущенные файлы">Обзор (Тёмная)</button>
+            </div>
+            <div class="shot-frame" data-lightbox-target="ui">
+              <img id="img-ui" src="assets/screenshots/01_search_verified_light.png" alt="Интерфейс Second Brain">
+              <div class="shot-caption">
+                <span id="cap-ui">Поиск (светлая тема): verified_step за 9 мс, Ctrl+K и строка фиксации исходов</span>
+                <span>🔍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: PROVIDERS + MOBILE ==================== -->
+    <section class="slide" data-title="Провайдеры ИИ и мобильный вид" data-section="3. Дизайн UI">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>3 · 12 пресетов провайдеров и адаптив ≤ 700px</div>
+          <h2 class="slide-h2">Любая нейросеть в один клик и безупречный узкий экран</h2>
+        </div>
+
+        <div class="grid-2-asym reveal d1">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div class="seg-tabs" data-gallery="llm">
+                <button class="seg-tab active" data-img="assets/screenshots/08_connections_llm_proxy_dark.png" data-cap="Пресет «Локальный прокси (gpt-6.2)»: 127.0.0.1:28317/v1, gpt-6.2-sol / gpt-6.2-astra, путь DPAPI">Локальный прокси (gpt-6.2)</button>
+                <button class="seg-tab" data-img="assets/screenshots/09_connections_openai_hybrid_light.png" data-cap="Пресет «OpenAI (GPT)» (gpt-5.4) и настройка гибридного поиска Ollama / OpenAI">OpenAI (gpt-5.4) + Гибрид</button>
+              </div>
+            </div>
+            <div class="shot-frame" data-lightbox-target="llm">
+              <img id="img-llm" src="assets/screenshots/08_connections_llm_proxy_dark.png" alt="Пресеты провайдеров ИИ">
+              <div class="shot-caption">
+                <span id="cap-llm">Пресет «Локальный прокси (gpt-6.2)»: 127.0.0.1:28317/v1, gpt-6.2-sol / gpt-6.2-astra, путь DPAPI</span>
+                <span>🔍</span>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="badge badge-blue">OpenAI (gpt-5.4)</span>
+              <span class="badge badge-blue">Локальный прокси (gpt-6.2)</span>
+              <span class="badge badge-muted">Anthropic Claude</span>
+              <span class="badge badge-muted">DeepSeek</span>
+              <span class="badge badge-muted">Qwen</span>
+              <span class="badge badge-muted">Kimi</span>
+              <span class="badge badge-muted">GLM</span>
+              <span class="badge badge-muted">OpenRouter</span>
+              <span class="badge badge-muted">Gemini</span>
+              <span class="badge badge-muted">Ollama / LM Studio</span>
+              <span class="badge badge-muted">Custom</span>
+            </div>
+          </div>
+
+          <div class="glass-card" style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:18px;">
+            <div style="text-align:center;">
+              <div class="card-title" style="margin-bottom:4px;">Мобильный вид 390×844 (<code class="inline">≤ 700px</code>)</div>
+              <p class="card-text">Горизонтальные проекты, 1 колонка форм, 2 колонки метрик, <code class="inline">scrollWidth === innerWidth</code> (0 переполнения).</p>
+            </div>
+            <div class="seg-tabs" data-gallery="mob">
+              <button class="seg-tab active" data-img="assets/screenshots/11_mobile_search_light.png" data-cap="Мобильный вид 390×844 (светлая тема): поиск verified_step">Поиск (Светлая)</button>
+              <button class="seg-tab" data-img="assets/screenshots/12_mobile_connections_dark.png" data-cap="Мобильный вид 390×844 (тёмная тема): вкладка Подключения в 1 колонку">Подключения (Тёмная)</button>
+            </div>
+            <div class="iphone-frame">
+              <span class="iphone-btn-action" aria-hidden="true"></span>
+              <span class="iphone-btn-vol-up" aria-hidden="true"></span>
+              <span class="iphone-btn-vol-dn" aria-hidden="true"></span>
+              <span class="iphone-btn-power" aria-hidden="true"></span>
+              <div class="iphone-bezel">
+                <div class="iphone-statusbar" aria-hidden="true">
+                  <span class="ios-time">9:41</span>
+                  <div class="dynamic-island"><span class="island-lens"></span></div>
+                  <div class="ios-icons">
+                    <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.2" height="4" rx="0.7"/><rect x="3.4" y="4.2" width="2.2" height="5.8" rx="0.7"/><rect x="6.8" y="2.2" width="2.2" height="7.8" rx="0.7"/><rect x="10.2" y="0" width="2.2" height="10" rx="0.7"/></svg>
+                    <svg width="18" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.8" y="1" width="17.5" height="9" rx="2.4" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.8" width="13.8" height="5.4" rx="1.2" fill="currentColor"/><rect x="19.3" y="3.6" width="1.7" height="3.8" rx="0.8" fill="currentColor"/></svg>
+                  </div>
+                </div>
+                <div class="phone-screen" data-lightbox-target="mob">
+                  <img id="img-mob" src="assets/screenshots/11_mobile_search_light.png" alt="Мобильный вид 390x844">
+                </div>
+                <div class="iphone-home-bar" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: GUIDE PART 1 ==================== -->
+    <section class="slide" data-title="Руководство: запуск, Ctrl+K и карточки" data-section="4. Руководство">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>4 · Пошаговое руководство (Часть 1)</div>
+          <h2 class="slide-h2">От первого запуска до проверенных карточек за 2 минуты</h2>
+        </div>
+
+        <div class="grid-2 reveal d1">
+          <div class="glass-card">
+            <div class="step-num">1</div>
+            <div class="card-title">Запуск приложения</div>
+            <p class="card-text" style="margin-bottom:10px;">Откройте ярлык <strong>Second Brain</strong> на Рабочем столе (<code class="inline">Start-Second-Brain.pyw</code> → Chromium <code class="inline">--app 1180×760</code>) или запустите из PowerShell:</p>
+            <div class="code-block" data-copy="py -3.14 -X utf8 -B .\project_memory.py support app"><button class="copy-btn">Копировать</button>py -3.14 -X utf8 -B .\project_memory.py support app
+<span class="tok-c"># Резервное окно Tkinter: --tk  |  Демо: .\Start-Support-Demo.cmd</span></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="step-num">2</div>
+            <div class="card-title">Добавление первой папки проекта</div>
+            <p class="card-text">Нажмите <strong>«+ Выбрать папку проекта»</strong> → укажите локальный каталог с <code class="inline">.md / .txt</code>. Индекс создастся в <code class="inline">%LOCALAPPDATA%\SecondBrain\projects\&lt;id&gt;\</code>, а фоновый <code class="inline">os.scandir</code> будет обновлять его каждые 9 секунд.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="step-num">3</div>
+            <div class="card-title">Быстрый поиск и горячие клавиши</div>
+            <ul class="feat-list">
+              <li><span class="feat-dot"></span><span><code class="inline">Ctrl+K</code> — мгновенный фокус в поиске из любой вкладки.</span></li>
+              <li><span class="feat-dot green"></span><span><code class="inline">↑ / ↓</code> — история до 50 запросов проекта (с восстановлением черновика).</span></li>
+              <li><span class="feat-dot amber"></span><span>Отмечайте <code class="inline">✓ Помогло</code> / <code class="inline">✕ Не помогло</code> / <code class="inline">↗ Передано</code> после проверки шага.</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <div class="step-num">4</div>
+            <div class="card-title">Ведение карточек в UI и CLI</div>
+            <p class="card-text" style="margin-bottom:10px;">Создавайте карточки из ответа ИИ (<code class="inline">AI-Drafts.support.md</code>), правьте шаг или отзывайте на вкладке «Карточки» либо через CLI:</p>
+            <div class="code-block" data-copy="py -3.14 -X utf8 -B .\project_memory.py --store '<store>' support card list"><button class="copy-btn">Копировать</button>py -3.14 -X utf8 -B .\project_memory.py --store '&lt;store&gt;' support card list
+py -3.14 -X utf8 -B .\project_memory.py --store '&lt;store&gt;' support card update --id '&lt;ID&gt;' --step '...'</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: GUIDE PART 2 (MCP + BACKUP) ==================== -->
+    <section class="slide" data-title="Руководство: MCP-клиенты и бэкап SQLite" data-section="4. Руководство">
+      <div class="slide-inner">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>4 · Пошаговое руководство (Часть 2)</div>
+          <h2 class="slide-h2">Подключение Codex, Claude Code, Cursor, Antigravity и бэкапы</h2>
+        </div>
+
+        <div class="grid-2-asym reveal d1">
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <div class="step-num" style="margin-bottom:4px;">5</div>
+                <div class="card-title" style="margin-bottom:0;">Готовые конфиги MCP (Streamable HTTP / stdio)</div>
+              </div>
+              <div class="seg-tabs" id="mcp-tabs">
+                <button class="seg-tab active" data-mcp="codex">Codex</button>
+                <button class="seg-tab" data-mcp="antigravity">Antigravity</button>
+                <button class="seg-tab" data-mcp="claude">Claude Code</button>
+                <button class="seg-tab" data-mcp="cursor">Cursor</button>
+                <button class="seg-tab" data-mcp="stdio">stdio</button>
+              </div>
+            </div>
+
+            <div class="code-block" id="mcp-code-box" data-copy=""><button class="copy-btn" id="mcp-copy-btn">Копировать</button><span id="mcp-code-text"></span></div>
+
+            <p class="card-text">
+              Вкладка <strong>«Подключения»</strong> умеет запускать сервис кнопкой <strong>«Запустить MCP-сервис»</strong> (либо <code class="inline">support mcp-http start|status|stop</code>) и копировать системное правило для промпта. Храните <code class="inline">Bearer</code> как локальный секрет.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="glass-card">
+              <div class="step-num">6</div>
+              <div class="card-title">Резервные копии SQLite (UI и CLI)</div>
+              <p class="card-text" style="margin-bottom:10px;">На вкладке <strong>«Обзор»</strong> нажмите <strong>«Создать копию SQLite»</strong> — готовый путь в <code class="inline">backups/</code> появится рядом. Или через CLI:</p>
+              <div class="code-block" data-copy="py -3.14 -X utf8 -B .\project_memory.py support backup --project '<ID>' --output-dir 'D:\SecondBrainBackup'"><button class="copy-btn">Копировать</button>py -3.14 -X utf8 -B .\project_memory.py support backup `
+  --project '&lt;ID&gt;' --output-dir 'D:\SecondBrainBackup'</div>
+            </div>
+
+            <div class="shot-frame">
+              <img src="assets/screenshots/10_overview_backup_dark.png" alt="Вкладка Обзор и бэкап SQLite" style="max-height: 205px;">
+              <div class="shot-caption">
+                <span>Обзор: бэкап SQLite + пропущенный файл с секретом</span>
+                <span>🔍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: VERIFICATION FINALE ==================== -->
+    <section class="slide" data-title="Верификация релиза v1.0.0" data-section="Итоги">
+      <div class="slide-media-bg" aria-hidden="true">
+        <video class="dark-backdrop" src="assets/media/hero_liquid_glass.mp4" autoplay muted loop playsinline></video>
+        <img class="light-backdrop" src="assets/media/keynote_hero_light.jpg" alt="">
+        <div class="slide-media-scrim"></div>
+      </div>
+      <div class="slide-inner hero-center">
+        <div class="eyebrow reveal"><span class="eyebrow-dot"></span>Новая эра точности · Релиз v1.0.0</div>
+        <h2 class="slide-h1 reveal d1">
+          Ваш второй мозг<br>
+          <span class="gradient-text keynote-mask">уже включён.</span>
+        </h2>
+
+        <div class="grid-4 reveal d2" style="width:100%; max-width:1100px; text-align:left;">
+          <div class="glass-card">
+            <span class="badge badge-green">MANIFEST.sha256</span>
+            <div class="kpi-value" style="margin-top:10px;">57 / 57</div>
+            <div class="kpi-label">Точное совпадение состава и SHA-256 файлов поставки, 0 лишних <code class="inline">__pycache__</code>.</div>
+          </div>
+          <div class="glass-card">
+            <span class="badge badge-green">verify_release --gui</span>
+            <div class="kpi-value" style="margin-top:10px;">120 / 120</div>
+            <div class="kpi-label">0 ошибок, 0 пропусков. Включая Tk GUI, headless Chromium, 4 HTTP MCP-сессии и WAL-бэкап.</div>
+          </div>
+          <div class="glass-card">
+            <span class="badge badge-green">acceptance_exam</span>
+            <div class="kpi-value" style="margin-top:10px;">130 PASS</div>
+            <div class="kpi-label">115 языковых (100% точность, 0/30 ложных) + 15 операционных. Warm p50 16.0 мс, p95 18.1 мс.</div>
+          </div>
+          <div class="glass-card">
+            <span class="badge badge-blue">UI &amp; Изоляция</span>
+            <div class="kpi-value" style="margin-top:10px;">12 / 12 PNG</div>
+            <div class="kpi-label">Проверено в реальном Chrome: 0 ошибок HTTP/JS, 0 переполнения на 390×844.</div>
+          </div>
+        </div>
+
+        <div class="cta-row reveal d3">
+          <button class="btn-primary" id="btn-restart">↺ В начало презентации</button>
+          <button class="btn-glass" id="btn-final-overview">⊞ Обзор всех 12 слайдов (G)</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Floating Navigation Pill -->
+  <nav class="hud-bottom" aria-label="Навигация по слайдам">
+    <button class="nav-arrow" id="btn-prev" aria-label="Предыдущий слайд" title="Назад (←)">←</button>
+    <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Слайды"></div>
+    <button class="nav-arrow" id="btn-next" aria-label="Следующий слайд" title="Вперёд (→)">→</button>
+  </nav>
+
+  <!-- Lightbox Modal for Screenshots -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <!-- Slide Overview Grid -->
+  <div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Обзор слайдов">
+    <div class="overview-header">
+      <h2>Все слайды презентации Second Brain v1.0.0</h2>
+      <button class="btn-glass" id="overview-close">Закрыть (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
