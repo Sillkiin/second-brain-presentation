@@ -684,6 +684,14 @@
     return pack[key] !== undefined ? pack[key] : (DICT.ru[key] !== undefined ? DICT.ru[key] : '');
   }
 
+  function localizeScreenshotPath(src, lang = currentLang) {
+    if (!src) return src;
+    const match = String(src).match(/^(.*assets\/screenshots\/)(?:en\/)?([^/?#]+\.png)(.*)$/i);
+    if (!match) return src;
+    const [, prefix, file, suffix] = match;
+    return lang === 'en' ? `${prefix}en/${file}${suffix}` : `${prefix}${file}${suffix}`;
+  }
+
   function applyLang(lang, options = {}) {
     const next = normalizeLang(lang) || 'ru';
     currentLang = next;
@@ -738,13 +746,32 @@
       el.textContent = `${prefix}${count}${suffix}`;
     });
 
-    // Sync active gallery captions with updated button data-cap
+    // Localize all gallery tab data-img paths and all screenshot <img> elements
+    document.querySelectorAll('.seg-tab[data-img]').forEach((btn) => {
+      btn.dataset.img = localizeScreenshotPath(btn.dataset.img, next);
+    });
+
+    document.querySelectorAll('img[src]').forEach((img) => {
+      const rawSrc = img.getAttribute('src') || '';
+      if (rawSrc.includes('assets/screenshots/')) {
+        const nextSrc = localizeScreenshotPath(rawSrc, next);
+        if (nextSrc !== rawSrc) img.setAttribute('src', nextSrc);
+      }
+    });
+
+    // Sync active gallery images & captions with updated button data-img / data-cap
     document.querySelectorAll('.seg-tabs[data-gallery]').forEach((group) => {
       const key = group.dataset.gallery;
       const activeBtn = group.querySelector('.seg-tab.active');
+      const imgEl = document.getElementById(`img-${key}`);
       const capEl = document.getElementById(`cap-${key}`);
-      if (activeBtn && capEl) {
-        capEl.textContent = activeBtn.dataset.cap || '';
+      if (activeBtn) {
+        if (imgEl && activeBtn.dataset.img) {
+          imgEl.setAttribute('src', activeBtn.dataset.img);
+        }
+        if (capEl) {
+          capEl.textContent = activeBtn.dataset.cap || '';
+        }
       }
     });
 
@@ -781,6 +808,7 @@
     getLang: () => currentLang,
     getInitialLang,
     t,
+    localizeScreenshotPath,
     getPipeDetails: () => (DICT[currentLang] || DICT.ru).pipeDetails,
     applyLang
   };

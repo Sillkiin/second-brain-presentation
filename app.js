@@ -160,24 +160,37 @@
   overview.addEventListener('click', (e) => { if (e.target === overview) closeOverview(); });
 
   // --- Lightbox for All Screenshots ---
-  function openLightbox(src, caption) {
-    lightboxImg.src = src;
+  let lightboxSourceFrame = null;
+
+  function openLightbox(src, caption, sourceFrame = null) {
+    lightboxSourceFrame = sourceFrame;
+    lightboxImg.setAttribute('src', src);
     lightboxCap.textContent = caption || '';
     lightbox.classList.add('open');
   }
 
   function closeLightbox() {
     lightbox.classList.remove('open');
+    lightboxSourceFrame = null;
   }
 
   document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
+  function getFrameScreenshotImg(frame) {
+    if (!frame) return null;
+    return (
+      frame.querySelector('.win-compact-body img') ||
+      frame.querySelector('img[src*="assets/screenshots/"]') ||
+      frame.querySelector('img')
+    );
+  }
+
   document.querySelectorAll('.shot-frame, .phone-screen').forEach((frame) => {
     frame.addEventListener('click', () => {
-      const img = frame.querySelector('img');
+      const img = getFrameScreenshotImg(frame);
       const capEl = frame.querySelector('.shot-caption span');
-      if (img) openLightbox(img.getAttribute('src'), capEl ? capEl.textContent : img.alt);
+      if (img) openLightbox(img.getAttribute('src'), capEl ? capEl.textContent : img.alt, frame);
     });
   });
 
@@ -318,43 +331,65 @@
     }
   }, { passive: true });
 
-  // --- Ambient Liquid Glass Particle Canvas (Frosted Steel Palette) ---
+  // --- Ambient Liquid Glass Particle Canvas (Calm, Smooth, Zero-Jitter) ---
   const canvas = document.getElementById('ambient-particles');
   const ctx = canvas.getContext('2d');
   let rafId = null;
   let nodes = [];
+  let lastFrameTime = 0;
+  let lastCanvasWidth = 0;
 
   function resizeCanvas() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-    canvas.style.width = `${window.innerWidth}px`;
-    canvas.style.height = `${window.innerHeight}px`;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(32, Math.max(16, Math.floor(window.innerWidth / 50)));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      vx: (Math.random() - 0.5) * 0.32,
-      vy: (Math.random() - 0.5) * 0.32,
-      r: 1.4 + Math.random() * 2.1
-    }));
+    // Only re-seed particles on initial load or significant width change (avoids mobile scroll-bar jumps)
+    if (!nodes.length || Math.abs(w - lastCanvasWidth) > 120) {
+      lastCanvasWidth = w;
+      const count = Math.min(26, Math.max(14, Math.floor(w / 64)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.5) * 14,
+        r: 1.3 + Math.random() * 1.8
+      }));
+    } else {
+      nodes.forEach((n) => {
+        n.x = Math.min(w, Math.max(0, n.x));
+        n.y = Math.min(h, Math.max(0, n.y));
+      });
+    }
   }
 
-  function renderCanvas() {
+  function renderCanvas(now = performance.now()) {
     if (!motionEnabled) return;
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    rafId = requestAnimationFrame(renderCanvas);
+    if (lastFrameTime && now - lastFrameTime < 32) return; // ~30fps calm ambient cadence
+    const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+    lastFrameTime = now;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const dotColor = isLight ? 'rgba(43, 56, 90, 0.24)' : 'rgba(156, 172, 206, 0.34)';
-    const lineColor = isLight ? 'rgba(43, 56, 90, 0.08)' : 'rgba(156, 172, 206, 0.12)';
+    const dotColor = isLight ? 'rgba(43, 56, 90, 0.18)' : 'rgba(156, 172, 206, 0.26)';
+    const lineColor = isLight ? 'rgba(43, 56, 90, 0.06)' : 'rgba(156, 172, 206, 0.09)';
 
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
-      a.x += a.vx;
-      a.y += a.vy;
-      if (a.x < 0 || a.x > window.innerWidth) a.vx *= -1;
-      if (a.y < 0 || a.y > window.innerHeight) a.vy *= -1;
+      a.x += a.vx * dt;
+      a.y += a.vy * dt;
+      if (a.x < 0) { a.x = 0; a.vx *= -1; }
+      else if (a.x > w) { a.x = w; a.vx *= -1; }
+      if (a.y < 0) { a.y = 0; a.vy *= -1; }
+      else if (a.y > h) { a.y = h; a.vy *= -1; }
 
       ctx.beginPath();
       ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
@@ -364,17 +399,16 @@
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < 165) {
+        if (dist < 155) {
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.strokeStyle = lineColor;
-          ctx.lineWidth = (1 - dist / 165) * 1.1;
+          ctx.lineWidth = (1 - dist / 155) * 1.0;
           ctx.stroke();
         }
       }
     }
-    rafId = requestAnimationFrame(renderCanvas);
   }
 
   function updateMotionButton() {
@@ -390,11 +424,8 @@
     document.querySelectorAll('.orb').forEach((o) => {
       o.style.animationPlayState = motionEnabled ? 'running' : 'paused';
     });
-    document.querySelectorAll('.slide-media-bg video').forEach((v) => {
-      if (motionEnabled) v.play().catch(() => {});
-      else v.pause();
-    });
     if (motionEnabled) {
+      lastFrameTime = 0;
       renderCanvas();
     } else if (rafId) {
       cancelAnimationFrame(rafId);
@@ -404,12 +435,24 @@
   }
 
   // React to language changes
-  window.addEventListener('sb:langchange', () => {
+  window.addEventListener('sb:langchange', (e) => {
+    const lang = e?.detail?.lang || (i18n ? i18n.getLang() : 'ru');
     syncSlideMetaUI();
     updateThemeButton(document.documentElement.getAttribute('data-theme') || 'dark');
     updateMotionButton();
     if (activePipeKey) {
       selectPipeNode(activePipeKey);
+    }
+    if (lightbox.classList.contains('open')) {
+      const currentSrc = lightboxImg.getAttribute('src') || '';
+      if (i18n && currentSrc) {
+        lightboxImg.setAttribute('src', i18n.localizeScreenshotPath(currentSrc, lang));
+      }
+      if (lightboxSourceFrame) {
+        const capEl = lightboxSourceFrame.querySelector('.shot-caption span');
+        const srcImg = getFrameScreenshotImg(lightboxSourceFrame);
+        lightboxCap.textContent = capEl ? capEl.textContent : (srcImg ? srcImg.alt : '');
+      }
     }
   });
 
