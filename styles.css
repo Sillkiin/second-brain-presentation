@@ -1949,3 +1949,46 @@ body.motion-paused .progress-fill {
     font-size: 11px !important;
   }
 }
+
+
+/* ============================================================
+   Fixed-Width HUD Controls (Zero Horizontal Shift on RU<->EN / Theme Toggle)
+   ============================================================ */
+.hud-controls .hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+#btn-motion   { width: 112px; }
+#btn-theme    { width: 104px; }
+#btn-overview { width: 96px; }
+#btn-lang     { width: 44px; }
+.hud-cta      { width: 112px; }
+
+#hud-counter {
+  display: inline-block;
+  width: 58px;
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  #btn-theme    { width: 34px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  #btn-overview { width: 34px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  #btn-lang     { width: 38px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .hud-cta      { width: 94px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  #hud-counter  { width: 46px !important; padding-left: 0 !important; padding-right: 0 !important; }
+}
+
+@media (max-width: 420px) {
+  #btn-theme    { width: 30px !important; }
+  #btn-overview { width: 30px !important; }
+  #btn-lang     { width: 34px !important; }
+  .hud-cta      { width: 88px !important; }
+  #hud-counter  { width: 42px !important; }
+}

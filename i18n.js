@@ -57,10 +57,10 @@
 
       // Slide 1: Hero
       's1.iconAlt': 'Иконка Second Brain',
-      's1.badgeName': 'Second Brain v1.2',
+      's1.badgeName': 'Second Brain v1.2 · Личный Google для ваших файлов с ИИ',
       's1.badgeSub': 'Установщик Windows Setup.exe (~20 МБ) · 7 дней бесплатно · Интерфейс RU / EN',
       's1.h1': 'Думайте свободно.<br><span class="gradient-text keynote-mask">Система помнит всё.</span>',
-      's1.lead': 'Мгновенный поиск по вашим файлам за доли секунды — только проверенные факты из документов Word, Excel, PowerPoint, PDF и заметок, без выдумок и отправки данных в интернет.',
+      's1.lead': 'Это локальный поисковик с ИИ и база проверенных решений на вашем компьютере: находит нужную строку в Word, Excel, PowerPoint, PDF и заметках за доли секунды — как Google, только по вашим закрытым папкам и без отправки файлов в интернет.',
       's1.kpi1Label': 'форматов файлов: Word, Excel, PowerPoint, PDF, CSV, HTML, Markdown, TXT и логи',
       's1.kpi2Prefix': '~',
       's1.kpi2Suffix': ' мс',
@@ -377,10 +377,10 @@
 
       // Slide 1: Hero
       's1.iconAlt': 'Second Brain app icon',
-      's1.badgeName': 'Second Brain v1.2',
+      's1.badgeName': 'Second Brain v1.2 · Private AI Search for Your PC',
       's1.badgeSub': 'Windows Installer Setup.exe (~20 MB) · 7-day free trial · RU / EN interface',
       's1.h1': 'Think freely.<br><span class="gradient-text keynote-mask">Your system remembers everything.</span>',
-      's1.lead': 'Instant search across your files in milliseconds — only verified facts from your Word, Excel, PowerPoint, PDF, and note files, with zero hallucinations and zero cloud uploads.',
+      's1.lead': 'A local AI search engine and verified knowledge base on your PC: finds the exact line across Word, Excel, PowerPoint, PDF, and notes in milliseconds — like Google, strictly for your private folders with zero cloud uploads.',
       's1.kpi1Label': 'file formats out of the box: Word, Excel, PowerPoint, PDF, CSV, HTML, Markdown, TXT, and logs',
       's1.kpi2Prefix': '~',
       's1.kpi2Suffix': ' ms',
