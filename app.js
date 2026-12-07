@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Second Brain v1.0.0 — Interactive Keynote Controller & Liquid Glass Canvas
+   Second Brain v1.1 — Interactive Keynote Controller & Liquid Glass Canvas
    ========================================================================== */
 
 (() => {
@@ -62,8 +62,9 @@
       if (i === current) {
         s.classList.add('active');
         s.scrollTop = 0;
+      } else if (i < current) {
+        s.classList.add('prev');
       }
-      else if (i < current) s.classList.add('prev');
     });
 
     dots.forEach((d, i) => d.classList.toggle('active', i === current));
@@ -71,6 +72,7 @@
 
     const pct = ((current + 1) / total) * 100;
     progressFill.style.width = `${pct}%`;
+    progressTrack.setAttribute('aria-valuemax', String(total));
     progressTrack.setAttribute('aria-valuenow', String(current + 1));
     hudCounter.textContent = `${current + 1} / ${total}`;
     hudSection.textContent = slides[current].dataset.section || '';
@@ -78,7 +80,6 @@
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === total - 1;
 
-    // Trigger KPI counters on Hero slide
     if (current === 0) animateCounters();
   }
 
@@ -101,7 +102,7 @@
 
   btnTheme.addEventListener('click', toggleTheme);
   document.getElementById('btn-hero-theme')?.addEventListener('click', toggleTheme);
-  document.getElementById('btn-slide8-theme')?.addEventListener('click', toggleTheme);
+  document.getElementById('btn-slide9-theme')?.addEventListener('click', toggleTheme);
 
   try {
     const saved = localStorage.getItem('sb_pres_theme');
@@ -161,15 +162,15 @@
     });
   });
 
-  // --- Interactive Pipeline Inspector (Slide 2) ---
+  // --- Interactive Flow Inspector (Slide 3) ---
   const pipeDetails = {
-    query: '<strong>1. Входной запрос:</strong> принимает вопрос до 1000 символов и необязательные поля <code class="inline">product</code>, <code class="inline">model</code>, <code class="inline">version</code>. Поиск по правилам и FTS5 работает полностью локально без LLM.',
-    signals: '<strong>2. support_signals.py:</strong> извлекает коды ошибок (2–8 цифр, hex <code class="inline">0x...</code>, коды с дефисом/подчёркиванием), делит фразу на клаузы и отсекает отрицания, прошлое время, цитаты и примеры.',
-    sha: '<strong>3. Сверка SHA-256:</strong> перед выдачей <code class="inline">verified_step</code> или <code class="inline">conflict</code> проверяется SHA-256 не только целевого файла, но и всего корпуса карточек (<code class="inline">cards_current()</code>, до 8 потоков от 64 файлов).',
-    verified: '<strong>verified_step:</strong> одна применимая проверенная карточка → выдаёт точный первый шаг, <code class="inline">файл:строка</code>, ID, ревизию и дату проверки.',
-    clarify: '<strong>clarify:</strong> задаёт ровно один уточняющий вопрос и до 5 кнопок-вариантов, если не хватает продукта/модели/версии, в запросе несколько кодов или исправлена опечатка.',
-    source_found: '<strong>source_found:</strong> лексический поиск SQLite FTS5 (<code class="inline">bm25(search,4,1)</code>) + опциональный гибридный RRF. Всегда помечен как материал для сверки.',
-    guard: '<strong>conflict / source_changed:</strong> при нескольких применимых карточках или изменении файла на диске система удерживает шаг и просит уточнить условие или обновить индекс.'
+    query: '<strong>1. Ваш вопрос:</strong> пишите своими словами, вставляйте код ошибки или тему. Поиск проходит на вашем компьютере за доли секунды — интернет не нужен.',
+    understand: '<strong>2. Разбор смысла:</strong> система исправляет опечатки, выделяет коды ошибок и не путает текущую проблему с примерами, цитатами или тем, что было вчера.',
+    verify: '<strong>3. Проверка актуальности:</strong> перед показом ответа программа сверяет исходные файлы на диске — если документ только что правили, вы не получите устаревший совет.',
+    verified: '<strong>Проверенный шаг:</strong> найдено точное подтверждённое решение — вы сразу видите первое действие, имя файла, номер строки и дату последней проверки.',
+    clarify: '<strong>Нужно уточнение:</strong> если в базе есть несколько похожих моделей или вариантов, система задаст один короткий вопрос с кнопками вместо того, чтобы угадывать.',
+    source: '<strong>Цитата для сверки:</strong> найден подходящий фрагмент в Word, Excel, PDF или заметке. Вы видите точную строку и сразу понимаете, что это материал для сверки.',
+    guard: '<strong>Файл изменился или есть спор:</strong> если исходный документ обновился или два правила противоречат друг другу, система честно предупредит и не даст ошибиться.'
   };
 
   const pipeNodes = Array.from(document.querySelectorAll('.pipe-node[data-pipe]'));
@@ -193,7 +194,7 @@
 
   document.getElementById('btn-pipe-tour')?.addEventListener('click', () => {
     if (pipeTourTimer) { clearInterval(pipeTourTimer); pipeTourTimer = null; return; }
-    const order = ['query', 'signals', 'sha', 'verified', 'clarify', 'source_found', 'guard'];
+    const order = ['query', 'understand', 'verify', 'verified', 'clarify', 'source', 'guard'];
     let step = 0;
     selectPipeNode(order[0]);
     pipeTourTimer = setInterval(() => {
@@ -206,84 +207,6 @@
     }, 1800);
   });
 
-  // --- Interactive MCP Client Config Switcher (Slide 11) ---
-  const mcpConfigs = {
-    codex: `# ~/.codex/config.toml
-[mcp_servers.second-brain]
-url = "http://127.0.0.1:<порт>/mcp"
-
-[mcp_servers.second-brain.http_headers]
-"Authorization" = "Bearer <локальный_секрет>"`,
-    antigravity: `{
-  "mcpServers": {
-    "second-brain": {
-      "serverUrl": "http://127.0.0.1:<порт>/mcp",
-      "headers": {
-        "Authorization": "Bearer <локальный_секрет>"
-      }
-    }
-  }
-}`,
-    claude: `{
-  "mcpServers": {
-    "second-brain": {
-      "type": "http",
-      "url": "http://127.0.0.1:<порт>/mcp",
-      "headers": {
-        "Authorization": "Bearer <локальный_секрет>"
-      }
-    }
-  }
-}`,
-    cursor: `{
-  "mcpServers": {
-    "second-brain": {
-      "url": "http://127.0.0.1:<порт>/mcp",
-      "headers": {
-        "Authorization": "Bearer <локальный_секрет>"
-      }
-    }
-  }
-}`,
-    stdio: `# Прямой запуск MCP по stdio (JSON-RPC 2.0)
-py -3.14 -X utf8 -B .\\project_memory.py support mcp
-
-# Или закрепление за одним проектом:
-py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
-  };
-
-  const mcpCodeText = document.getElementById('mcp-code-text');
-  const mcpCodeBox = document.getElementById('mcp-code-box');
-  const mcpTabBtns = Array.from(document.querySelectorAll('#mcp-tabs .seg-tab'));
-
-  function setMcpConfig(key) {
-    const code = mcpConfigs[key] || mcpConfigs.codex;
-    if (mcpCodeText) mcpCodeText.textContent = code;
-    if (mcpCodeBox) mcpCodeBox.dataset.copy = code;
-    mcpTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.mcp === key));
-  }
-
-  mcpTabBtns.forEach((btn) => btn.addEventListener('click', () => setMcpConfig(btn.dataset.mcp)));
-  setMcpConfig('antigravity');
-
-  // --- Copy Buttons ---
-  document.querySelectorAll('.code-block .copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const parent = btn.closest('.code-block');
-      const text = parent?.dataset.copy || parent?.textContent.replace('Копировать', '').trim() || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = '✓ Скопировано';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.classList.remove('copied');
-        }, 1600);
-      } catch (_) {}
-    });
-  });
-
   // --- Animated KPI Counters ---
   let countersAnimated = false;
   function animateCounters() {
@@ -291,14 +214,15 @@ py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
     countersAnimated = true;
     document.querySelectorAll('.kpi-value[data-count]').forEach((el) => {
       const target = Number(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
       const suffix = el.dataset.suffix || '';
-      if (!target) { el.textContent = `0${suffix}`; return; }
-      const duration = 700;
+      if (!target) { el.textContent = `${prefix}0${suffix}`; return; }
+      const duration = 680;
       const start = performance.now();
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
         if (p < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
@@ -337,7 +261,7 @@ py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
     }
   });
 
-  // Touch Swipe Support (ignores vertical scroll and horizontal code/diagram scroll)
+  // Touch Swipe Support (ignores horizontal diagram/table scroll)
   let touchStartX = 0;
   let touchStartY = 0;
   let touchIgnore = false;
@@ -345,7 +269,7 @@ py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
     const t = e.changedTouches[0];
     touchStartX = t.screenX;
     touchStartY = t.screenY;
-    touchIgnore = Boolean(e.target.closest('.pipeline-scroll, .code-block'));
+    touchIgnore = Boolean(e.target.closest('.pipeline-scroll, .compare-scroll'));
   }, { passive: true });
   window.addEventListener('touchend', (e) => {
     if (touchIgnore || lightbox.classList.contains('open') || overview.classList.contains('open')) return;
@@ -357,7 +281,7 @@ py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
     }
   }, { passive: true });
 
-  // --- Ambient Liquid Glass Particle / Caustic Canvas ---
+  // --- Ambient Liquid Glass Particle Canvas (Frosted Steel Palette) ---
   const canvas = document.getElementById('ambient-particles');
   const ctx = canvas.getContext('2d');
   let rafId = null;
@@ -371,13 +295,13 @@ py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
     canvas.style.height = `${window.innerHeight}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 48)));
+    const count = Math.min(32, Math.max(16, Math.floor(window.innerWidth / 50)));
     nodes = Array.from({ length: count }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: 1.4 + Math.random() * 2.2
+      vx: (Math.random() - 0.5) * 0.32,
+      vy: (Math.random() - 0.5) * 0.32,
+      r: 1.4 + Math.random() * 2.1
     }));
   }
 
@@ -385,8 +309,8 @@ py -3.14 -X utf8 -B .\\project_memory.py support mcp --project "<ID>"`
     if (!motionEnabled) return;
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const dotColor = isLight ? 'rgba(37, 99, 235, 0.28)' : 'rgba(96, 165, 250, 0.35)';
-    const lineColor = isLight ? 'rgba(37, 99, 235, 0.08)' : 'rgba(96, 165, 250, 0.11)';
+    const dotColor = isLight ? 'rgba(43, 56, 90, 0.24)' : 'rgba(156, 172, 206, 0.34)';
+    const lineColor = isLight ? 'rgba(43, 56, 90, 0.08)' : 'rgba(156, 172, 206, 0.12)';
 
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
