@@ -307,8 +307,9 @@ html, body {
   font-size: 12.5px;
   color: var(--text-secondary);
   padding: 0 6px;
-  min-width: 52px;
+  min-width: 70px;
   text-align: center;
+  white-space: nowrap;
 }
 
 /* Bottom Navigation Pill */
@@ -1488,7 +1489,7 @@ code.inline {
   #btn-motion { display: none; }
   .hud-counter {
     font-size: 11.5px;
-    min-width: 42px;
+    min-width: 58px;
     padding: 0 2px;
   }
 
@@ -1853,8 +1854,8 @@ body.motion-paused .progress-fill {
   }
   .hud-counter {
     font-size: 11px !important;
-    min-width: 38px !important;
-    padding-left: 2px !important;
+    min-width: 54px !important;
+    padding: 0 !important;
   }
   .cta-row .badge-muted {
     display: none !important;
@@ -1971,10 +1972,16 @@ body.motion-paused .progress-fill {
 
 #hud-counter {
   display: inline-block;
-  width: 58px;
+  width: 70px;
+  padding: 0 4px;
   text-align: center;
   flex-shrink: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  #hud-counter  { width: 60px; padding: 0 2px; }
 }
 
 @media (max-width: 640px) {
@@ -1982,7 +1989,7 @@ body.motion-paused .progress-fill {
   #btn-overview { width: 34px !important; padding-left: 0 !important; padding-right: 0 !important; }
   #btn-lang     { width: 38px !important; padding-left: 0 !important; padding-right: 0 !important; }
   .hud-cta      { width: 94px !important; padding-left: 0 !important; padding-right: 0 !important; }
-  #hud-counter  { width: 46px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  #hud-counter  { width: 56px !important; padding-left: 0 !important; padding-right: 0 !important; }
 }
 
 @media (max-width: 420px) {
@@ -1990,7 +1997,7 @@ body.motion-paused .progress-fill {
   #btn-overview { width: 30px !important; }
   #btn-lang     { width: 34px !important; }
   .hud-cta      { width: 88px !important; }
-  #hud-counter  { width: 42px !important; }
+  #hud-counter  { width: 54px !important; }
 }
 
 
